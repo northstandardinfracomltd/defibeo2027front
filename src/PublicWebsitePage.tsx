@@ -1956,41 +1956,59 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
     }
   }
 
-  /* Mobile & Tablet layout (< 1100px): left pane stacked on top of right pane without clipping or overlap */
+  /* Mobile & Vertical layout (< 1100px): 2 full-webview slides (Slide 1 = Left pane, Slide 2 = Right pane), each occupying 100% of the mobile webview */
   @media (max-width: 1099px) {
     #defibeo-public-vitrine {
       flex-direction: column;
-      height: auto;
-      overflow-y: visible;
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100vh;
+      max-height: 100dvh;
+      overflow-y: auto;
       overflow-x: hidden;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
     }
     #defibeo-vitrine-left {
       width: 100%;
-      height: auto;
-      min-height: auto;
-      padding: 22px 20px 20px !important;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 100vh;
+      min-height: 100dvh;
+      max-height: 100vh;
+      max-height: 100dvh;
+      padding: 22px 20px 18px !important;
       overflow: hidden;
       flex-shrink: 0;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
     }
     #defibeo-vitrine-left .defibeo-left-hero-body {
-      margin: 48px 0 72px 0 !important;
-      padding-bottom: 0 !important;
+      margin: auto 0 !important;
+      padding-bottom: 64px !important;
     }
     #defibeo-vitrine-left .defibeo-left-columns-svg {
-      height: 245px !important;
-      min-height: 230px !important;
-      max-height: 265px !important;
+      height: 38% !important;
+      min-height: 190px !important;
+      max-height: 260px !important;
     }
     #defibeo-vitrine-right {
       width: 100%;
-      height: auto;
-      min-height: 100svh;
-      padding: 24px 0 22px 0 !important;
-      gap: 22px;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 100vh;
+      min-height: 100dvh;
+      max-height: 100vh;
+      max-height: 100dvh;
+      padding: 16px 0 18px 0 !important;
+      gap: 12px;
       overflow: hidden;
       flex-shrink: 0;
       border-left: none !important;
       border-top: 1px solid rgba(220, 225, 234, 0.65);
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
     }
   }
 
@@ -2595,18 +2613,19 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
       font-size: 18px !important;
     }
     #defibeo-hero-title {
-      font-size: clamp(2.75rem, 9.6vw, 3.55rem) !important;
-      line-height: 1.26 !important;
-      margin-bottom: 24px !important;
+      font-size: clamp(2.25rem, 8.4vw, 3.25rem) !important;
+      line-height: 1.24 !important;
+      margin-bottom: 22px !important;
       text-align: center !important;
     }
     #defibeo-vitrine-left .defibeo-left-hero-body {
-      margin: 52px 0 60px 0 !important;
+      margin: auto 0 !important;
+      padding-bottom: 56px !important;
     }
     #defibeo-vitrine-left .defibeo-left-columns-svg {
-      height: 235px !important;
-      min-height: 220px !important;
-      max-height: 250px !important;
+      height: 36% !important;
+      min-height: 180px !important;
+      max-height: 240px !important;
     }
     .defibeo-ai-topic-pyramid {
       gap: 7px !important;
@@ -3414,7 +3433,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
               <span
                 style={{
                   backgroundImage:
-                    'linear-gradient(90deg, #0055ff 0%, #0284c7 26%, #2dd4bf 50%, #4ade80 74%, #fde047 100%)',
+                    'radial-gradient(circle, #526FFD 0%, #0D1D6D 100%)',
                   WebkitBackgroundClip: 'text',
                   backgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
@@ -3880,6 +3899,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
             position: 'relative',
             zIndex: 10,
             flex: '1 1 auto',
+            minHeight: 0,
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -4493,7 +4513,6 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                 type="submit"
                 disabled={!isContactFormValid || isSubmittingContact}
                 style={{
-                  background: 'linear-gradient(180deg, #3b63ff 0%, #2046f5 100%)',
                   backgroundColor: '#2e54ff',
                   color: '#ffffff',
                   borderRadius: '14px',
@@ -4503,8 +4522,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                   cursor: isContactFormValid && !isSubmittingContact ? 'pointer' : 'not-allowed',
                   opacity: isContactFormValid && !isSubmittingContact ? 1 : 0.5,
                   width: '100%',
-                  boxShadow:
-                    'inset 0 3px 4px rgba(255, 255, 255, 0.52), inset 0 -3.5px 5px rgba(7, 20, 105, 0.48), inset 0 0 0 1px rgba(120, 165, 255, 0.32), 0 6px 14px -3px rgba(46, 84, 255, 0.35)',
+                  boxShadow: 'none',
                 }}
               >
                 {isSubmittingContact ? t.submittingButtonText : t.submitButtonText}
@@ -4561,7 +4579,6 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                       alignItems: 'center',
                       justifyContent: 'center',
                       width: '100%',
-                      background: 'linear-gradient(180deg, #3b63ff 0%, #2046f5 100%)',
                       backgroundColor: '#2e54ff',
                       color: '#ffffff',
                       borderRadius: '14px',
@@ -4571,8 +4588,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                       textDecoration: 'none',
                       border: 'none',
                       cursor: 'pointer',
-                      boxShadow:
-                        'inset 0 3px 4px rgba(255, 255, 255, 0.52), inset 0 -3.5px 5px rgba(7, 20, 105, 0.48), inset 0 0 0 1px rgba(120, 165, 255, 0.32), 0 6px 14px -3px rgba(46, 84, 255, 0.35)',
+                      boxShadow: 'none',
                     }}
                   >
                     Email
@@ -4587,7 +4603,6 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                       alignItems: 'center',
                       justifyContent: 'center',
                       width: '100%',
-                      background: 'linear-gradient(180deg, #3b63ff 0%, #2046f5 100%)',
                       backgroundColor: '#2e54ff',
                       color: '#ffffff',
                       borderRadius: '14px',
@@ -4597,8 +4612,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                       textDecoration: 'none',
                       border: 'none',
                       cursor: 'pointer',
-                      boxShadow:
-                        'inset 0 3px 4px rgba(255, 255, 255, 0.52), inset 0 -3.5px 5px rgba(7, 20, 105, 0.48), inset 0 0 0 1px rgba(120, 165, 255, 0.32), 0 6px 14px -3px rgba(46, 84, 255, 0.35)',
+                      boxShadow: 'none',
                     }}
                   >
                     WhatsApp
@@ -4612,7 +4626,6 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                 onClick={() => setIsContactOpen(false)}
                 style={{
                   width: '100%',
-                  background: 'linear-gradient(180deg, #1e293b 0%, #000000 100%)',
                   backgroundColor: '#000000',
                   color: '#ffffff',
                   border: 'none',
@@ -4620,8 +4633,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                   padding: '13px 20px',
                   fontSize: '18px',
                   cursor: 'pointer',
-                  boxShadow:
-                    'inset 0 3px 4px rgba(255, 255, 255, 0.36), inset 0 -3.5px 5px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 6px 14px -3px rgba(15, 23, 42, 0.28)',
+                  boxShadow: 'none',
                 }}
               >
                 {t.closeButtonText}
