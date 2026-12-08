@@ -31,6 +31,8 @@ export interface PublicWebsitePageProps {
   loginUrl?: string;
 }
 
+export type SupportedLanguage = 'Français' | 'English' | 'Deutsch' | 'Português' | 'Español';
+
 interface AiTopicTag {
   id: string;
   label: string;
@@ -39,253 +41,1497 @@ interface AiTopicTag {
   answer: string;
 }
 
-const AI_TOPICS: AiTopicTag[] = [
-  {
-    id: 'offres-tarifs',
-    label: 'Offres & Tarifs',
-    defaultQuestion: 'Quels sont les offres et tarifs TTC du logiciel Defibeo ?',
-    suggestions: [
-      'Détail des 3 forfaits TTC ?',
-      'Tarif des extensions Eduxeo & Extincteo ?',
-      'Remise sur l’abonnement annuel ?',
-      'La Webapp Technicien est-elle incluse ?',
-    ],
-    answer:
-      'Defibeo est proposé en 3 formules TTC incluant toutes les fonctionnalités de la plateforme et la Webapp Technicien :\n• Tarif 1 (jusqu’à 500 DAE · 1 utilisateur) : Licence 1 500€ TTC puis 150€ TTC/mois (ou 1 500€ TTC/an).\n• Tarif 2 (jusqu’à 4 000 DAE · 6 admins + 6 techniciens) : Licence 3 000€ TTC puis 300€ TTC/mois (ou 3 000€ TTC/an).\n• Tarif 3 (DAE et utilisateurs illimités) : Licence 6 000€ TTC puis 600€ TTC/mois (ou 6 700€ TTC/an).\n\nOptions à coût unique (sans surcoût mensuel) : Extension Eduxeo (+700€ TTC) et Extension Extincteo (+1 000€ TTC).',
-  },
-  {
-    id: 'inscription-deploiement',
-    label: 'Inscription & Déploiement',
-    defaultQuestion: 'Comment se déroulent l’inscription, la reprise de données et le déploiement de Defibeo ?',
-    suggestions: [
-      'Import de mon parc Excel existant ?',
-      'Délai de mise en service ?',
-      'Accompagnement et formation des équipes ?',
-      'Personnalisation aux couleurs de mon entreprise ?',
-    ],
-    answer:
-      'L’inscription et le déploiement de votre environnement Defibeo sont rapides et clés en main :\n• Ouverture de votre environnement dédié : création et personnalisation de votre plateforme dès validation de votre formule.\n• Reprise et import de votre parc : importation assistée de vos défibrillateurs, clients, contrats et dates de péremption (batteries, électrodes) depuis vos fichiers Excel ou votre outil actuel.\n• Mise en route & accompagnement : configuration des comptes administrateurs, de la Webapp Technicien et des accès Portail Clients pour une exploitation immédiate.',
-  },
-  {
-    id: 'rapports-gmao',
-    label: 'Rapports & GMAO',
-    defaultQuestion: 'Comment fonctionnent les rapports d’intervention et la GMAO dans Defibeo ?',
-    suggestions: [
-      'Génération PDF avec tracé ECG ?',
-      'Gestion des matériels de prêt ?',
-      'Validation par signature ou code PIN ?',
-      'Modération avant envoi au client ?',
-    ],
-    answer:
-      'Le module Rapports & GMAO de Defibeo génère automatiquement des rapports d’intervention PDF normés et horodatés : contrôles visuels et fonctionnels, test de choc et tracé ECG, photos d’installation, gestion complète des matériels de prêt (avec alerte dédiée tant que le prêt est actif) et validation sur site par signature tactile ou code PIN client.\n\nChaque rapport peut être vérifié ou corrigé au bureau avant sa validation finale, met automatiquement à jour les dates de péremption du défibrillateur (ou autre matériel technique) et est transmis instantanément au client.',
-  },
-  {
-    id: 'interventions-fsm',
-    label: 'Interventions & FSM',
-    defaultQuestion: 'Comment Defibeo gère-t-il la planification des interventions et tournées FSM ?',
-    suggestions: [
-      'Filtrage par secteur et code postal ?',
-      'Campagnes d’avisage client ?',
-      'Optimisation des itinéraires ?',
-      'Assignation en masse aux techniciens ?',
-    ],
-    answer:
-      'Le moteur FSM (Field Service Management) centralise la planification de vos maintenances préventives et curatives. Vous filtrez votre parc par département, code postal, client ou échéance de péremption (30/90 jours), puis créez et assignez des tournées optimisées à vos techniciens en quelques clics.\n\nDefibeo intègre également la gestion des campagnes d’avisage avec suivi des réponses clients, la visualisation cartographique des itinéraires de tournée et la synchronisation en temps réel avec la Webapp Technicien.',
-  },
-  {
-    id: 'tracabilite',
-    label: 'Traçabilité',
-    defaultQuestion: 'Comment est assurée la traçabilité réglementaire du parc de défibrillateurs ?',
-    suggestions: [
-      'Suivi des lots batteries et électrodes ?',
-      'Calcul du taux de conformité ?',
-      'Campagnes d’Auto-Vigilance ?',
-      'Conformité Géo’DAE & Atlasanté ?',
-    ],
-    answer:
-      'Defibeo assure une traçabilité unitaire exhaustive de chaque défibrillateur (DAE) et équipement : numéros de série, localisation précise, modèles de coffrets, numéros de lots et dates de péremption des batteries et électrodes (adultes et pédiatriques).\n\nLa plateforme calcule en continu le taux de conformité du parc, déclenche des alertes préventives automatiques, orchestre les campagnes mensuelles d’Auto-Vigilance par email et produit les exports normalisés pour la base nationale Géo’DAE / Atlasanté.',
-  },
-  {
-    id: 'support-clients',
-    label: 'Support Clients',
-    defaultQuestion: 'Comment fonctionne le module Support Clients et la gestion des tickets SAV ?',
-    suggestions: [
-      'Ouverture de ticket par QR code ?',
-      'Déclaration de DAE utilisé ?',
-      'Transformation en mission FSM ?',
-      'Suivi des statuts Nouveau / En cours / Résolu ?',
-    ],
-    answer:
-      'Le module Support Clients centralise toutes les demandes d’assistance et signalements SAV : défibrillateur utilisé en urgence, anomalie de voyant, coffret endommagé ou commande de consommables. Les tickets peuvent être créés par vos clients depuis leur Portail Client ou en scannant le QR code apposé sur l’appareil.\n\nVos équipes suivent l’état d’avancement (Nouveau, En cours, Résolu), déclenchent une intervention FSM ou un dossier CRM en un clic et notifient automatiquement le client à chaque étape.',
-  },
-  {
-    id: 'crm',
-    label: 'CRM',
-    defaultQuestion: 'Quelles sont les fonctionnalités du module CRM intégré à Defibeo ?',
-    suggestions: [
-      'Gestion des devis et commandes ?',
-      'Suivi des contrats de maintenance ?',
-      'Relances commerciales par email ?',
-      'Synchronisation comptable Pennylane ?',
-    ],
-    answer:
-      'Le CRM métier de Defibeo regroupe le suivi de vos prospects, clients multi-sites, contrats d’infogérance et opportunités commerciales. Vous rédigez et transformez vos devis et bons de commande directement dans l’interface, consignez l’historique des échanges et programmez vos relances par email.\n\nLe module est nativement connecté au parc technique du client et propose une passerelle de synchronisation avec votre facturation (notamment via l’intégration Pennylane).',
-  },
-  {
-    id: 'satisfaction',
-    label: 'Satisfaction',
-    defaultQuestion: 'Comment Defibeo mesure-t-il la satisfaction client après les interventions ?',
-    suggestions: [
-      'Envoi automatique de questionnaire ?',
-      'Notation par étoiles et avis ?',
-      'Rattachement au rapport GMAO ?',
-      'Suivi de la qualité par technicien ?',
-    ],
-    answer:
-      'Le module Satisfaction vous permet de mesurer en continu la qualité perçue de vos interventions terrain. À l’issue d’une maintenance, le client accède à un formulaire d’évaluation épuré lui permettant de télécharger son rapport PDF, d’attribuer une note par étoiles et de laisser un commentaire.\n\nChaque avis est automatiquement relié à la référence d’intervention et au technicien concerné, avec calcul du score moyen de satisfaction et consultation instantanée des détails de la mission.',
-  },
-  {
-    id: 'stocks',
-    label: 'Stocks',
-    defaultQuestion: 'Comment fonctionne la gestion des stocks, dépôts véhicules et expéditions ?',
-    suggestions: [
-      'Stock central et stocks véhicules ?',
-      'Traçabilité des stocks distribués ?',
-      'Achats fournisseurs et expéditions ?',
-      'Inventaires techniciens ?',
-    ],
-    answer:
-      'Defibeo pilote l’ensemble de votre chaîne logistique à travers trois vues complémentaires : le Stock central, les Stocks véhicules affectés à chaque technicien et l’historique des Stocks distribués lors des interventions.\n\nVous suivez les quantités, seuils d’alerte, numéros de lot et dates de péremption, gérez vos achats fournisseurs ainsi que vos expéditions (avec détail de colisage), et réalisez des inventaires contradictoires directement depuis la Webapp ou le back-office.',
-  },
-  {
-    id: 'temps',
-    label: 'Temps',
-    defaultQuestion: 'Comment fonctionne le suivi des temps de travail et pointages dans Defibeo ?',
-    suggestions: [
-      'Pointage depuis la Webapp mobile ?',
-      'Gestion des pauses et amplitudes ?',
-      'Feuilles d’heures par collaborateur ?',
-      'Export des heures pour la paie ?',
-    ],
-    answer:
-      'Le module Temps assure le suivi horaire précis de vos techniciens et collaborateurs. Depuis leur Webapp mobile ou leur poste, les équipes enregistrent leurs prises de service, pauses et fins de journée en un clic.\n\nLes responsables disposent d’un tableau de bord consolidé calculant automatiquement les durées travaillées, les amplitudes journalières et les cumuls hebdomadaires ou mensuels, avec export direct des feuilles de temps pour la gestion sociale et la paie.',
-  },
-  {
-    id: 'variables',
-    label: 'Variables',
-    defaultQuestion: 'À quoi sert le module Variables dans le paramétrage de Defibeo ?',
-    suggestions: [
-      'Catalogue des modèles de DAE ?',
-      'Modèles de batteries et électrodes ?',
-      'Modèles de coffrets et durées de vie ?',
-      'Standardisation des saisies terrain ?',
-    ],
-    answer:
-      'Le module Variables constitue le référentiel technique central de votre environnement Defibeo. Vous y configurez vos catalogues officiels de modèles de défibrillateurs, modèles de coffrets, modèles d’électrodes et modèles de batteries, avec leurs marques et caractéristiques associées.\n\nCe référentiel alimente automatiquement tous les formulaires du bureau et de la Webapp Technicien pour garantir une saisie rapide, normée et sans erreur sur l’ensemble de votre parc.',
-  },
-  {
-    id: 'messagerie',
-    label: 'Messagerie',
-    defaultQuestion: 'Comment fonctionne la Messagerie interne entre le bureau et les techniciens ?',
-    suggestions: [
-      'Raccourci intelligent « / » ?',
-      'Partage de fiches DAE et rapports ?',
-      'Envoi de photos et documents ?',
-      'Synchronisation temps réel ?',
-    ],
-    answer:
-      'La Messagerie intégrée connecte en temps réel vos équipes administratives et vos techniciens sur le terrain, sans recourir à des applications externes non sécurisées. Elle prend en charge l’envoi de photos, de documents et les indicateurs de présence.\n\nSon atout majeur est la commande intelligente « / » : en tapant « / » dans le champ de message, vous pouvez citer et insérer en un clic une carte interactive de Défibrillateur, un Client, un Rapport GMAO ou une Mission FSM.',
-  },
-  {
-    id: 'situation-temps-reel',
-    label: 'Situation Temps Réel',
-    defaultQuestion: 'Que permet la vue Situation Temps Réel et le mode écran TV ?',
-    suggestions: [
-      'Cartographie live des opérations ?',
-      'Suivi d’avancement des tournées ?',
-      'Mode Plein Écran / Projection TV ?',
-      'Visualisation des urgences SAV ?',
-    ],
-    answer:
-      'Le module Situation Temps Réel est une véritable tour de contrôle opérationnelle. Il affiche sur une carte interactive la position et l’avancement en direct des interventions de la journée, les indicateurs de performance (passages réalisés, en cours, restants) et les alertes prioritaires.\n\nIl intègre un mode Projection TV haute lisibilité conçu pour être affiché en continu sur les écrans muraux de votre centre de supervision ou salle d’exploitation.',
-  },
-  {
-    id: 'webapp-technicien',
-    label: 'Webapp Technicien',
-    defaultQuestion: 'Quelles sont les fonctionnalités de la Webapp Technicien sur smartphone ?',
-    suggestions: [
-      'Feuille de route et guidage GPS ?',
-      'Scan optique des codes-barres et lots ?',
-      'Saisie des tickets de caisse / frais ?',
-      'La Webapp est-elle incluse dans les tarifs ?',
-    ],
-    answer:
-      'Incluse nativement dans tous les forfaits Defibeo, la Webapp Technicien offre une interface mobile fluide pensée pour le terrain : consultation de l’agenda des missions FSM, lancement de l’itinéraire GPS, saisie guidée des rapports GMAO avec lecture optique par caméra des numéros de série et codes-barres (DataMatrix/EAN), gestion du stock véhicule et inventaires.\n\nElle intègre également le pointage horaire, la déclaration des notes de frais (tickets de caisse avec photo du justificatif) et la messagerie d’équipe.',
-  },
-  {
-    id: 'portail-clients',
-    label: 'Portail Clients',
-    defaultQuestion: 'Que peuvent faire vos clients finaux depuis leur Portail Clients ?',
-    suggestions: [
-      'Supervision multi-sites du parc ?',
-      'Téléchargement des rapports PDF ?',
-      'Réponse aux relevés d’Auto-Vigilance ?',
-      'Ouverture de tickets d’assistance ?',
-    ],
-    answer:
-      'Le Portail Clients offre à vos clients finaux (collectivités, entreprises, grands comptes multi-sites) un espace extranet sécurisé disponible 24h/24. Ils y consultent la cartographie et le statut de conformité de l’ensemble de leurs défibrillateurs, téléchargent leurs rapports d’intervention PDF et leur registre de maintenance.\n\nIls peuvent également valider leurs contrôles périodiques d’Auto-Vigilance et déclarer un incident ou une demande SAV en quelques secondes.',
-  },
-  {
-    id: 'ressources-ged',
-    label: 'Ressources & GED',
-    defaultQuestion: 'Comment fonctionne le module Ressources & GED (Gestion Électronique de Documents) ?',
-    suggestions: [
-      'Centralisation des notices techniques ?',
-      'Accès depuis la Webapp Technicien ?',
-      'Archivage des certificats et contrats ?',
-      'Vidéos et guides de formation ?',
-    ],
-    answer:
-      'Le module Ressources & GED centralise toute votre bibliothèque documentaire et réglementaire : manuels constructeurs par modèle de DAE, fiches de procédures techniques, certificats de conformité, documents contractuels et supports vidéo.\n\nChaque document est classé, recherchable instantanément et accessible aussi bien par les gestionnaires au bureau que par les techniciens en intervention depuis leur Webapp mobile.',
-  },
-  {
-    id: 'extension-eduxeo',
-    label: 'Extension Eduxeo',
-    defaultQuestion: 'Que comprend l’extension Eduxeo dédiée aux formations et émargements ?',
-    suggestions: [
-      'Gestion des sessions et stagiaires ?',
-      'Feuilles d’émargement numériques ?',
-      'Génération automatique des certificats ?',
-      'Quel est le tarif de l’extension Eduxeo ?',
-    ],
-    answer:
-      'L’extension Eduxeo intègre directement dans Defibeo un module complet de gestion des formations (initiation à l’utilisation du DAE, gestes de premiers secours, sensibilisation) : planification des sessions, gestion du fichier des stagiaires, signature tactile des feuilles d’émargement numériques et génération automatique des attestations et certificats de formation.\n\nEduxeo est activable sur tous les forfaits pour un paiement unique de 700€ TTC lors de l’acquisition de la licence (sans aucun surcoût mensuel).',
-  },
-  {
-    id: 'extension-extincteo',
-    label: 'Extension Extincteo',
-    defaultQuestion: 'Que comprend l’extension Extincteo pour la maintenance des extincteurs ?',
-    suggestions: [
-      'Gestion du parc d’extincteurs ?',
-      'Tournées FSM et rapports GMAO incendie ?',
-      'Mutualisation avec le parc DAE ?',
-      'Quel est le tarif de l’extension Extincteo ?',
-    ],
-    answer:
-      'L’extension Extincteo étend la puissance du FSM et de la GMAO Defibeo à la gestion et la vérification périodique des parcs d’extincteurs et matériels de sécurité incendie. Vos techniciens gèrent sur une seule et même interface leurs tournées DAE et extincteurs, saisissent leurs rapports de vérification réglementaire et partagent un Portail Client unifié.\n\nExtincteo est disponible en option sur tous les forfaits pour un coût unique de 1 000€ TTC (sans abonnement mensuel supplémentaire).',
-  },
-];
+interface UiTranslationBundle {
+  htmlLang: string;
+  seoTitle: string;
+  seoDescription: string;
+  mainAriaLabel: string;
+  logoPillText: string;
+  logoAriaLabel: string;
+  logoAlt: string;
+  langSelectAriaLabel: string;
+  loginButtonText: string;
+  loginButtonAriaLabel: string;
+  heroPrefix: string;
+  heroTypingPhrases: [string, string, string];
+  heroSuffix: string;
+  contactButtonText: string;
+  footerCopyright: string;
+  rightSectionAriaLabel: string;
+  thinkingText: string;
+  aiInitialTitle: string;
+  aiInitialSubtitle: string;
+  newQuestionButtonText: string;
+  topicsLabel: string;
+  topicsGroupAriaLabel: string;
+  inputPlaceholder: string;
+  inputAriaLabel: string;
+  sendButtonAriaLabel: string;
+  aiDisclaimer: string;
+  contactSuccessTitle: string;
+  contactSuccessMessagePrefix: string;
+  closeButtonText: string;
+  fieldNameLabel: string;
+  fieldNamePlaceholder: string;
+  fieldCompanyLabel: string;
+  fieldCompanyPlaceholder: string;
+  fieldEmailLabel: string;
+  fieldEmailPlaceholder: string;
+  fieldPhoneLabel: string;
+  fieldPhonePlaceholder: string;
+  fieldMessageLabel: string;
+  fieldMessagePlaceholder: string;
+  submitButtonText: string;
+  submittingButtonText: string;
+  otherOptionsLabel: string;
+  fallbackAiAnswer: string;
+  topics: AiTopicTag[];
+}
 
-const INITIAL_SUGGESTION_PILLS: string[] = [
-  'Quels sont les tarifs TTC ?',
-  'Rapports GMAO & tracé ECG ?',
-  'Comment fonctionne la Webapp Technicien ?',
-  'Conformité Géo’DAE & Traçabilité ?',
-  'Extensions Eduxeo & Extincteo ?',
-];
+const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
+  Français: {
+    htmlLang: 'fr',
+    seoTitle: 'Defibeo — Logiciel GMAO, FSM & Infogérance de Défibrillateurs',
+    seoDescription:
+      'Découvrez Defibeo, le logiciel tout-en-un pour l’infogérance de défibrillateurs, la planification de tournées FSM, la GMAO et l’application mobile technicien. Consultez nos fonctionnalités et tarifs.',
+    mainAriaLabel: 'Présentation officielle et tarifs du logiciel Defibeo',
+    logoPillText: 'Logiciel Defibeo',
+    logoAriaLabel: 'Logiciel Defibeo — Accueil',
+    logoAlt: 'Icône Defibeo',
+    langSelectAriaLabel: 'Choisir la langue',
+    loginButtonText: 'Connexion',
+    loginButtonAriaLabel: 'Connexion au logiciel Defibeo',
+    heroPrefix: 'Logiciel métier leader pour',
+    heroTypingPhrases: ['les interventions', 'l’infogérance', 'la traçabilité'],
+    heroSuffix: 'des défibrillateurs',
+    contactButtonText: 'Nous contacter',
+    footerCopyright: '© 2026 Defibeo. Une solution éditée par Deroesch. Tous droits réservés.',
+    rightSectionAriaLabel: 'Assistant IA interactif Defibeo — Questions et fonctionnalités',
+    thinkingText: 'Réflexion…',
+    aiInitialTitle: 'Une question, une réponse',
+    aiInitialSubtitle:
+      'Sélectionnez un sujet ou posez directement votre question sur les fonctionnalités et capacités du logiciel Defibeo.',
+    newQuestionButtonText: 'Nouvelle question',
+    topicsLabel: 'Sujets:',
+    topicsGroupAriaLabel: 'Sujets Defibeo',
+    inputPlaceholder: 'Posez votre question sur Defibeo...',
+    inputAriaLabel: 'Posez votre question sur Defibeo',
+    sendButtonAriaLabel: 'Envoyer la question',
+    aiDisclaimer:
+      'Defibeo Intelligence est une IA et peut se tromper. Veuillez nous contacter pour plus d’informations.',
+    contactSuccessTitle: 'Votre demande a bien été enregistrée.',
+    contactSuccessMessagePrefix:
+      'Un spécialiste Defibeo reviendra vers vous très rapidement pour vous accompagner. Vous pouvez également nous joindre directement sur ',
+    closeButtonText: 'Fermer',
+    fieldNameLabel: 'Nom et prénom *',
+    fieldNamePlaceholder: 'Ex : Jean Dupont',
+    fieldCompanyLabel: 'Entreprise',
+    fieldCompanyPlaceholder: 'Ex : Medical360',
+    fieldEmailLabel: 'Email professionnel *',
+    fieldEmailPlaceholder: 'Ex : contact@entreprise.fr',
+    fieldPhoneLabel: 'Téléphone',
+    fieldPhonePlaceholder: 'Ex : 06 12 34 56 78',
+    fieldMessageLabel: 'Message *',
+    fieldMessagePlaceholder: 'Précisez la taille de votre parc ou vos questions...',
+    submitButtonText: 'Envoyer',
+    submittingButtonText: 'Envoi en cours...',
+    otherOptionsLabel: 'Autres options:',
+    fallbackAiAnswer:
+      'Defibeo réunit sur une interface unique l’ensemble de vos modules métiers : Rapports & GMAO, Interventions & FSM, Traçabilité & Géo’DAE, Support Clients, CRM, Satisfaction, Stocks, Temps, Variables, Messagerie interne, Situation Temps Réel, Webapp Technicien, Portail Clients, Ressources & GED ainsi que les extensions Eduxeo et Extincteo.',
+    topics: [
+      {
+        id: 'offres-tarifs',
+        label: 'Offres & Tarifs',
+        defaultQuestion: 'Quels sont les offres et tarifs TTC du logiciel Defibeo ?',
+        suggestions: [
+          'Détail des 3 forfaits TTC ?',
+          'Tarif des extensions Eduxeo & Extincteo ?',
+          'Remise sur l’abonnement annuel ?',
+          'La Webapp Technicien est-elle incluse ?',
+        ],
+        answer:
+          'Defibeo est proposé en 3 formules TTC incluant toutes les fonctionnalités de la plateforme et la Webapp Technicien :\n• Tarif 1 (jusqu’à 500 défibrillateurs · 1 utilisateur) : Licence 1 500€ TTC puis 150€ TTC/mois (ou 1 500€ TTC/an).\n• Tarif 2 (jusqu’à 4 000 défibrillateurs · 6 admins + 6 techniciens) : Licence 3 000€ TTC puis 300€ TTC/mois (ou 3 000€ TTC/an).\n• Tarif 3 (défibrillateurs et utilisateurs illimités) : Licence 6 000€ TTC puis 600€ TTC/mois (ou 6 700€ TTC/an).\n\nOptions à coût unique (sans surcoût mensuel) : Extension Eduxeo (+700€ TTC) et Extension Extincteo (+1 000€ TTC).',
+      },
+      {
+        id: 'inscription-deploiement',
+        label: 'Inscription & Déploiement',
+        defaultQuestion: 'Comment se déroulent l’inscription, la reprise de données et le déploiement de Defibeo ?',
+        suggestions: [
+          'Import de mon parc Excel existant ?',
+          'Délai de mise en service ?',
+          'Accompagnement et formation des équipes ?',
+          'Personnalisation aux couleurs de mon entreprise ?',
+        ],
+        answer:
+          'L’inscription et le déploiement de votre environnement Defibeo sont rapides et clés en main :\n• Ouverture de votre environnement dédié : création et personnalisation de votre plateforme dès validation de votre formule.\n• Reprise et import de votre parc : importation assistée de vos défibrillateurs, clients, contrats et dates de péremption (batteries, électrodes) depuis vos fichiers Excel ou votre outil actuel.\n• Mise en route & accompagnement : configuration des comptes administrateurs, de la Webapp Technicien et des accès Portail Clients pour une exploitation immédiate.',
+      },
+      {
+        id: 'rapports-gmao',
+        label: 'Rapports & GMAO',
+        defaultQuestion: 'Comment fonctionnent les rapports d’intervention et la GMAO dans Defibeo ?',
+        suggestions: [
+          'Génération PDF avec tracé ECG ?',
+          'Gestion des matériels de prêt ?',
+          'Validation par signature ou code PIN ?',
+          'Modération avant envoi au client ?',
+        ],
+        answer:
+          'Le module Rapports & GMAO de Defibeo génère automatiquement des rapports d’intervention PDF normés et horodatés : contrôles visuels et fonctionnels, test de choc et tracé ECG, photos d’installation, gestion complète des matériels de prêt (avec alerte dédiée tant que le prêt est actif) et validation sur site par signature tactile ou code PIN client.\n\nChaque rapport peut être vérifié ou corrigé au bureau avant sa validation finale, met automatiquement à jour les dates de péremption du défibrillateur (ou autre matériel technique) et est transmis instantanément au client.',
+      },
+      {
+        id: 'interventions-fsm',
+        label: 'Interventions & FSM',
+        defaultQuestion: 'Comment Defibeo gère-t-il la planification des interventions et tournées FSM ?',
+        suggestions: [
+          'Filtrage par secteur et code postal ?',
+          'Campagnes d’avisage client ?',
+          'Optimisation des itinéraires ?',
+          'Assignation en masse aux techniciens ?',
+        ],
+        answer:
+          'Le moteur FSM (Field Service Management) centralise la planification de vos maintenances préventives et curatives. Vous filtrez votre parc par département, code postal, client ou échéance de péremption (30/90 jours), puis créez et assignez des tournées optimisées à vos techniciens en quelques clics.\n\nDefibeo intègre également la gestion des campagnes d’avisage avec suivi des réponses clients, la visualisation cartographique des itinéraires de tournée et la synchronisation en temps réel avec la Webapp Technicien.',
+      },
+      {
+        id: 'tracabilite',
+        label: 'Traçabilité',
+        defaultQuestion: 'Comment est assurée la traçabilité réglementaire du parc de défibrillateurs ?',
+        suggestions: [
+          'Suivi des lots batteries et électrodes ?',
+          'Calcul du taux de conformité ?',
+          'Campagnes d’Auto-Vigilance ?',
+          'Conformité Géo’DAE & Atlasanté ?',
+        ],
+        answer:
+          'Defibeo assure une traçabilité unitaire exhaustive de chaque défibrillateur et équipement : numéros de série, localisation précise, modèles de coffrets, numéros de lots et dates de péremption des batteries et électrodes (adultes et pédiatriques).\n\nLa plateforme calcule en continu le taux de conformité du parc, déclenche des alertes préventives automatiques, orchestre les campagnes mensuelles d’Auto-Vigilance par email et produit les exports normalisés pour la base nationale Géo’DAE / Atlasanté.',
+      },
+      {
+        id: 'support-clients',
+        label: 'Support Clients',
+        defaultQuestion: 'Comment fonctionne le module Support Clients et la gestion des tickets SAV ?',
+        suggestions: [
+          'Ouverture de ticket par QR code ?',
+          'Déclaration de défibrillateur utilisé ?',
+          'Transformation en mission FSM ?',
+          'Suivi des statuts Nouveau / En cours / Résolu ?',
+        ],
+        answer:
+          'Le module Support Clients centralise toutes les demandes d’assistance et signalements SAV : défibrillateur utilisé en urgence, anomalie de voyant, coffret endommagé ou commande de consommables. Les tickets peuvent être créés par vos clients depuis leur Portail Client ou en scannant le QR code apposé sur l’appareil.\n\nVos équipes suivent l’état d’avancement (Nouveau, En cours, Résolu), déclenchent une intervention FSM ou un dossier CRM en un clic et notifient automatiquement le client à chaque étape.',
+      },
+      {
+        id: 'crm',
+        label: 'CRM',
+        defaultQuestion: 'Quelles sont les fonctionnalités du module CRM intégré à Defibeo ?',
+        suggestions: [
+          'Gestion des devis et commandes ?',
+          'Suivi des contrats de maintenance ?',
+          'Relances commerciales par email ?',
+          'Synchronisation comptable Pennylane ?',
+        ],
+        answer:
+          'Le CRM métier de Defibeo regroupe le suivi de vos prospects, clients multi-sites, contrats d’infogérance et opportunités commerciales. Vous rédigez et transformez vos devis et bons de commande directement dans l’interface, consignez l’historique des échanges et programmez vos relances par email.\n\nLe module est nativement connecté au parc technique du client et propose une passerelle de synchronisation avec votre facturation (notamment via l’intégration Pennylane).',
+      },
+      {
+        id: 'satisfaction',
+        label: 'Satisfaction',
+        defaultQuestion: 'Comment Defibeo mesure-t-il la satisfaction client après les interventions ?',
+        suggestions: [
+          'Envoi automatique de questionnaire ?',
+          'Notation par étoiles et avis ?',
+          'Rattachement au rapport GMAO ?',
+          'Suivi de la qualité par technicien ?',
+        ],
+        answer:
+          'Le module Satisfaction vous permet de mesurer en continu la qualité perçue de vos interventions terrain. À l’issue d’une maintenance, le client accède à un formulaire d’évaluation épuré lui permettant de télécharger son rapport PDF, d’attribuer une note par étoiles et de laisser un commentaire.\n\nChaque avis est automatiquement relié à la référence d’intervention et au technicien concerné, avec calcul du score moyen de satisfaction et consultation instantanée des détails de la mission.',
+      },
+      {
+        id: 'stocks',
+        label: 'Stocks',
+        defaultQuestion: 'Comment fonctionne la gestion des stocks, dépôts véhicules et expéditions ?',
+        suggestions: [
+          'Stock central et stocks véhicules ?',
+          'Traçabilité des stocks distribués ?',
+          'Achats fournisseurs et expéditions ?',
+          'Inventaires techniciens ?',
+        ],
+        answer:
+          'Defibeo pilote l’ensemble de votre chaîne logistique à travers trois vues complémentaires : le Stock central, les Stocks véhicules affectés à chaque technicien et l’historique des Stocks distribués lors des interventions.\n\nVous suivez les quantités, seuils d’alerte, numéros de lot et dates de péremption, gérez vos achats fournisseurs ainsi que vos expéditions (avec détail de colisage), et réalisez des inventaires contradictoires directement depuis la Webapp ou le back-office.',
+      },
+      {
+        id: 'temps',
+        label: 'Temps',
+        defaultQuestion: 'Comment fonctionne le suivi des temps de travail et pointages dans Defibeo ?',
+        suggestions: [
+          'Pointage depuis la Webapp mobile ?',
+          'Gestion des pauses et amplitudes ?',
+          'Feuilles d’heures par collaborateur ?',
+          'Export des heures pour la paie ?',
+        ],
+        answer:
+          'Le module Temps assure le suivi horaire précis de vos techniciens et collaborateurs. Depuis leur Webapp mobile ou leur poste, les équipes enregistrent leurs prises de service, pauses et fins de journée en un clic.\n\nLes responsables disposent d’un tableau de bord consolidé calculant automatiquement les durées travaillées, les amplitudes journalières et les cumuls hebdomadaires ou mensuels, avec export direct des feuilles de temps pour la gestion sociale et la paie.',
+      },
+      {
+        id: 'variables',
+        label: 'Variables',
+        defaultQuestion: 'À quoi sert le module Variables dans le paramétrage de Defibeo ?',
+        suggestions: [
+          'Catalogue des modèles de défibrillateurs ?',
+          'Modèles de batteries et électrodes ?',
+          'Modèles de coffrets et durées de vie ?',
+          'Standardisation des saisies terrain ?',
+        ],
+        answer:
+          'Le module Variables constitue le référentiel technique central de votre environnement Defibeo. Vous y configurez vos catalogues officiels de modèles de défibrillateurs, modèles de coffrets, modèles d’électrodes et modèles de batteries, avec leurs marques et caractéristiques associées.\n\nCe référentiel alimente automatiquement tous les formulaires du bureau et de la Webapp Technicien pour garantir une saisie rapide, normée et sans erreur sur l’ensemble de votre parc.',
+      },
+      {
+        id: 'messagerie',
+        label: 'Messagerie',
+        defaultQuestion: 'Comment fonctionne la Messagerie interne entre le bureau et les techniciens ?',
+        suggestions: [
+          'Raccourci intelligent « / » ?',
+          'Partage de fiches défibrillateurs et rapports ?',
+          'Envoi de photos et documents ?',
+          'Synchronisation temps réel ?',
+        ],
+        answer:
+          'La Messagerie intégrée connecte en temps réel vos équipes administratives et vos techniciens sur le terrain, sans recourir à des applications externes non sécurisées. Elle prend en charge l’envoi de photos, de documents et les indicateurs de présence.\n\nSon atout majeur est la commande intelligente « / » : en tapant « / » dans le champ de message, vous pouvez citer et insérer en un clic une carte interactive de Défibrillateur, un Client, un Rapport GMAO ou une Mission FSM.',
+      },
+      {
+        id: 'situation-temps-reel',
+        label: 'Situation Temps Réel',
+        defaultQuestion: 'Que permet la vue Situation Temps Réel et le mode écran TV ?',
+        suggestions: [
+          'Cartographie live des opérations ?',
+          'Suivi d’avancement des tournées ?',
+          'Mode Plein Écran / Projection TV ?',
+          'Visualisation des urgences SAV ?',
+        ],
+        answer:
+          'Le module Situation Temps Réel est une véritable tour de contrôle opérationnelle. Il affiche sur une carte interactive la position et l’avancement en direct des interventions de la journée, les indicateurs de performance (passages réalisés, en cours, restants) et les alertes prioritaires.\n\nIl intègre un mode Projection TV haute lisibilité conçu pour être affiché en continu sur les écrans muraux de votre centre de supervision ou salle d’exploitation.',
+      },
+      {
+        id: 'webapp-technicien',
+        label: 'Webapp Technicien',
+        defaultQuestion: 'Quelles sont les fonctionnalités de la Webapp Technicien sur smartphone ?',
+        suggestions: [
+          'Feuille de route et guidage GPS ?',
+          'Scan optique des codes-barres et lots ?',
+          'Saisie des tickets de caisse / frais ?',
+          'La Webapp est-elle incluse dans les tarifs ?',
+        ],
+        answer:
+          'Incluse nativement dans tous les forfaits Defibeo, la Webapp Technicien offre une interface mobile fluide pensée pour le terrain : consultation de l’agenda des missions FSM, lancement de l’itinéraire GPS, saisie guidée des rapports GMAO avec lecture optique par caméra des numéros de série et codes-barres (DataMatrix/EAN), gestion du stock véhicule et inventaires.\n\nElle intègre également le pointage horaire, la déclaration des notes de frais (tickets de caisse avec photo du justificatif) et la messagerie d’équipe.',
+      },
+      {
+        id: 'portail-clients',
+        label: 'Portail Clients',
+        defaultQuestion: 'Que peuvent faire vos clients finaux depuis leur Portail Clients ?',
+        suggestions: [
+          'Supervision multi-sites du parc ?',
+          'Téléchargement des rapports PDF ?',
+          'Réponse aux relevés d’Auto-Vigilance ?',
+          'Ouverture de tickets d’assistance ?',
+        ],
+        answer:
+          'Le Portail Clients offre à vos clients finaux (collectivités, entreprises, grands comptes multi-sites) un espace extranet sécurisé disponible 24h/24. Ils y consultent la cartographie et le statut de conformité de l’ensemble de leurs défibrillateurs, téléchargent leurs rapports d’intervention PDF et leur registre de maintenance.\n\nIls peuvent également valider leurs contrôles périodiques d’Auto-Vigilance et déclarer un incident ou une demande SAV en quelques secondes.',
+      },
+      {
+        id: 'ressources-ged',
+        label: 'Ressources & GED',
+        defaultQuestion: 'Comment fonctionne le module Ressources & GED (Gestion Électronique de Documents) ?',
+        suggestions: [
+          'Centralisation des notices techniques ?',
+          'Accès depuis la Webapp Technicien ?',
+          'Archivage des certificats et contrats ?',
+          'Vidéos et guides de formation ?',
+        ],
+        answer:
+          'Le module Ressources & GED centralise toute votre bibliothèque documentaire et réglementaire : manuels constructeurs par modèle de défibrillateur, fiches de procédures techniques, certificats de conformité, documents contractuels et supports vidéo.\n\nChaque document est classé, recherchable instantanément et accessible aussi bien par les gestionnaires au bureau que par les techniciens en intervention depuis leur Webapp mobile.',
+      },
+      {
+        id: 'extension-eduxeo',
+        label: 'Extension Eduxeo',
+        defaultQuestion: 'Que comprend l’extension Eduxeo dédiée aux formations et émargements ?',
+        suggestions: [
+          'Gestion des sessions et stagiaires ?',
+          'Feuilles d’émargement numériques ?',
+          'Génération automatique des certificats ?',
+          'Quel est le tarif de l’extension Eduxeo ?',
+        ],
+        answer:
+          'L’extension Eduxeo intègre directement dans Defibeo un module complet de gestion des formations (initiation à l’utilisation du défibrillateur, gestes de premiers secours, sensibilisation) : planification des sessions, gestion du fichier des stagiaires, signature tactile des feuilles d’émargement numériques et génération automatique des attestations et certificats de formation.\n\nEduxeo est activable sur tous les forfaits pour un paiement unique de 700€ TTC lors de l’acquisition de la licence (sans aucun surcoût mensuel).',
+      },
+      {
+        id: 'extension-extincteo',
+        label: 'Extension Extincteo',
+        defaultQuestion: 'Que comprend l’extension Extincteo pour la maintenance des extincteurs ?',
+        suggestions: [
+          'Gestion du parc d’extincteurs ?',
+          'Tournées FSM et rapports GMAO incendie ?',
+          'Mutualisation avec le parc de défibrillateurs ?',
+          'Quel est le tarif de l’extension Extincteo ?',
+        ],
+        answer:
+          'L’extension Extincteo étend la puissance du FSM et de la GMAO Defibeo à la gestion et la vérification périodique des parcs d’extincteurs et matériels de sécurité incendie. Vos techniciens gèrent sur une seule et même interface leurs tournées défibrillateurs et extincteurs, saisissent leurs rapports de vérification réglementaire et partagent un Portail Client unifié.\n\nExtincteo est disponible en option sur tous les forfaits pour un coût unique de 1 000€ TTC (sans abonnement mensuel supplémentaire).',
+      },
+    ],
+  },
 
-function buildSimulatedAiResponse(questionText: string): { answer: string; topicId: string } {
+  English: {
+    htmlLang: 'en',
+    seoTitle: 'Defibeo — CMMS, FSM & Managed Services Software for Defibrillators',
+    seoDescription:
+      'Discover Defibeo, the all-in-one software for defibrillator fleet management, FSM route planning, CMMS maintenance reports, and the mobile technician webapp.',
+    mainAriaLabel: 'Official presentation and pricing of the Defibeo software',
+    logoPillText: 'Defibeo Software',
+    logoAriaLabel: 'Defibeo Software — Home',
+    logoAlt: 'Defibeo Icon',
+    langSelectAriaLabel: 'Choose language',
+    loginButtonText: 'Sign in',
+    loginButtonAriaLabel: 'Sign in to Defibeo software',
+    heroPrefix: 'Leading business software for',
+    heroTypingPhrases: ['field operations', 'managed services', 'full traceability'],
+    heroSuffix: 'of defibrillators',
+    contactButtonText: 'Contact us',
+    footerCopyright: '© 2026 Defibeo. A software solution published by Deroesch. All rights reserved.',
+    rightSectionAriaLabel: 'Defibeo interactive AI assistant — Questions and features',
+    thinkingText: 'Thinking…',
+    aiInitialTitle: 'One question, one answer',
+    aiInitialSubtitle:
+      'Select a topic or directly ask your question about the features and capabilities of the Defibeo software.',
+    newQuestionButtonText: 'New question',
+    topicsLabel: 'Topics:',
+    topicsGroupAriaLabel: 'Defibeo Topics',
+    inputPlaceholder: 'Ask your question about Defibeo...',
+    inputAriaLabel: 'Ask your question about Defibeo',
+    sendButtonAriaLabel: 'Send question',
+    aiDisclaimer:
+      'Defibeo Intelligence is an AI and can make mistakes. Please contact us for more information.',
+    contactSuccessTitle: 'Your request has been received.',
+    contactSuccessMessagePrefix:
+      'A Defibeo specialist will get back to you very shortly to assist you. You can also reach us directly at ',
+    closeButtonText: 'Close',
+    fieldNameLabel: 'Full name *',
+    fieldNamePlaceholder: 'E.g. John Smith',
+    fieldCompanyLabel: 'Company',
+    fieldCompanyPlaceholder: 'E.g. Medical360',
+    fieldEmailLabel: 'Business email *',
+    fieldEmailPlaceholder: 'E.g. contact@company.com',
+    fieldPhoneLabel: 'Phone',
+    fieldPhonePlaceholder: 'E.g. +44 7700 900000',
+    fieldMessageLabel: 'Message *',
+    fieldMessagePlaceholder: 'Specify the size of your defibrillator fleet or your questions...',
+    submitButtonText: 'Send',
+    submittingButtonText: 'Sending...',
+    otherOptionsLabel: 'Other options:',
+    fallbackAiAnswer:
+      'Defibeo brings all your business modules together in a single interface: Reports & CMMS, Field Operations & FSM, Traceability & Regulatory Compliance, Customer Support, CRM, Satisfaction, Inventory, Time Tracking, Variables, Internal Messaging, Real-Time Operations, Technician Webapp, Client Portal, Resources & DMS, as well as the Eduxeo and Extincteo extensions.',
+    topics: [
+      {
+        id: 'offres-tarifs',
+        label: 'Plans & Pricing',
+        defaultQuestion: 'What are the plans and prices (incl. tax) for the Defibeo software?',
+        suggestions: [
+          'Details of the 3 plans?',
+          'Pricing for Eduxeo & Extincteo extensions?',
+          'Discount on annual subscription?',
+          'Is the Technician Webapp included?',
+        ],
+        answer:
+          'Defibeo is available in 3 all-inclusive plans (incl. tax) featuring all platform modules and the Technician Webapp:\n• Tier 1 (up to 500 defibrillators · 1 user): €1,500 license then €150/month (or €1,500/year).\n• Tier 2 (up to 4,000 defibrillators · 6 admins + 6 technicians): €3,000 license then €300/month (or €3,000/year).\n• Tier 3 (unlimited defibrillators and users): €6,000 license then €600/month (or €6,700/year).\n\nOne-time optional add-ons (no recurring monthly fee): Eduxeo Extension (+€700) and Extincteo Extension (+€1,000).',
+      },
+      {
+        id: 'inscription-deploiement',
+        label: 'Onboarding & Deployment',
+        defaultQuestion: 'How do onboarding, data migration, and deployment work with Defibeo?',
+        suggestions: [
+          'Import my existing Excel fleet?',
+          'Setup turnaround time?',
+          'Team training and onboarding?',
+          'Custom branding with my company colors?',
+        ],
+        answer:
+          'Onboarding and deploying your Defibeo environment is fast and turnkey:\n• Dedicated environment setup: creation and customization of your platform as soon as your plan is confirmed.\n• Fleet data migration & import: assisted import of your defibrillators, clients, maintenance contracts, and expiry dates (batteries, pads) from Excel files or your legacy tool.\n• Launch & guidance: setup of administrator accounts, Technician Webapp access, and Client Portal credentials for immediate live operation.',
+      },
+      {
+        id: 'rapports-gmao',
+        label: 'Reports & CMMS',
+        defaultQuestion: 'How do maintenance reports and CMMS work in Defibeo?',
+        suggestions: [
+          'PDF generation with ECG trace?',
+          'Loaner equipment tracking?',
+          'On-site signature or PIN validation?',
+          'Office review before sending to the client?',
+        ],
+        answer:
+          'The Defibeo Reports & CMMS module automatically generates standardized, timestamped PDF maintenance reports: visual and functional checks, shock test and ECG waveform trace, installation photos, full loaner unit tracking (with active alerts while a loan is open), and on-site sign-off via touch signature or client PIN code.\n\nEvery report can be reviewed or adjusted by the back office before final approval, automatically updates the defibrillator expiry dates, and is instantly delivered to the client.',
+      },
+      {
+        id: 'interventions-fsm',
+        label: 'Operations & FSM',
+        defaultQuestion: 'How does Defibeo handle field service scheduling and FSM routes?',
+        suggestions: [
+          'Filtering by region and postal code?',
+          'Client visit notification campaigns?',
+          'Route optimization?',
+          'Bulk assignment to technicians?',
+        ],
+        answer:
+          'The FSM (Field Service Management) engine centralizes preventive and corrective maintenance scheduling. Filter your fleet by region, postal code, client, or upcoming expiry window (30/90 days), then build and assign optimized routes to your technicians in just a few clicks.\n\nDefibeo also includes automated client visit notification campaigns with response tracking, map-based route visualization, and real-time synchronization with the Technician Webapp.',
+      },
+      {
+        id: 'tracabilite',
+        label: 'Traceability',
+        defaultQuestion: 'How is regulatory traceability ensured across the defibrillator fleet?',
+        suggestions: [
+          'Battery and electrode lot tracking?',
+          'Compliance rate calculation?',
+          'Self-Monitoring email campaigns?',
+          'Géo’DAE & national registry exports?',
+        ],
+        answer:
+          'Defibeo guarantees end-to-end unit traceability for every defibrillator and accessory: serial numbers, exact geolocation, cabinet models, batch numbers, and expiry dates for batteries and electrode pads (adult and pediatric).\n\nThe platform continuously calculates fleet compliance rates, triggers automated preventive alerts, runs monthly Self-Monitoring email campaigns, and exports standardized files for national registries such as Géo’DAE / Atlasanté.',
+      },
+      {
+        id: 'support-clients',
+        label: 'Customer Support',
+        defaultQuestion: 'How does the Customer Support and service ticketing module work?',
+        suggestions: [
+          'Ticket creation via QR code?',
+          'Reporting an emergency defibrillator use?',
+          'One-click conversion into an FSM job?',
+          'Tracking New / In Progress / Resolved statuses?',
+        ],
+        answer:
+          'The Customer Support module centralizes all service requests and incident reports: defibrillator used in an emergency, status indicator fault, damaged cabinet, or consumable reorder. Tickets can be submitted by clients from their Client Portal or by scanning the QR code on the device.\n\nYour team tracks progress (New, In Progress, Resolved), dispatches an FSM field job or CRM case in one click, and automatically notifies the client at every stage.',
+      },
+      {
+        id: 'crm',
+        label: 'CRM',
+        defaultQuestion: 'What features are included in Defibeo’s built-in CRM module?',
+        suggestions: [
+          'Quotes and purchase orders?',
+          'Maintenance contract tracking?',
+          'Automated sales follow-up emails?',
+          'Pennylane accounting sync?',
+        ],
+        answer:
+          'Defibeo’s industry CRM brings together prospect tracking, multi-site accounts, managed service contracts, and sales opportunities. Create and convert quotes and purchase orders directly in the interface, log interaction history, and schedule email follow-ups.\n\nThe module is natively linked to each client’s technical fleet and includes billing synchronization (including Pennylane integration).',
+      },
+      {
+        id: 'satisfaction',
+        label: 'Satisfaction',
+        defaultQuestion: 'How does Defibeo measure customer satisfaction after field visits?',
+        suggestions: [
+          'Automated survey delivery?',
+          'Star ratings and client reviews?',
+          'Linked directly to the CMMS report?',
+          'Quality tracking per technician?',
+        ],
+        answer:
+          'The Satisfaction module lets you continuously measure the perceived quality of your field operations. After a maintenance visit, the client accesses a clean feedback page to download their PDF report, leave a star rating, and write a review.\n\nEach review is automatically linked to the job reference and assigned technician, calculating average satisfaction scores with instant drill-down into mission details.',
+      },
+      {
+        id: 'stocks',
+        label: 'Inventory',
+        defaultQuestion: 'How do inventory management, van stock, and shipments work?',
+        suggestions: [
+          'Central warehouse and technician van stock?',
+          'Traceability of distributed consumables?',
+          'Supplier purchase orders and shipments?',
+          'Technician stock audits?',
+        ],
+        answer:
+          'Defibeo manages your entire supply chain across three complementary views: Central Warehouse Stock, Technician Van Stock assigned to each field engineer, and the history of Distributed Stock installed during interventions.\n\nTrack quantities, low-stock thresholds, lot numbers, and expiry dates, manage supplier orders and outbound shipments (with packing lists), and perform stock audits from the Webapp or back office.',
+      },
+      {
+        id: 'temps',
+        label: 'Time Tracking',
+        defaultQuestion: 'How do working time tracking and clock-ins work in Defibeo?',
+        suggestions: [
+          'Clock-in from the mobile Webapp?',
+          'Break and daily shift tracking?',
+          'Timesheets per employee?',
+          'Payroll hours export?',
+        ],
+        answer:
+          'The Time Tracking module provides accurate time logging for technicians and staff. From their mobile Webapp or workstation, team members record shift start, breaks, and shift end in a single tap.\n\nManagers get a consolidated dashboard automatically calculating hours worked, daily shift spans, and weekly or monthly totals, with direct timesheet export for HR and payroll.',
+      },
+      {
+        id: 'variables',
+        label: 'Variables',
+        defaultQuestion: 'What is the Variables module used for in Defibeo configuration?',
+        suggestions: [
+          'Catalog of defibrillator models?',
+          'Battery and electrode models?',
+          'Cabinet models and lifespans?',
+          'Standardizing field data entry?',
+        ],
+        answer:
+          'The Variables module is the central technical repository of your Defibeo environment. Configure your official catalogs of defibrillator models, cabinet models, electrode models, and battery models along with their brands and specifications.\n\nThis master catalog automatically populates all back-office and Technician Webapp forms to ensure fast, standardized, error-free data entry across your entire fleet.',
+      },
+      {
+        id: 'messagerie',
+        label: 'Messaging',
+        defaultQuestion: 'How does internal Messaging work between the office and field technicians?',
+        suggestions: [
+          'Smart “/” slash command?',
+          'Sharing defibrillator cards and reports?',
+          'Sending photos and documents?',
+          'Real-time synchronization?',
+        ],
+        answer:
+          'Built-in Messaging connects your back-office staff and field technicians in real time without relying on insecure third-party chat apps. It supports photo sharing, document attachments, and live presence indicators.\n\nIts standout feature is the smart “/” command: typing “/” in the message box lets you mention and insert an interactive Defibrillator card, Client, CMMS Report, or FSM Mission in one click.',
+      },
+      {
+        id: 'situation-temps-reel',
+        label: 'Real-Time Operations',
+        defaultQuestion: 'What does the Real-Time Operations view and TV screen mode offer?',
+        suggestions: [
+          'Live map of field operations?',
+          'Route completion progress?',
+          'Fullscreen / TV Wall projection mode?',
+          'Priority support alert visualization?',
+        ],
+        answer:
+          'The Real-Time Operations module acts as a live operational control tower. It displays on an interactive map the live location and progress of the day’s interventions, key performance metrics (completed, in-progress, and remaining stops), and priority alerts.\n\nIt includes a high-contrast TV Projection mode designed for continuous display on wall screens in your supervision room.',
+      },
+      {
+        id: 'webapp-technicien',
+        label: 'Technician Webapp',
+        defaultQuestion: 'What features are included in the smartphone Technician Webapp?',
+        suggestions: [
+          'Daily route sheet and GPS navigation?',
+          'Camera barcode and lot scanning?',
+          'Expense receipt capture?',
+          'Is the Webapp included in all plans?',
+        ],
+        answer:
+          'Natively included in all Defibeo plans, the Technician Webapp provides a fast mobile interface built for the field: FSM mission schedule, one-tap GPS navigation, guided CMMS report entry with camera optical scanning for serial numbers and barcodes (DataMatrix/EAN), and van stock management.\n\nIt also includes time clock-in, expense reporting (receipt photo capture), and team messaging.',
+      },
+      {
+        id: 'portail-clients',
+        label: 'Client Portal',
+        defaultQuestion: 'What can your end customers do from their Client Portal?',
+        suggestions: [
+          'Multi-site fleet supervision?',
+          'Downloading PDF maintenance reports?',
+          'Submitting Self-Monitoring checks?',
+          'Opening support tickets?',
+        ],
+        answer:
+          'The Client Portal gives your end customers (municipalities, businesses, multi-site accounts) a secure 24/7 extranet. They can view the map and compliance status of all their defibrillators, download PDF intervention reports, and access their digital maintenance logbook.\n\nThey can also validate periodic Self-Monitoring checks and report an incident or service request in seconds.',
+      },
+      {
+        id: 'ressources-ged',
+        label: 'Resources & DMS',
+        defaultQuestion: 'How does the Resources & DMS (Document Management System) module work?',
+        suggestions: [
+          'Centralized technical manuals?',
+          'Accessible from the Technician Webapp?',
+          'Archiving certificates and contracts?',
+          'Training videos and guides?',
+        ],
+        answer:
+          'The Resources & DMS module centralizes your entire technical and regulatory document library: manufacturer manuals by defibrillator model, technical procedure sheets, compliance certificates, contracts, and video guides.\n\nEvery document is organized, instantly searchable, and accessible both to office managers and to field technicians via their mobile Webapp.',
+      },
+      {
+        id: 'extension-eduxeo',
+        label: 'Eduxeo Extension',
+        defaultQuestion: 'What is included in the Eduxeo extension for training and attendance sheets?',
+        suggestions: [
+          'Session and trainee management?',
+          'Digital attendance sign-in sheets?',
+          'Automated certificate generation?',
+          'What is the price of the Eduxeo extension?',
+        ],
+        answer:
+          'The Eduxeo extension embeds a complete training management module directly inside Defibeo (defibrillator awareness, first-aid training, instruction sessions): session scheduling, trainee roster management, digital touch-signature attendance sheets, and automatic generation of training certificates.\n\nEduxeo can be activated on any plan for a one-time payment of €700 incl. tax when purchasing the license (with no extra monthly fee).',
+      },
+      {
+        id: 'extension-extincteo',
+        label: 'Extincteo Extension',
+        defaultQuestion: 'What is included in the Extincteo extension for fire extinguisher maintenance?',
+        suggestions: [
+          'Fire extinguisher fleet management?',
+          'Combined FSM routes and fire CMMS reports?',
+          'Unified with the defibrillator fleet?',
+          'What is the price of the Extincteo extension?',
+        ],
+        answer:
+          'The Extincteo extension expands Defibeo’s FSM and CMMS power to the management and periodic inspection of fire extinguishers and fire safety equipment. Your technicians manage both defibrillator and extinguisher visits in a single interface, complete regulatory inspection reports, and share a unified Client Portal.\n\nExtincteo is available on all plans for a one-time fee of €1,000 incl. tax (with no additional monthly subscription).',
+      },
+    ],
+  },
+
+  Deutsch: {
+    htmlLang: 'de',
+    seoTitle: 'Defibeo — Instandhaltungs-, FSM- & Verwaltungssoftware für Defibrillatoren',
+    seoDescription:
+      'Entdecken Sie Defibeo, die All-in-One-Software für das Management von Defibrillatoren, FSM-Tourenplanung, GMAO-Wartungsberichte und die mobile Techniker-Webapp.',
+    mainAriaLabel: 'Offizielle Vorstellung und Preise der Defibeo-Software',
+    logoPillText: 'Defibeo-Software',
+    logoAriaLabel: 'Defibeo-Software — Startseite',
+    logoAlt: 'Defibeo-Symbol',
+    langSelectAriaLabel: 'Sprache wählen',
+    loginButtonText: 'Anmelden',
+    loginButtonAriaLabel: 'Anmeldung bei der Defibeo-Software',
+    heroPrefix: 'Führende Branchensoftware für',
+    heroTypingPhrases: ['Wartungseinsätze', 'das Parkmanagement', 'die Rückverfolgbarkeit'],
+    heroSuffix: 'von Defibrillatoren',
+    contactButtonText: 'Kontaktieren Sie uns',
+    footerCopyright: '© 2026 Defibeo. Eine Softwarelösung von Deroesch. Alle Rechte vorbehalten.',
+    rightSectionAriaLabel: 'Interaktiver KI-Assistent von Defibeo — Fragen und Funktionen',
+    thinkingText: 'Nachdenken…',
+    aiInitialTitle: 'Eine Frage, eine Antwort',
+    aiInitialSubtitle:
+      'Wählen Sie ein Thema oder stellen Sie direkt Ihre Frage zu den Funktionen und Möglichkeiten der Defibeo-Software.',
+    newQuestionButtonText: 'Neue Frage',
+    topicsLabel: 'Themen:',
+    topicsGroupAriaLabel: 'Defibeo-Themen',
+    inputPlaceholder: 'Stellen Sie Ihre Frage zu Defibeo...',
+    inputAriaLabel: 'Stellen Sie Ihre Frage zu Defibeo',
+    sendButtonAriaLabel: 'Frage senden',
+    aiDisclaimer:
+      'Defibeo Intelligence ist eine KI und kann Fehler machen. Bitte kontaktieren Sie uns für weitere Informationen.',
+    contactSuccessTitle: 'Ihre Anfrage wurde erfolgreich registriert.',
+    contactSuccessMessagePrefix:
+      'Ein Defibeo-Spezialist wird sich in Kürze bei Ihnen melden, um Sie zu begleiten. Sie erreichen uns auch direkt unter ',
+    closeButtonText: 'Schließen',
+    fieldNameLabel: 'Vor- und Nachname *',
+    fieldNamePlaceholder: 'Z. B. Max Mustermann',
+    fieldCompanyLabel: 'Unternehmen',
+    fieldCompanyPlaceholder: 'Z. B. Medical360',
+    fieldEmailLabel: 'Geschäftliche E-Mail *',
+    fieldEmailPlaceholder: 'Z. B. kontakt@unternehmen.de',
+    fieldPhoneLabel: 'Telefon',
+    fieldPhonePlaceholder: 'Z. B. +49 170 1234567',
+    fieldMessageLabel: 'Nachricht *',
+    fieldMessagePlaceholder: 'Geben Sie die Größe Ihres Bestands oder Ihre Fragen an...',
+    submitButtonText: 'Senden',
+    submittingButtonText: 'Wird gesendet...',
+    otherOptionsLabel: 'Weitere Optionen:',
+    fallbackAiAnswer:
+      'Defibeo vereint alle Fachmodule auf einer einzigen Oberfläche: Berichte & Instandhaltung (GMAO), Einsätze & FSM, Rückverfolgbarkeit & Konformität, Kundensupport, CRM, Kundenzufriedenheit, Lager & Bestände, Zeiterfassung, Variablen, Interner Chat, Echtzeit-Lagebild, Techniker-Webapp, Kundenportal, Ressourcen & DMS sowie die Erweiterungen Eduxeo und Extincteo.',
+    topics: [
+      {
+        id: 'offres-tarifs',
+        label: 'Angebote & Preise',
+        defaultQuestion: 'Welche Pakete und Bruttopreise gibt es für die Defibeo-Software?',
+        suggestions: [
+          'Details zu den 3 Paketen?',
+          'Preise der Erweiterungen Eduxeo & Extincteo?',
+          'Vorteil beim Jahresabonnement?',
+          'Ist die Techniker-Webapp enthalten?',
+        ],
+        answer:
+          'Defibeo wird in 3 Komplettpaketen (inkl. MwSt.) angeboten, die sämtliche Funktionen der Plattform sowie die Techniker-Webapp beinhalten:\n• Tarif 1 (bis zu 500 Defibrillatoren · 1 Nutzer): Lizenz 1.500 € inkl. MwSt., danach 150 € inkl. MwSt./Monat (oder 1.500 €/Jahr).\n• Tarif 2 (bis zu 4.000 Defibrillatoren · 6 Admins + 6 Techniker): Lizenz 3.000 € inkl. MwSt., danach 300 € inkl. MwSt./Monat (oder 3.000 €/Jahr).\n• Tarif 3 (unbegrenzte Defibrillatoren und Nutzer): Lizenz 6.000 € inkl. MwSt., danach 600 € inkl. MwSt./Monat (oder 6.700 €/Jahr).\n\nOptionen zum Einmalpreis (ohne monatliche Zusatzkosten): Erweiterung Eduxeo (+700 € inkl. MwSt.) und Erweiterung Extincteo (+1.000 € inkl. MwSt.).',
+      },
+      {
+        id: 'inscription-deploiement',
+        label: 'Registrierung & Einführung',
+        defaultQuestion: 'Wie laufen Registrierung, Datenübernahme und Einführung von Defibeo ab?',
+        suggestions: [
+          'Import meiner bestehenden Excel-Bestandsliste?',
+          'Dauer bis zur Inbetriebnahme?',
+          'Begleitung und Schulung der Teams?',
+          'Anpassung an mein Unternehmensdesign?',
+        ],
+        answer:
+          'Die Registrierung und Bereitstellung Ihrer Defibeo-Umgebung erfolgen schnell und schlüsselfertig:\n• Einrichtung Ihrer dedizierten Umgebung: Erstellung und Personalisierung Ihrer Plattform direkt nach Freigabe Ihres Tarifs.\n• Datenübernahme & Bestandsimport: Unterstützter Import Ihrer Defibrillatoren, Kunden, Verträge und Ablaufdaten (Batterien, Elektroden) aus Excel-Dateien oder Ihrem bisherigen System.\n• Go-Live & Begleitung: Konfiguration der Administratorenkonten, der Techniker-Webapp und der Kundenportal-Zugänge für den sofortigen produktiven Einsatz.',
+      },
+      {
+        id: 'rapports-gmao',
+        label: 'Berichte & Instandhaltung',
+        defaultQuestion: 'Wie funktionieren Einsatzberichte und Instandhaltung (GMAO) in Defibeo?',
+        suggestions: [
+          'PDF-Erstellung mit EKG-Kurve?',
+          'Verwaltung von Leihgeräten?',
+          'Freigabe per Unterschrift oder PIN-Code?',
+          'Prüfung im Büro vor dem Kundenversand?',
+        ],
+        answer:
+          'Das Modul Berichte & Instandhaltung erstellt automatisch normgerechte, zeitgestempelte PDF-Wartungsberichte: Sicht- und Funktionsprüfungen, Schocktest und EKG-Kurve, Installationsfotos, vollständige Verwaltung von Leihgeräten (mit aktivem Hinweis während der Leihdauer) sowie Vor-Ort-Bestätigung per Touch-Unterschrift oder Kunden-PIN.\n\nJeder Bericht kann vor der endgültigen Freigabe im Büro geprüft oder korrigiert werden, aktualisiert automatisch die Ablaufdaten des Defibrillators und wird sofort an den Kunden übermittelt.',
+      },
+      {
+        id: 'interventions-fsm',
+        label: 'Einsätze & FSM',
+        defaultQuestion: 'Wie steuert Defibeo die Einsatzplanung und FSM-Wartungstouren?',
+        suggestions: [
+          'Filterung nach Gebiet und Postleitzahl?',
+          'Terminankündigungen an Kunden?',
+          'Routenoptimierung?',
+          'Massenzuweisung an Techniker?',
+        ],
+        answer:
+          'Die FSM-Engine (Field Service Management) zentralisiert die Planung Ihrer präventiven und kurativen Wartungen. Filtern Sie Ihren Bestand nach Region, Postleitzahl, Kunde oder Ablauffrist (30/90 Tage) und erstellen bzw.weisen Sie Ihren Technikern mit wenigen Klicks optimierte Touren zu.\n\nDefibeo umfasst zudem Ankündigungskampagnen inklusive Rückmeldungsverfolgung, Kartenansicht der Fahrtrouten und Echtzeit-Synchronisation mit der Techniker-Webapp.',
+      },
+      {
+        id: 'tracabilite',
+        label: 'Rückverfolgbarkeit',
+        defaultQuestion: 'Wie wird die gesetzliche Rückverfolgbarkeit des Defibrillator-Bestands sichergestellt?',
+        suggestions: [
+          'Chargenverfolgung für Batterien und Elektroden?',
+          'Berechnung der Konformitätsquote?',
+          'Automatische Eigenkontroll-Kampagnen?',
+          'Standardisierte Register-Exporte?',
+        ],
+        answer:
+          'Defibeo gewährleistet eine lückenlose Einzelverfolgung jedes Defibrillators und Zubehörs: Seriennummern, exakter Standort, Wandkasten-Modelle, Chargennummern sowie Ablaufdaten von Batterien und Elektroden (Erwachsene und Kinder).\n\nDie Plattform berechnet laufend die Konformitätsquote des Bestands, löst automatische Vorwarnungen aus, steuert monatliche Eigenkontroll-Kampagnen per E-Mail und erstellt normierte Register-Exporte.',
+      },
+      {
+        id: 'support-clients',
+        label: 'Kundensupport',
+        defaultQuestion: 'Wie funktionieren das Modul Kundensupport und das Service-Ticketsystem?',
+        suggestions: [
+          'Ticketeröffnung per QR-Code?',
+          'Meldung eines eingesetzten Defibrillators?',
+          'Umwandlung in einen FSM-Einsatz?',
+          'Statusverfolgung Neu / In Bearbeitung / Gelöst?',
+        ],
+        answer:
+          'Das Modul Kundensupport bündelt alle Serviceanfragen und Störungsmeldungen: im Notfall eingesetzter Defibrillator, blinkende Statusanzeige, beschädigter Wandkasten oder Nachbestellung von Verbrauchsmaterial. Tickets können vom Kunden im Kundenportal oder durch Scannen des QR-Codes am Gerät erstellt werden.\n\nIhre Teams verfolgen den Bearbeitungsstand (Neu, In Bearbeitung, Gelöst), lösen mit einem Klick einen FSM-Einsatz oder CRM-Vorgang aus und informieren den Kunden automatisch bei jedem Schritt.',
+      },
+      {
+        id: 'crm',
+        label: 'CRM',
+        defaultQuestion: 'Welche Funktionen bietet das in Defibeo integrierte CRM-Modul?',
+        suggestions: [
+          'Verwaltung von Angeboten und Aufträgen?',
+          'Überwachung von Wartungsverträgen?',
+          'Vertriebs-Follow-ups per E-Mail?',
+          'Buchhaltungs-Synchronisation mit Pennylane?',
+        ],
+        answer:
+          'Das Branchen-CRM von Defibeo vereint die Betreuung Ihrer Interessenten, Multi-Site-Kunden, Wartungsverträge und Verkaufschancen. Erstellen und wandeln Sie Angebote sowie Auftragsbestätigungen direkt in der Oberfläche um, dokumentieren Sie die Kommunikationshistorie und planen Sie E-Mail-Nachfassaktionen.\n\nDas Modul ist direkt mit dem technischen Gerätebestand des Kunden verknüpft und bietet eine Schnittstelle zur Rechnungsstellung (u. a. über Pennylane).',
+      },
+      {
+        id: 'satisfaction',
+        label: 'Zufriedenheit',
+        defaultQuestion: 'Wie misst Defibeo die Kundenzufriedenheit nach Wartungseinsätzen?',
+        suggestions: [
+          'Automatischer Fragebogenversand?',
+          'Sternebewertung und Kundenkommentare?',
+          'Verknüpfung mit dem Wartungsbericht?',
+          'Qualitätsauswertung pro Techniker?',
+        ],
+        answer:
+          'Mit dem Modul Zufriedenheit messen Sie kontinuierlich die wahrgenommene Qualität Ihrer Außendiensteinsätze. Nach einer Wartung erhält der Kunde Zugriff auf ein übersichtliches Bewertungsformular, über das er seinen PDF-Bericht herunterladen, eine Sternebewertung abgeben und einen Kommentar hinterlassen kann.\n\nJede Bewertung wird automatisch mit der Einsatzreferenz und dem zuständigen Techniker verknüpft – inklusive Durchschnittsnote und Direktzugriff auf die Einsatzdetails.',
+      },
+      {
+        id: 'stocks',
+        label: 'Lager & Bestände',
+        defaultQuestion: 'Wie funktionieren Lagerverwaltung, Fahrzeugbestände und Versand?',
+        suggestions: [
+          'Zentrallager und Fahrzeugbestände?',
+          'Rückverfolgbarkeit verbauter Artikel?',
+          'Lieferantenbestellungen und Versand?',
+          'Techniker-Inventuren?',
+        ],
+        answer:
+          'Defibeo steuert Ihre gesamte Logistikkette über drei Ansichten: das Zentrallager, die jedem Techniker zugewiesenen Fahrzeugbestände sowie die Historie der bei Einsätzen verbauten Artikel.\n\nSie überwachen Mengen, Meldebestände, Chargennummern und Ablaufdaten, verwalten Lieferantenbestellungen sowie Sendungen (inkl. Packlisten) und führen Inventuren direkt über die Webapp oder das Backoffice durch.',
+      },
+      {
+        id: 'temps',
+        label: 'Zeiterfassung',
+        defaultQuestion: 'Wie funktioniert die Arbeitszeiterfassung in Defibeo?',
+        suggestions: [
+          'Stempeln über die mobile Webapp?',
+          'Erfassung von Pausen und Tagesarbeitszeit?',
+          'Stundenzettel pro Mitarbeiter?',
+          'Export für die Lohnabrechnung?',
+        ],
+        answer:
+          'Das Modul Zeiterfassung gewährleistet eine präzise Stundenerfassung Ihrer Techniker und Mitarbeiter. Über die mobile Webapp oder am Arbeitsplatz erfassen die Teams Arbeitsbeginn, Pausen und Feierabend mit einem Klick.\n\nVerantwortliche verfügen über ein konsolidiertes Dashboard mit automatischer Berechnung der Arbeitszeiten, Tagesamplituden sowie Wochen- und Monatssummen inklusive Direktexport für die Lohnabrechnung.',
+      },
+      {
+        id: 'variables',
+        label: 'Variablen',
+        defaultQuestion: 'Wozu dient das Modul Variablen in der Konfiguration von Defibeo?',
+        suggestions: [
+          'Katalog der Defibrillator-Modelle?',
+          'Batterie- und Elektrodenmodelle?',
+          'Wandkasten-Modelle und Laufzeiten?',
+          'Standardisierung der Datenerfassung?',
+        ],
+        answer:
+          'Das Modul Variablen bildet den zentralen technischen Stammdatenkatalog Ihrer Defibeo-Umgebung. Hier pflegen Sie Ihre offiziellen Kataloge für Defibrillator-Modelle, Wandkästen, Elektroden- und Batteriemodelle samt Marken und technischen Eigenschaften.\n\nDieser Stammdatenkatalog speist automatisch alle Formulare im Büro und in der Techniker-Webapp, um eine schnelle, standardisierte und fehlerfreie Erfassung sicherzustellen.',
+      },
+      {
+        id: 'messagerie',
+        label: 'Nachrichten',
+        defaultQuestion: 'Wie funktioniert der interne Chat zwischen Büro und Technikern?',
+        suggestions: [
+          'Intelligenter Kurzbefehl „/“?',
+          'Teilen von Defibrillator-Karten und Berichten?',
+          'Versand von Fotos und Dokumenten?',
+          'Echtzeit-Synchronisation?',
+        ],
+        answer:
+          'Der integrierte Nachrichtendienst verbindet Innendienst und Außendiensttechniker in Echtzeit, ohne auf unsichere externe Apps zurückzugreifen. Er unterstützt den Versand von Fotos, Dokumenten sowie Online-Statusanzeigen.\n\nDas Highlight ist der intelligente Befehl „/“: Durch Eingabe von „/“ im Nachrichtenfeld können Sie mit einem Klick eine interaktive Defibrillator-Karte, einen Kunden, einen Wartungsbericht oder einen FSM-Auftrag einfügen.',
+      },
+      {
+        id: 'situation-temps-reel',
+        label: 'Echtzeit-Lagebild',
+        defaultQuestion: 'Was bieten die Ansicht Echtzeit-Lagebild und der TV-Wandbildschirm-Modus?',
+        suggestions: [
+          'Live-Kartenansicht der Einsätze?',
+          'Fortschritt der Tagestouren?',
+          'Vollbild- / TV-Projektionsmodus?',
+          'Anzeige dringender Service-Warnungen?',
+        ],
+        answer:
+          'Das Modul Echtzeit-Lagebild fungiert als operative Leitstelle. Es zeigt auf einer interaktiven Karte live die Position und den Fortschritt der Tageseinsätze, Leistungskennzahlen (erledigte, laufende und verbleibende Stationen) sowie prioritäre Warnmeldungen.\n\nEin kontraststarker TV-Projektionsmodus ermöglicht die dauerhafte Anzeige auf Wandbildschirmen in Ihrer Disposition.',
+      },
+      {
+        id: 'webapp-technicien',
+        label: 'Techniker-Webapp',
+        defaultQuestion: 'Welche Funktionen bietet die Techniker-Webapp auf dem Smartphone?',
+        suggestions: [
+          'Tourenplan und GPS-Navigation?',
+          'Optischer Kamera-Scan von Barcodes und Chargen?',
+          'Erfassung von Kassenbelegen / Spesen?',
+          'Ist die Webapp in den Tarifen enthalten?',
+        ],
+        answer:
+          'Die in allen Defibeo-Tarifen enthaltene Techniker-Webapp bietet eine flüssige mobile Oberfläche für den Außendienst: Einsicht in den FSM-Tourenplan, Start der GPS-Navigation, geführte Eingabe der Wartungsberichte mit Kamera-Scan für Seriennummern und Barcodes (DataMatrix/EAN) sowie Verwaltung des Fahrzeugbestands.\n\nZudem sind Zeiterfassung, Spesenerfassung (Kassenbeleg per Foto) und Team-Chat direkt integriert.',
+      },
+      {
+        id: 'portail-clients',
+        label: 'Kundenportal',
+        defaultQuestion: 'Was können Ihre Endkunden in ihrem Kundenportal tun?',
+        suggestions: [
+          'Standortübergreifende Bestandsübersicht?',
+          'Download der PDF-Wartungsberichte?',
+          'Rückmeldung zu Eigenkontrollen?',
+          'Eröffnung von Support-Tickets?',
+        ],
+        answer:
+          'Das Kundenportal bietet Ihren Endkunden (Kommunen, Unternehmen, Filialbetriebe) ein sicheres 24/7-Extranet. Dort sehen sie Karte und Konformitätsstatus all ihrer Defibrillatoren ein, laden PDF-Einsatzberichte herunter und greifen auf ihr digitales Wartungsbuch zu.\n\nDarüber hinaus können Kunden regelmäßige Eigenkontrollen bestätigen und in wenigen Sekunden eine Störung oder Serviceanfrage melden.',
+      },
+      {
+        id: 'ressources-ged',
+        label: 'Ressourcen & DMS',
+        defaultQuestion: 'Wie funktioniert das Modul Ressourcen & DMS (Dokumentenmanagementsystem)?',
+        suggestions: [
+          'Zentralisierung technischer Handbücher?',
+          'Zugriff über die Techniker-Webapp?',
+          'Archivierung von Zertifikaten und Verträgen?',
+          'Schulungsvideos und Leitfäden?',
+        ],
+        answer:
+          'Das Modul Ressourcen & DMS zentralisiert Ihre gesamte Dokumenten- und Rechtsbibliothek: Herstellerhandbücher je Defibrillator-Modell, technische Verfahrensanweisungen, Konformitätszertifikate, Vertragsdokumente und Videoanleitungen.\n\nJedes Dokument ist strukturiert abgelegt, sofort durchsuchbar und sowohl im Büro als auch unterwegs in der Techniker-Webapp abrufbar.',
+      },
+      {
+        id: 'extension-eduxeo',
+        label: 'Erweiterung Eduxeo',
+        defaultQuestion: 'Was umfasst die Erweiterung Eduxeo für Schulungen und Teilnehmerlisten?',
+        suggestions: [
+          'Verwaltung von Kursen und Teilnehmern?',
+          'Digitale Anwesenheitslisten?',
+          'Automatische Zertifikatserstellung?',
+          'Was kostet die Erweiterung Eduxeo?',
+        ],
+        answer:
+          'Die Erweiterung Eduxeo integriert ein komplettes Schulungsmodul direkt in Defibeo (Defibrillator-Einweisung, Erste-Hilfe-Kurse, Sensibilisierung): Planung von Schulungsterminen, Teilnehmerverwaltung, digitale Unterschrift auf Anwesenheitslisten und automatische Erstellung von Teilnahmebescheinigungen.\n\nEduxeo kann in jedem Tarif gegen eine einmalige Gebühr von 700 € inkl. MwSt. beim Lizenzerwerb aktiviert werden (ohne monatliche Zusatzkosten).',
+      },
+      {
+        id: 'extension-extincteo',
+        label: 'Erweiterung Extincteo',
+        defaultQuestion: 'Was umfasst die Erweiterung Extincteo für die Wartung von Feuerlöschern?',
+        suggestions: [
+          'Verwaltung von Feuerlöscher-Beständen?',
+          'Kombinierte FSM-Touren und Brandschutzberichte?',
+          'Bündelung mit dem Defibrillator-Bestand?',
+          'Was kostet die Erweiterung Extincteo?',
+        ],
+        answer:
+          'Die Erweiterung Extincteo erweitert die FSM- und Instandhaltungsfunktionen von Defibeo auf die Verwaltung und regelmäßige Prüfung von Feuerlöschern und Brandschutzausrüstung. Ihre Techniker steuern Defibrillator- und Feuerlöscher-Termine über eine einzige Oberfläche, erfassen Prüfberichte und nutzen ein gemeinsames Kundenportal.\n\nExtincteo ist als Option in allen Tarifen zum Einmalpreis von 1.000 € inkl. MwSt. erhältlich (ohne zusätzliches Monatsabo).',
+      },
+    ],
+  },
+
+  Português: {
+    htmlLang: 'pt',
+    seoTitle: 'Defibeo — Software de Manutenção, FSM & Gestão de Desfibrilhadores',
+    seoDescription:
+      'Descubra o Defibeo, o software tudo-em-um para a gestão de parques de desfibrilhadores, planeamento de rotas FSM, relatórios de manutenção e aplicação móvel para técnicos.',
+    mainAriaLabel: 'Apresentação oficial e preços do software Defibeo',
+    logoPillText: 'Software Defibeo',
+    logoAriaLabel: 'Software Defibeo — Início',
+    logoAlt: 'Ícone Defibeo',
+    langSelectAriaLabel: 'Escolher idioma',
+    loginButtonText: 'Iniciar sessão',
+    loginButtonAriaLabel: 'Iniciar sessão no software Defibeo',
+    heroPrefix: 'Software de gestão líder para',
+    heroTypingPhrases: ['as intervenções', 'a gestão integrada', 'a rastreabilidade'],
+    heroSuffix: 'de desfibrilhadores',
+    contactButtonText: 'Contacte-nos',
+    footerCopyright: '© 2026 Defibeo. Uma solução editada pela Deroesch. Todos os direitos reservados.',
+    rightSectionAriaLabel: 'Assistente IA interativo Defibeo — Questões e funcionalidades',
+    thinkingText: 'A refletir…',
+    aiInitialTitle: 'Uma pergunta, uma resposta',
+    aiInitialSubtitle:
+      'Selecione um tópico ou coloque diretamente a sua questão sobre as funcionalidades e capacidades do software Defibeo.',
+    newQuestionButtonText: 'Nova pergunta',
+    topicsLabel: 'Tópicos:',
+    topicsGroupAriaLabel: 'Tópicos Defibeo',
+    inputPlaceholder: 'Coloque a sua questão sobre o Defibeo...',
+    inputAriaLabel: 'Coloque a sua questão sobre o Defibeo',
+    sendButtonAriaLabel: 'Enviar questão',
+    aiDisclaimer:
+      'A Defibeo Intelligence é uma IA e pode cometer erros. Contacte-nos para mais informações.',
+    contactSuccessTitle: 'O seu pedido foi registado com sucesso.',
+    contactSuccessMessagePrefix:
+      'Um especialista Defibeo entrará em contacto consigo muito brevemente para o acompanhar. Também nos pode contactar diretamente através de ',
+    closeButtonText: 'Fechar',
+    fieldNameLabel: 'Nome completo *',
+    fieldNamePlaceholder: 'Ex.: João Silva',
+    fieldCompanyLabel: 'Empresa',
+    fieldCompanyPlaceholder: 'Ex.: Medical360',
+    fieldEmailLabel: 'Email profissional *',
+    fieldEmailPlaceholder: 'Ex.: contacto@empresa.pt',
+    fieldPhoneLabel: 'Telefone',
+    fieldPhonePlaceholder: 'Ex.: +351 912 345 678',
+    fieldMessageLabel: 'Mensagem *',
+    fieldMessagePlaceholder: 'Indique a dimensão do seu parque ou as suas questões...',
+    submitButtonText: 'Enviar',
+    submittingButtonText: 'A enviar...',
+    otherOptionsLabel: 'Outras opções:',
+    fallbackAiAnswer:
+      'O Defibeo reúne numa interface única todos os seus módulos operacionais: Relatórios & Manutenção (GMAO), Intervenções & FSM, Rastreabilidade & Conformidade, Suporte ao Cliente, CRM, Satisfação, Stocks, Tempos de Trabalho, Variáveis, Mensagens Internas, Situação em Tempo Real, Webapp Técnico, Portal de Clientes, Recursos & GED, bem como as extensões Eduxeo e Extincteo.',
+    topics: [
+      {
+        id: 'offres-tarifs',
+        label: 'Planos & Preços',
+        defaultQuestion: 'Quais são os planos e preços (com IVA) do software Defibeo?',
+        suggestions: [
+          'Detalhe dos 3 planos com IVA?',
+          'Preço das extensões Eduxeo & Extincteo?',
+          'Desconto na subscrição anual?',
+          'A Webapp Técnico está incluída?',
+        ],
+        answer:
+          'O Defibeo é disponibilizado em 3 planos com IVA incluído que abrangem todas as funcionalidades da plataforma e a Webapp Técnico:\n• Plano 1 (até 500 desfibrilhadores · 1 utilizador): Licença de 1 500€ c/ IVA e depois 150€ c/ IVA/mês (ou 1 500€ c/ IVA/ano).\n• Plano 2 (até 4 000 desfibrilhadores · 6 admins + 6 técnicos): Licença de 3 000€ c/ IVA e depois 300€ c/ IVA/mês (ou 3 000€ c/ IVA/ano).\n• Plano 3 (desfibrilhadores e utilizadores ilimitados): Licença de 6 000€ c/ IVA e depois 600€ c/ IVA/mês (ou 6 700€ c/ IVA/ano).\n\nOpções de pagamento único (sem custo mensal adicional): Extensão Eduxeo (+700€ c/ IVA) e Extensão Extincteo (+1 000€ c/ IVA).',
+      },
+      {
+        id: 'inscription-deploiement',
+        label: 'Adesão & Implementação',
+        defaultQuestion: 'Como decorrem a adesão, a migração de dados e a implementação do Defibeo?',
+        suggestions: [
+          'Importação do meu parque Excel existente?',
+          'Prazo de entrada em funcionamento?',
+          'Acompanhamento e formação das equipas?',
+          'Personalização com as cores da minha empresa?',
+        ],
+        answer:
+          'A adesão e a implementação do seu ambiente Defibeo são rápidas e chave-na-mão:\n• Abertura do seu ambiente dedicado: criação e personalização da sua plataforma assim que o plano é validado.\n• Migração e importação do parque: importação assistida dos seus desfibrilhadores, clientes, contratos e datas de validade (baterias, elétrodos) a partir de ficheiros Excel ou da sua ferramenta atual.\n• Arranque & acompanhamento: configuração das contas de administrador, da Webapp Técnico e dos acessos ao Portal de Clientes para utilização imediata.',
+      },
+      {
+        id: 'rapports-gmao',
+        label: 'Relatórios & Manutenção',
+        defaultQuestion: 'Como funcionam os relatórios de intervenção e a manutenção (GMAO) no Defibeo?',
+        suggestions: [
+          'Geração de PDF com traçado ECG?',
+          'Gestão de equipamentos de empréstimo?',
+          'Validação por assinatura ou código PIN?',
+          'Revisão antes do envio ao cliente?',
+        ],
+        answer:
+          'O módulo Relatórios & Manutenção do Defibeo gera automaticamente relatórios de intervenção em PDF normalizados e com carimbo temporal: controlos visuais e funcionais, teste de choque e traçado ECG, fotografias de instalação, gestão completa de equipamentos de empréstimo (com alerta ativo enquanto o empréstimo decorre) e validação no local por assinatura tátil ou código PIN do cliente.\n\nCada relatório pode ser revisto no escritório antes da validação final, atualiza automaticamente as datas de validade do desfibrilhador e é enviado instantaneamente ao cliente.',
+      },
+      {
+        id: 'interventions-fsm',
+        label: 'Intervenções & FSM',
+        defaultQuestion: 'Como é que o Defibeo gere o planeamento de intervenções e rotas FSM?',
+        suggestions: [
+          'Filtragem por região e código postal?',
+          'Campanhas de aviso prévio ao cliente?',
+          'Otimização de itinerários?',
+          'Atribuição em massa aos técnicos?',
+        ],
+        answer:
+          'O motor FSM (Field Service Management) centraliza o planeamento das suas manutenções preventivas e corretivas. Filtre o seu parque por região, código postal, cliente ou prazo de validade (30/90 dias) e crie e atribua rotas otimizadas aos seus técnicos em poucos cliques.\n\nO Defibeo integra também campanhas de notificação de visita com acompanhamento das respostas dos clientes, visualização cartográfica dos itinerários e sincronização em tempo real com a Webapp Técnico.',
+      },
+      {
+        id: 'tracabilite',
+        label: 'Rastreabilidade',
+        defaultQuestion: 'Como é assegurada a rastreabilidade regulamentar do parque de desfibrilhadores?',
+        suggestions: [
+          'Controlo de lotes de baterias e elétrodos?',
+          'Cálculo da taxa de conformidade?',
+          'Campanhas de Autovigilância?',
+          'Exportações regulamentares normalizadas?',
+        ],
+        answer:
+          'O Defibeo assegura uma rastreabilidade unitária exaustiva de cada desfibrilhador e equipamento: números de série, localização exata, modelos de armários, números de lote e datas de validade de baterias e elétrodos (adultos e pediátricos).\n\nA plataforma calcula continuamente a taxa de conformidade do parque, aciona alertas preventivos automáticos, organiza campanhas mensais de Autovigilância por email e produz exportações normalizadas.',
+      },
+      {
+        id: 'support-clients',
+        label: 'Suporte ao Cliente',
+        defaultQuestion: 'Como funciona o módulo Suporte ao Cliente e a gestão de tickets de assistência?',
+        suggestions: [
+          'Abertura de ticket por código QR?',
+          'Declaração de desfibrilhador utilizado?',
+          'Transformação em missão FSM?',
+          'Acompanhamento dos estados Novo / Em curso / Resolvido?',
+        ],
+        answer:
+          'O módulo Suporte ao Cliente centraliza todos os pedidos de assistência e ocorrências: desfibrilhador utilizado em emergência, anomalia luminosa, armário danificado ou encomenda de consumíveis. Os tickets podem ser criados pelos clientes no Portal de Clientes ou ao digitalizar o código QR afixado no aparelho.\n\nAs suas equipas acompanham o progresso (Novo, Em curso, Resolvido), lançam uma intervenção FSM ou processo CRM num clique e notificam automaticamente o cliente em cada etapa.',
+      },
+      {
+        id: 'crm',
+        label: 'CRM',
+        defaultQuestion: 'Quais são as funcionalidades do módulo CRM integrado no Defibeo?',
+        suggestions: [
+          'Gestão de orçamentos e encomendas?',
+          'Acompanhamento de contratos de manutenção?',
+          'Follow-ups comerciais por email?',
+          'Sincronização contabilística Pennylane?',
+        ],
+        answer:
+          'O CRM empresarial do Defibeo reúne o acompanhamento de prospetos, clientes multi-site, contratos de manutenção e oportunidades comerciais. Elabore e converta orçamentos e notas de encomenda diretamente na interface, registe o histórico de contactos e agende lembretes por email.\n\nO módulo está nativamente ligado ao parque técnico do cliente e dispõe de sincronização com a faturação (incluindo integração Pennylane).',
+      },
+      {
+        id: 'satisfaction',
+        label: 'Satisfação',
+        defaultQuestion: 'Como é que o Defibeo mede a satisfação do cliente após as intervenções?',
+        suggestions: [
+          'Envio automático de questionário?',
+          'Classificação por estrelas e comentários?',
+          'Ligação direta ao relatório de manutenção?',
+          'Monitorização da qualidade por técnico?',
+        ],
+        answer:
+          'O módulo Satisfação permite medir continuamente a qualidade percecionada das suas intervenções no terreno. Após uma manutenção, o cliente acede a um formulário de avaliação simples onde pode transferir o seu relatório PDF, atribuir uma classificação por estrelas e deixar um comentário.\n\nCada avaliação fica automaticamente associada à referência da intervenção e ao técnico responsável, com cálculo da pontuação média e consulta imediata dos detalhes da missão.',
+      },
+      {
+        id: 'stocks',
+        label: 'Stocks',
+        defaultQuestion: 'Como funciona a gestão de stocks, viaturas e expedições?',
+        suggestions: [
+          'Stock central e stocks de viaturas?',
+          'Rastreabilidade dos stocks distribuídos?',
+          'Compras a fornecedores e expedições?',
+          'Inventários dos técnicos?',
+        ],
+        answer:
+          'O Defibeo gere toda a sua cadeia logística através de três vistas complementares: o Stock Central, os Stocks de Viaturas atribuídos a cada técnico e o histórico de Stocks Distribuídos durante as intervenções.\n\nAcompanhe quantidades, alertas de rutura, números de lote e datas de validade, gira compras a fornecedores e expedições (com detalhe de embalamento) e realize inventários diretamente a partir da Webapp ou do back-office.',
+      },
+      {
+        id: 'temps',
+        label: 'Tempos',
+        defaultQuestion: 'Como funciona o registo de tempos de trabalho e picagens de ponto no Defibeo?',
+        suggestions: [
+          'Picagem de ponto na Webapp móvel?',
+          'Gestão de pausas e amplitudes diárias?',
+          'Folhas de horas por colaborador?',
+          'Exportação de horas para processamento salarial?',
+        ],
+        answer:
+          'O módulo Tempos assegura o acompanhamento horário rigoroso dos seus técnicos e colaboradores. A partir da Webapp móvel ou do computador, as equipas registam o início de turno, pausas e fim de dia num clique.\n\nOs responsáveis dispõem de um painel consolidado que calcula automaticamente as horas trabalhadas, amplitudes diárias e acumulados semanais ou mensais, com exportação direta para recursos humanos e salários.',
+      },
+      {
+        id: 'variables',
+        label: 'Variáveis',
+        defaultQuestion: 'Para que serve o módulo Variáveis na configuração do Defibeo?',
+        suggestions: [
+          'Catálogo de modelos de desfibrilhadores?',
+          'Modelos de baterias e elétrodos?',
+          'Modelos de armários e vida útil?',
+          'Padronização dos registos no terreno?',
+        ],
+        answer:
+          'O módulo Variáveis constitui a base técnica central do seu ambiente Defibeo. Nele configura os seus catálogos oficiais de modelos de desfibrilhadores, modelos de armários, modelos de elétrodos e modelos de baterias, com as respetivas marcas e características.\n\nEste repositório alimenta automaticamente todos os formulários do escritório e da Webapp Técnico para garantir uma introdução de dados rápida, padronizada e sem erros.',
+      },
+      {
+        id: 'messagerie',
+        label: 'Mensagens',
+        defaultQuestion: 'Como funcionam as Mensagens internas entre o escritório e os técnicos?',
+        suggestions: [
+          'Atalho inteligente « / »?',
+          'Partilha de fichas de desfibrilhadores e relatórios?',
+          'Envio de fotografias e documentos?',
+          'Sincronização em tempo real?',
+        ],
+        answer:
+          'As Mensagens integradas ligam em tempo real as suas equipas administrativas e os técnicos no terreno, sem recorrer a aplicações externas não seguras. Suportam o envio de fotografias, documentos e indicadores de presença.\n\nA sua grande vantagem é o comando inteligente « / »: ao digitar « / » no campo de mensagem, pode citar e inserir num clique um cartão interativo de Desfibrilhador, Cliente, Relatório de Manutenção ou Missão FSM.',
+      },
+      {
+        id: 'situation-temps-reel',
+        label: 'Situação em Tempo Real',
+        defaultQuestion: 'O que permite a vista Situação em Tempo Real e o modo ecrã TV?',
+        suggestions: [
+          'Cartografia em direto das operações?',
+          'Acompanhamento do progresso das rotas?',
+          'Modo Ecrã Inteiro / Projeção TV?',
+          'Visualização de urgências de assistência?',
+        ],
+        answer:
+          'O módulo Situação em Tempo Real funciona como uma verdadeira torre de controlo operacional. Apresenta num mapa interativo a posição e o avanço em direto das intervenções do dia, os indicadores de desempenho (visitas concluídas, em curso e restantes) e os alertas prioritários.\n\nInclui um modo de Projeção TV de elevada legibilidade concebido para exibição contínua nos ecrãs murais da sua sala de operações.',
+      },
+      {
+        id: 'webapp-technicien',
+        label: 'Webapp Técnico',
+        defaultQuestion: 'Quais são as funcionalidades da Webapp Técnico no smartphone?',
+        suggestions: [
+          'Folha de rota e navegação GPS?',
+          'Leitura ótica de códigos de barras e lotes?',
+          'Registo de recibos e despesas?',
+          'A Webapp está incluída nos preços?',
+        ],
+        answer:
+          'Incluída nativamente em todos os planos Defibeo, a Webapp Técnico oferece uma interface móvel fluida pensada para o terreno: consulta da agenda de missões FSM, início de navegação GPS, preenchimento guiado de relatórios com leitura ótica por câmara de números de série e códigos de barras (DataMatrix/EAN) e gestão do stock da viatura.\n\nIntegra também a picagem de ponto, o registo de despesas (com fotografia do recibo) e as mensagens de equipa.',
+      },
+      {
+        id: 'portail-clients',
+        label: 'Portal de Clientes',
+        defaultQuestion: 'O que podem fazer os seus clientes finais a partir do Portal de Clientes?',
+        suggestions: [
+          'Supervisão multi-site do parque?',
+          'Transferência de relatórios PDF?',
+          'Resposta aos controlos de Autovigilância?',
+          'Abertura de tickets de assistência?',
+        ],
+        answer:
+          'O Portal de Clientes oferece aos seus clientes finais (municípios, empresas, grandes contas multi-site) um espaço extranet seguro disponível 24h/24. Nele consultam o mapa e o estado de conformidade de todos os seus desfibrilhadores, transferem relatórios de intervenção em PDF e acedem ao registo de manutenção.\n\nPodem igualmente validar os controlos periódicos de Autovigilância e comunicar uma ocorrência ou pedido de assistência em poucos segundos.',
+      },
+      {
+        id: 'ressources-ged',
+        label: 'Recursos & GED',
+        defaultQuestion: 'Como funciona o módulo Recursos & GED (Gestão Eletrónica de Documentos)?',
+        suggestions: [
+          'Centralização de manuais técnicos?',
+          'Acesso a partir da Webapp Técnico?',
+          'Arquivo de certificados e contratos?',
+          'Vídeos e guias de formação?',
+        ],
+        answer:
+          'O módulo Recursos & GED centraliza toda a sua biblioteca documental e regulamentar: manuais de fabricante por modelo de desfibrilhador, fichas de procedimentos técnicos, certificados de conformidade, documentos contratuais e suportes de vídeo.\n\nCada documento é classificado, pesquisável instantaneamente e acessível tanto pelos gestores no escritório como pelos técnicos em intervenção na Webapp móvel.',
+      },
+      {
+        id: 'extension-eduxeo',
+        label: 'Extensão Eduxeo',
+        defaultQuestion: 'O que inclui a extensão Eduxeo dedicada a formações e folhas de presença?',
+        suggestions: [
+          'Gestão de sessões e formandos?',
+          'Folhas de presença digitais?',
+          'Geração automática de certificados?',
+          'Qual é o preço da extensão Eduxeo?',
+        ],
+        answer:
+          'A extensão Eduxeo integra diretamente no Defibeo um módulo completo de gestão de formações (iniciação ao uso do desfibrilhador, primeiros socorros, sensibilização): agendamento de sessões, gestão da lista de formandos, assinatura tátil de folhas de presença digitais e geração automática de certificados de formação.\n\nO Eduxeo pode ser ativado em qualquer plano mediante um pagamento único de 700€ c/ IVA na aquisição da licença (sem qualquer custo mensal adicional).',
+      },
+      {
+        id: 'extension-extincteo',
+        label: 'Extensão Extincteo',
+        defaultQuestion: 'O que inclui a extensão Extincteo para a manutenção de extintores?',
+        suggestions: [
+          'Gestão do parque de extintores?',
+          'Rotas FSM e relatórios de segurança contra incêndios?',
+          'Unificação com o parque de desfibrilhadores?',
+          'Qual é o preço da extensão Extincteo?',
+        ],
+        answer:
+          'A extensão Extincteo alarga a potência do FSM e da manutenção Defibeo à gestão e verificação periódica de parques de extintores e equipamentos de segurança contra incêndios. Os seus técnicos gerem numa única interface as rotas de desfibrilhadores e extintores, preenchem relatórios de verificação regulamentar e partilham um Portal de Cliente unificado.\n\nO Extincteo está disponível como opção em todos os planos pelo custo único de 1 000€ c/ IVA (sem subscrição mensal suplementar).',
+      },
+    ],
+  },
+
+  Español: {
+    htmlLang: 'es',
+    seoTitle: 'Defibeo — Software GMAO, FSM & Gestión Integral de Desfibriladores',
+    seoDescription:
+      'Descubra Defibeo, el software todo en uno para la gestión integral de desfibriladores, planificación de rutas FSM, informes GMAO y aplicación móvil para técnicos.',
+    mainAriaLabel: 'Presentación oficial y tarifas del software Defibeo',
+    logoPillText: 'Software Defibeo',
+    logoAriaLabel: 'Software Defibeo — Inicio',
+    logoAlt: 'Icono Defibeo',
+    langSelectAriaLabel: 'Elegir idioma',
+    loginButtonText: 'Iniciar sesión',
+    loginButtonAriaLabel: 'Iniciar sesión en el software Defibeo',
+    heroPrefix: 'Software de gestión líder para',
+    heroTypingPhrases: ['las intervenciones', 'la gestión integral', 'la trazabilidad'],
+    heroSuffix: 'de desfibriladores',
+    contactButtonText: 'Contáctenos',
+    footerCopyright: '© 2026 Defibeo. Una solución editada por Deroesch. Todos los derechos reservados.',
+    rightSectionAriaLabel: 'Asistente IA interactivo Defibeo — Preguntas y funcionalidades',
+    thinkingText: 'Pensando…',
+    aiInitialTitle: 'Una pregunta, una respuesta',
+    aiInitialSubtitle:
+      'Seleccione un tema o plantee directamente su pregunta sobre las funcionalidades y capacidades del software Defibeo.',
+    newQuestionButtonText: 'Nueva pregunta',
+    topicsLabel: 'Temas:',
+    topicsGroupAriaLabel: 'Temas Defibeo',
+    inputPlaceholder: 'Haga su pregunta sobre Defibeo...',
+    inputAriaLabel: 'Haga su pregunta sobre Defibeo',
+    sendButtonAriaLabel: 'Enviar pregunta',
+    aiDisclaimer:
+      'Defibeo Intelligence es una IA y puede cometer errores. Póngase en contacto con nosotros para obtener más información.',
+    contactSuccessTitle: 'Su solicitud ha sido registrada correctamente.',
+    contactSuccessMessagePrefix:
+      'Un especialista de Defibeo se pondrá en contacto con usted muy pronto para acompañarle. También puede escribirnos directamente a ',
+    closeButtonText: 'Cerrar',
+    fieldNameLabel: 'Nombre y apellidos *',
+    fieldNamePlaceholder: 'Ej.: Juan Pérez',
+    fieldCompanyLabel: 'Empresa',
+    fieldCompanyPlaceholder: 'Ej.: Medical360',
+    fieldEmailLabel: 'Correo profesional *',
+    fieldEmailPlaceholder: 'Ej.: contacto@empresa.es',
+    fieldPhoneLabel: 'Teléfono',
+    fieldPhonePlaceholder: 'Ej.: +34 612 345 678',
+    fieldMessageLabel: 'Mensaje *',
+    fieldMessagePlaceholder: 'Indique el tamaño de su parque de desfibriladores o sus preguntas...',
+    submitButtonText: 'Enviar',
+    submittingButtonText: 'Enviando...',
+    otherOptionsLabel: 'Otras opciones:',
+    fallbackAiAnswer:
+      'Defibeo reúne en una única interfaz todos sus módulos de negocio: Informes y GMAO, Intervenciones y FSM, Trazabilidad y Conformidad, Soporte a Clientes, CRM, Satisfacción, Stocks, Control Horario, Variables, Mensajería Interna, Situación en Tiempo Real, Webapp Técnico, Portal de Clientes, Recursos y GED, así como las extensiones Eduxeo y Extincteo.',
+    topics: [
+      {
+        id: 'offres-tarifs',
+        label: 'Planes y Tarifas',
+        defaultQuestion: '¿Cuáles son los planes y tarifas (IVA incluido) del software Defibeo?',
+        suggestions: [
+          '¿Detalle de los 3 planes con IVA?',
+          '¿Precio de las extensiones Eduxeo y Extincteo?',
+          '¿Descuento en la suscripción anual?',
+          '¿Está incluida la Webapp Técnico?',
+        ],
+        answer:
+          'Defibeo se ofrece en 3 planes con IVA incluido que incorporan todas las funcionalidades de la plataforma y la Webapp Técnico:\n• Plan 1 (hasta 500 desfibriladores · 1 usuario): Licencia de 1.500€ IVA incl. y luego 150€ IVA incl./mes (o 1.500€ IVA incl./año).\n• Plan 2 (hasta 4.000 desfibriladores · 6 admins + 6 técnicos): Licencia de 3.000€ IVA incl. y luego 300€ IVA incl./mes (o 3.000€ IVA incl./año).\n• Plan 3 (desfibriladores y usuarios ilimitados): Licencia de 6.000€ IVA incl. y luego 600€ IVA incl./mes (o 6.700€ IVA incl./año).\n\nOpciones de pago único (sin coste mensual adicional): Extensión Eduxeo (+700€ IVA incl.) y Extensión Extincteo (+1.000€ IVA incl.).',
+      },
+      {
+        id: 'inscription-deploiement',
+        label: 'Alta y Despliegue',
+        defaultQuestion: '¿Cómo se desarrollan el alta, la migración de datos y el despliegue de Defibeo?',
+        suggestions: [
+          '¿Importación de mi parque Excel actual?',
+          '¿Plazo de puesta en marcha?',
+          '¿Acompañamiento y formación de equipos?',
+          '¿Personalización con la imagen de mi empresa?',
+        ],
+        answer:
+          'El alta y el despliegue de su entorno Defibeo son rápidos y llave en mano:\n• Apertura de su entorno dedicado: creación y personalización de su plataforma desde la validación de su plan.\n• Migración e importación de su parque: importación asistida de sus desfibriladores, clientes, contratos y fechas de caducidad (baterías, electrodos) desde sus archivos Excel o herramienta actual.\n• Puesta en marcha y acompañamiento: configuración de las cuentas de administrador, de la Webapp Técnico y de los accesos al Portal de Clientes para una explotación inmediata.',
+      },
+      {
+        id: 'rapports-gmao',
+        label: 'Informes y GMAO',
+        defaultQuestion: '¿Cómo funcionan los informes de intervención y la GMAO en Defibeo?',
+        suggestions: [
+          '¿Generación PDF con trazado ECG?',
+          '¿Gestión de equipos de préstamo?',
+          '¿Validación por firma o código PIN?',
+          '¿Revisión en oficina antes del envío al cliente?',
+        ],
+        answer:
+          'El módulo Informes y GMAO de Defibeo genera automáticamente informes de intervención PDF normalizados y con sello de tiempo: controles visuales y funcionales, prueba de descarga y trazado ECG, fotos de instalación, gestión completa de equipos en préstamo (con alerta activa mientras dura el préstamo) y validación in situ mediante firma táctil o código PIN del cliente.\n\nCada informe puede revisarse o corregirse en la oficina antes de su validación final, actualiza automáticamente las fechas de caducidad del desfibrilador y se envía al instante al cliente.',
+      },
+      {
+        id: 'interventions-fsm',
+        label: 'Intervenciones y FSM',
+        defaultQuestion: '¿Cómo gestiona Defibeo la planificación de intervenciones y rutas FSM?',
+        suggestions: [
+          '¿Filtrado por zona y código postal?',
+          '¿Campañas de aviso previo al cliente?',
+          '¿Optimización de itinerarios?',
+          '¿Asignación masiva a los técnicos?',
+        ],
+        answer:
+          'El motor FSM (Field Service Management) centraliza la planificación de sus mantenimientos preventivos y correctivos. Filtre su parque por provincia, código postal, cliente o próximo vencimiento (30/90 días) y cree y asigne rutas optimizadas a sus técnicos en pocos clics.\n\nDefibeo integra también campañas de preaviso con seguimiento de respuestas de clientes, visualización cartográfica de itinerarios y sincronización en tiempo real con la Webapp Técnico.',
+      },
+      {
+        id: 'tracabilite',
+        label: 'Trazabilidad',
+        defaultQuestion: '¿Cómo se garantiza la trazabilidad reglamentaria del parque de desfibriladores?',
+        suggestions: [
+          '¿Seguimiento de lotes de baterías y electrodos?',
+          '¿Cálculo de la tasa de conformidad?',
+          '¿Campañas de Autovigilancia?',
+          '¿Exportaciones reglamentarias normalizadas?',
+        ],
+        answer:
+          'Defibeo garantiza una trazabilidad unitaria exhaustiva de cada desfibrilador y equipamiento: números de serie, ubicación exacta, modelos de vitrinas, números de lote y fechas de caducidad de baterías y electrodos (adultos y pediátricos).\n\nLa plataforma calcula continuamente la tasa de conformidad del parque, lanza alertas preventivas automáticas, orquesta campañas mensuales de Autovigilancia por correo electrónico y genera exportaciones normalizadas.',
+      },
+      {
+        id: 'support-clients',
+        label: 'Soporte a Clientes',
+        defaultQuestion: '¿Cómo funciona el módulo de Soporte a Clientes y la gestión de tickets SAT?',
+        suggestions: [
+          '¿Apertura de ticket mediante código QR?',
+          '¿Declaración de desfibrilador utilizado?',
+          '¿Conversión en misión FSM?',
+          '¿Seguimiento de estados Nuevo / En curso / Resuelto?',
+        ],
+        answer:
+          'El módulo Soporte a Clientes centraliza todas las solicitudes de asistencia e incidencias SAT: desfibrilador utilizado en una emergencia, anomalía de indicador, vitrina dañada o pedido de consumibles. Los clientes pueden crear tickets desde su Portal de Clientes o escaneando el código QR del dispositivo.\n\nSus equipos siguen el estado de avance (Nuevo, En curso, Resuelto), lanzan una intervención FSM o expediente CRM en un clic y notifican automáticamente al cliente en cada etapa.',
+      },
+      {
+        id: 'crm',
+        label: 'CRM',
+        defaultQuestion: '¿Cuáles son las funcionalidades del módulo CRM integrado en Defibeo?',
+        suggestions: [
+          '¿Gestión de presupuestos y pedidos?',
+          '¿Seguimiento de contratos de mantenimiento?',
+          '¿Recordatorios comerciales por email?',
+          '¿Sincronización contable con Pennylane?',
+        ],
+        answer:
+          'El CRM especializado de Defibeo agrupa el seguimiento de sus prospectos, clientes multisede, contratos de mantenimiento y oportunidades comerciales. Redacte y convierta presupuestos y pedidos directamente en la interfaz, registre el historial de conversaciones y programe recordatorios por correo.\n\nEl módulo está conectado de forma nativa al parque técnico del cliente e incluye sincronización con su facturación (incluida la integración con Pennylane).',
+      },
+      {
+        id: 'satisfaction',
+        label: 'Satisfacción',
+        defaultQuestion: '¿Cómo mide Defibeo la satisfacción del cliente tras las intervenciones?',
+        suggestions: [
+          '¿Envío automático de cuestionario?',
+          '¿Valoración por estrellas y comentarios?',
+          '¿Vinculación con el informe GMAO?',
+          '¿Seguimiento de calidad por técnico?',
+        ],
+        answer:
+          'El módulo Satisfacción le permite medir de forma continua la calidad percibida de sus intervenciones en campo. Al finalizar un mantenimiento, el cliente accede a un formulario de evaluación claro que le permite descargar su informe PDF, otorgar una puntuación por estrellas y dejar un comentario.\n\nCada opinión se vincula automáticamente a la referencia de la intervención y al técnico asignado, calculando la nota media de satisfacción con acceso instantáneo a los detalles de la misión.',
+      },
+      {
+        id: 'stocks',
+        label: 'Stocks',
+        defaultQuestion: '¿Cómo funciona la gestión de stocks, almacenes en vehículos y envíos?',
+        suggestions: [
+          '¿Stock central y stocks en vehículos?',
+          '¿Trazabilidad de consumibles instalados?',
+          '¿Compras a proveedores y expediciones?',
+          '¿Inventarios de técnicos?',
+        ],
+        answer:
+          'Defibeo dirige toda su cadena logística mediante tres vistas complementarias: el Stock Central, los Stocks en Vehículos asignados a cada técnico y el historial de Stocks Distribuidos durante las intervenciones.\n\nSupervise cantidades, umbrales de alerta, números de lote y fechas de caducidad, gestione compras a proveedores y envíos (con detalle de embalaje) y realice inventarios directamente desde la Webapp o el back-office.',
+      },
+      {
+        id: 'temps',
+        label: 'Control Horario',
+        defaultQuestion: '¿Cómo funciona el seguimiento del tiempo de trabajo y fichajes en Defibeo?',
+        suggestions: [
+          '¿Fichaje desde la Webapp móvil?',
+          '¿Gestión de pausas y jornada diaria?',
+          '¿Hojas de horas por empleado?',
+          '¿Exportación de horas para nóminas?',
+        ],
+        answer:
+          'El módulo Control Horario garantiza el seguimiento horario preciso de sus técnicos y colaboradores. Desde su Webapp móvil o su puesto, los equipos registran el inicio de jornada, pausas y fin de servicio en un clic.\n\nLos responsables disponen de un panel consolidado que calcula automáticamente las horas trabajadas, amplitudes diarias y acumulados semanales o mensuales, con exportación directa para recursos humanos y nóminas.',
+      },
+      {
+        id: 'variables',
+        label: 'Variables',
+        defaultQuestion: '¿Para qué sirve el módulo Variables en la configuración de Defibeo?',
+        suggestions: [
+          '¿Catálogo de modelos de desfibriladores?',
+          '¿Modelos de baterías y electrodos?',
+          '¿Modelos de vitrinas y vida útil?',
+          '¿Estandarización de datos en campo?',
+        ],
+        answer:
+          'El módulo Variables constituye el catálogo técnico central de su entorno Defibeo. En él configura sus catálogos oficiales de modelos de desfibriladores, modelos de vitrinas, modelos de electrodos y modelos de baterías, con sus marcas y características asociadas.\n\nEste repositorio alimenta automáticamente todos los formularios de oficina y de la Webapp Técnico para garantizar una introducción de datos rápida, estandarizada y sin errores.',
+      },
+      {
+        id: 'messagerie',
+        label: 'Mensajería',
+        defaultQuestion: '¿Cómo funciona la Mensajería interna entre la oficina y los técnicos?',
+        suggestions: [
+          '¿Atajo inteligente « / »?',
+          '¿Compartir fichas de desfibriladores e informes?',
+          '¿Envío de fotos y documentos?',
+          '¿Sincronización en tiempo real?',
+        ],
+        answer:
+          'La Mensajería integrada conecta en tiempo real a sus equipos administrativos y a sus técnicos en campo, sin recurrir a aplicaciones externas no seguras. Admite el envío de fotos, documentos e indicadores de presencia.\n\nSu gran ventaja es el comando inteligente « / »: al escribir « / » en el campo de mensaje, puede citar e insertar en un clic una tarjeta interactiva de Desfibrilador, Cliente, Informe GMAO o Misión FSM.',
+      },
+      {
+        id: 'situation-temps-reel',
+        label: 'Situación en Tiempo Real',
+        defaultQuestion: '¿Qué ofrece la vista Situación en Tiempo Real y el modo pantalla TV?',
+        suggestions: [
+          '¿Mapa en vivo de las operaciones?',
+          '¿Seguimiento del avance de las rutas?',
+          '¿Modo Pantalla Completa / Proyección TV?',
+          '¿Visualización de urgencias SAT?',
+        ],
+        answer:
+          'El módulo Situación en Tiempo Real es una auténtica torre de control operativa. Muestra en un mapa interactivo la posición y el avance en directo de las intervenciones del día, los indicadores de rendimiento (visitas realizadas, en curso y pendientes) y las alertas prioritarias.\n\nIncorpora un modo de Proyección TV de alta legibilidad diseñado para mostrarse de forma continua en las pantallas murales de su centro de supervisión.',
+      },
+      {
+        id: 'webapp-technicien',
+        label: 'Webapp Técnico',
+        defaultQuestion: '¿Cuáles son las funcionalidades de la Webapp Técnico en smartphone?',
+        suggestions: [
+          '¿Hoja de ruta y navegación GPS?',
+          '¿Escaneo óptico de códigos de barras y lotes?',
+          '¿Registro de tickets de gastos?',
+          '¿Está incluida la Webapp en las tarifas?',
+        ],
+        answer:
+          'Incluida de serie en todos los planes de Defibeo, la Webapp Técnico ofrece una interfaz móvil fluida pensada para el terreno: consulta de la agenda de misiones FSM, inicio de ruta GPS, cumplimentación guiada de informes GMAO con lectura óptica por cámara de números de serie y códigos de barras (DataMatrix/EAN) y gestión del stock del vehículo.\n\nTambién integra el fichaje horario, la declaración de gastos (tickets con foto del justificante) y la mensajería de equipo.',
+      },
+      {
+        id: 'portail-clients',
+        label: 'Portal de Clientes',
+        defaultQuestion: '¿Qué pueden hacer sus clientes finales desde su Portal de Clientes?',
+        suggestions: [
+          '¿Supervisión multisede del parque?',
+          '¿Descarga de informes PDF?',
+          '¿Respuesta a controles de Autovigilancia?',
+          '¿Apertura de tickets de asistencia?',
+        ],
+        answer:
+          'El Portal de Clientes ofrece a sus clientes finales (ayuntamientos, empresas, grandes cuentas multisede) un espacio extranet seguro disponible 24/7. En él consultan el mapa y el estado de conformidad de todos sus desfibriladores, descargan sus informes de intervención en PDF y su libro de registro de mantenimiento.\n\nTambién pueden validar sus controles periódicos de Autovigilancia y declarar una incidencia o solicitud SAT en pocos segundos.',
+      },
+      {
+        id: 'ressources-ged',
+        label: 'Recursos y GED',
+        defaultQuestion: '¿Cómo funciona el módulo Recursos y GED (Gestión Electrónica de Documentos)?',
+        suggestions: [
+          '¿Centralización de manuales técnicos?',
+          '¿Acceso desde la Webapp Técnico?',
+          '¿Archivo de certificados y contratos?',
+          '¿Vídeos y guías de formación?',
+        ],
+        answer:
+          'El módulo Recursos y GED centraliza toda su biblioteca documental y reglamentaria: manuales de fabricantes por modelo de desfibrilador, fichas de procedimientos técnicos, certificados de conformidad, documentos contractuales y soportes de vídeo.\n\nCada documento está clasificado, se puede buscar al instante y está disponible tanto para los gestores en la oficina como para los técnicos en intervención desde su Webapp móvil.',
+      },
+      {
+        id: 'extension-eduxeo',
+        label: 'Extensión Eduxeo',
+        defaultQuestion: '¿Qué incluye la extensión Eduxeo dedicada a formaciones y hojas de firmas?',
+        suggestions: [
+          '¿Gestión de sesiones y alumnos?',
+          '¿Hojas de asistencia digitales?',
+          '¿Generación automática de certificados?',
+          '¿Cuál es el precio de la extensión Eduxeo?',
+        ],
+        answer:
+          'La extensión Eduxeo integra directamente en Defibeo un módulo completo de gestión de formaciones (iniciación al uso del desfibrilador, primeros auxilios, sensibilización): planificación de sesiones, gestión del listado de alumnos, firma táctil de hojas de asistencia digitales y generación automática de certificados de formación.\n\nEduxeo se puede activar en todos los planes mediante un pago único de 700€ IVA incl. al adquirir la licencia (sin ningún coste mensual adicional).',
+      },
+      {
+        id: 'extension-extincteo',
+        label: 'Extensión Extincteo',
+        defaultQuestion: '¿Qué incluye la extensión Extincteo para el mantenimiento de extintores?',
+        suggestions: [
+          '¿Gestión del parque de extintores?',
+          '¿Rutas FSM e informes GMAO contra incendios?',
+          '¿Unificación con el parque de desfibriladores?',
+          '¿Cuál es el precio de la extensión Extincteo?',
+        ],
+        answer:
+          'La extensión Extincteo amplía la potencia del FSM y de la GMAO de Defibeo a la gestión y revisión periódica de parques de extintores y equipos de seguridad contra incendios. Sus técnicos gestionan en una misma interfaz sus rutas de desfibriladores y extintores, completan sus informes de revisión reglamentaria y comparten un Portal de Cliente unificado.\n\nExtincteo está disponible como opción en todos los planes por un coste único de 1.000€ IVA incl. (sin suscripción mensual adicional).',
+      },
+    ],
+  },
+};
+
+function buildSimulatedAiResponse(
+  questionText: string,
+  language: SupportedLanguage = 'Français'
+): { answer: string; topicId: string } {
   const q = questionText.toLowerCase();
+  const bundle = TRANSLATIONS[language] || TRANSLATIONS.Français;
+  const findTopic = (id: string) => bundle.topics.find((t) => t.id === id) || bundle.topics[0];
 
   if (
     q.includes('tarif') ||
@@ -296,13 +1542,27 @@ function buildSimulatedAiResponse(questionText: string): { answer: string; topic
     q.includes('licence') ||
     q.includes('abonnement') ||
     q.includes('forfait') ||
-    q.includes('combien')
+    q.includes('combien') ||
+    q.includes('price') ||
+    q.includes('pricing') ||
+    q.includes('plan') ||
+    q.includes('cost') ||
+    q.includes('subscription') ||
+    q.includes('preis') ||
+    q.includes('angebot') ||
+    q.includes('kosten') ||
+    q.includes('lizenz') ||
+    q.includes('preço') ||
+    q.includes('preco') ||
+    q.includes('plano') ||
+    q.includes('custo') ||
+    q.includes('precio') ||
+    q.includes('tarifa') ||
+    q.includes('cuánto') ||
+    q.includes('cuanto')
   ) {
-    const topic = AI_TOPICS.find((t) => t.id === 'offres-tarifs')!;
-    return {
-      topicId: topic.id,
-      answer: topic.answer,
-    };
+    const topic = findTopic('offres-tarifs');
+    return { topicId: topic.id, answer: topic.answer };
   }
 
   if (
@@ -313,77 +1573,239 @@ function buildSimulatedAiResponse(questionText: string): { answer: string; topic
     q.includes('migration') ||
     q.includes('démarrer') ||
     q.includes('demarrer') ||
-    q.includes('mise en service')
+    q.includes('mise en service') ||
+    q.includes('onboarding') ||
+    q.includes('deploy') ||
+    q.includes('setup') ||
+    q.includes('excel') ||
+    q.includes('registrierung') ||
+    q.includes('einführung') ||
+    q.includes('adesão') ||
+    q.includes('implementação') ||
+    q.includes('alta') ||
+    q.includes('despliegue')
   ) {
-    const topic = AI_TOPICS.find((t) => t.id === 'inscription-deploiement')!;
-    return {
-      topicId: topic.id,
-      answer: topic.answer,
-    };
-  }
-
-  if (q.includes('eduxeo') || q.includes('formation') || q.includes('stagiaire') || q.includes('émargement') || q.includes('emargement') || q.includes('certificat')) {
-    const topic = AI_TOPICS.find((t) => t.id === 'extension-eduxeo')!;
+    const topic = findTopic('inscription-deploiement');
     return { topicId: topic.id, answer: topic.answer };
   }
 
-  if (q.includes('extincteo') || q.includes('extincteur') || q.includes('incendie')) {
-    const topic = AI_TOPICS.find((t) => t.id === 'extension-extincteo')!;
+  if (
+    q.includes('eduxeo') ||
+    q.includes('formation') ||
+    q.includes('stagiaire') ||
+    q.includes('émargement') ||
+    q.includes('emargement') ||
+    q.includes('certificat') ||
+    q.includes('training') ||
+    q.includes('trainee') ||
+    q.includes('attendance') ||
+    q.includes('schulung') ||
+    q.includes('teilnehmer') ||
+    q.includes('formação') ||
+    q.includes('formando') ||
+    q.includes('formación') ||
+    q.includes('alumno')
+  ) {
+    const topic = findTopic('extension-eduxeo');
     return { topicId: topic.id, answer: topic.answer };
   }
 
-  if (q.includes('ged') || q.includes('ressource') || q.includes('document') || q.includes('notice') || q.includes('manuel')) {
-    const topic = AI_TOPICS.find((t) => t.id === 'ressources-ged')!;
+  if (
+    q.includes('extincteo') ||
+    q.includes('extincteur') ||
+    q.includes('incendie') ||
+    q.includes('extinguisher') ||
+    q.includes('fire') ||
+    q.includes('feuerlöscher') ||
+    q.includes('brandschutz') ||
+    q.includes('extintor')
+  ) {
+    const topic = findTopic('extension-extincteo');
     return { topicId: topic.id, answer: topic.answer };
   }
 
-  if (q.includes('portail') || q.includes('extranet') || q.includes('multi-site')) {
-    const topic = AI_TOPICS.find((t) => t.id === 'portail-clients')!;
+  if (
+    q.includes('ged') ||
+    q.includes('ressource') ||
+    q.includes('document') ||
+    q.includes('notice') ||
+    q.includes('manuel') ||
+    q.includes('dms') ||
+    q.includes('manual') ||
+    q.includes('resource') ||
+    q.includes('handbuch') ||
+    q.includes('dokument') ||
+    q.includes('recurso')
+  ) {
+    const topic = findTopic('ressources-ged');
     return { topicId: topic.id, answer: topic.answer };
   }
 
-  if (q.includes('webapp') || q.includes('mobile') || q.includes('smartphone') || q.includes('scan') || q.includes('frais') || q.includes('caisse')) {
-    const topic = AI_TOPICS.find((t) => t.id === 'webapp-technicien')!;
+  if (
+    q.includes('portail') ||
+    q.includes('extranet') ||
+    q.includes('multi-site') ||
+    q.includes('portal') ||
+    q.includes('kundenportal') ||
+    q.includes('multisede')
+  ) {
+    const topic = findTopic('portail-clients');
     return { topicId: topic.id, answer: topic.answer };
   }
 
-  if (q.includes('temps réel') || q.includes('temps reel') || q.includes('situation') || q.includes('tv') || q.includes('live')) {
-    const topic = AI_TOPICS.find((t) => t.id === 'situation-temps-reel')!;
+  if (
+    q.includes('webapp') ||
+    q.includes('mobile') ||
+    q.includes('smartphone') ||
+    q.includes('scan') ||
+    q.includes('frais') ||
+    q.includes('caisse') ||
+    q.includes('barcode') ||
+    q.includes('receipt') ||
+    q.includes('spesen') ||
+    q.includes('móvel') ||
+    q.includes('móvil')
+  ) {
+    const topic = findTopic('webapp-technicien');
     return { topicId: topic.id, answer: topic.answer };
   }
 
-  if (q.includes('messagerie') || q.includes('chat') || q.includes('message') || q.includes('discussion')) {
-    const topic = AI_TOPICS.find((t) => t.id === 'messagerie')!;
+  if (
+    q.includes('temps réel') ||
+    q.includes('temps reel') ||
+    q.includes('situation') ||
+    q.includes('tv') ||
+    q.includes('live') ||
+    q.includes('real-time') ||
+    q.includes('realtime') ||
+    q.includes('echtzeit') ||
+    q.includes('tempo real') ||
+    q.includes('tiempo real')
+  ) {
+    const topic = findTopic('situation-temps-reel');
     return { topicId: topic.id, answer: topic.answer };
   }
 
-  if (q.includes('variable') || q.includes('catalogue') || q.includes('modèle') || q.includes('modele') || q.includes('référentiel') || q.includes('referentiel')) {
-    const topic = AI_TOPICS.find((t) => t.id === 'variables')!;
+  if (
+    q.includes('messagerie') ||
+    q.includes('chat') ||
+    q.includes('message') ||
+    q.includes('discussion') ||
+    q.includes('messaging') ||
+    q.includes('nachricht') ||
+    q.includes('mensage')
+  ) {
+    const topic = findTopic('messagerie');
     return { topicId: topic.id, answer: topic.answer };
   }
 
-  if (q.includes('temps') || q.includes('pointage') || q.includes('heure') || q.includes('paie') || q.includes('pause')) {
-    const topic = AI_TOPICS.find((t) => t.id === 'temps')!;
+  if (
+    q.includes('variable') ||
+    q.includes('catalogue') ||
+    q.includes('modèle') ||
+    q.includes('modele') ||
+    q.includes('référentiel') ||
+    q.includes('referentiel') ||
+    q.includes('catalog') ||
+    q.includes('katalog') ||
+    q.includes('variáveis') ||
+    q.includes('catálogo')
+  ) {
+    const topic = findTopic('variables');
     return { topicId: topic.id, answer: topic.answer };
   }
 
-  if (q.includes('stock') || q.includes('inventaire') || q.includes('fournisseur') || q.includes('achat') || q.includes('expédition') || q.includes('expedition') || q.includes('colisage')) {
-    const topic = AI_TOPICS.find((t) => t.id === 'stocks')!;
+  if (
+    q.includes('temps') ||
+    q.includes('pointage') ||
+    q.includes('heure') ||
+    q.includes('paie') ||
+    q.includes('pause') ||
+    q.includes('time') ||
+    q.includes('clock') ||
+    q.includes('payroll') ||
+    q.includes('timesheet') ||
+    q.includes('zeiterfassung') ||
+    q.includes('lohn') ||
+    q.includes('picagem') ||
+    q.includes('fichaje') ||
+    q.includes('horario') ||
+    q.includes('nómina')
+  ) {
+    const topic = findTopic('temps');
     return { topicId: topic.id, answer: topic.answer };
   }
 
-  if (q.includes('satisfaction') || q.includes('avis') || q.includes('étoile') || q.includes('etoile') || q.includes('évaluation') || q.includes('evaluation')) {
-    const topic = AI_TOPICS.find((t) => t.id === 'satisfaction')!;
+  if (
+    q.includes('stock') ||
+    q.includes('inventaire') ||
+    q.includes('fournisseur') ||
+    q.includes('achat') ||
+    q.includes('expédition') ||
+    q.includes('expedition') ||
+    q.includes('colisage') ||
+    q.includes('inventory') ||
+    q.includes('warehouse') ||
+    q.includes('shipment') ||
+    q.includes('lager') ||
+    q.includes('bestand') ||
+    q.includes('inventário') ||
+    q.includes('inventario') ||
+    q.includes('almacén')
+  ) {
+    const topic = findTopic('stocks');
     return { topicId: topic.id, answer: topic.answer };
   }
 
-  if (q.includes('crm') || q.includes('devis') || q.includes('commande') || q.includes('pennylane') || q.includes('relance') || q.includes('prospect')) {
-    const topic = AI_TOPICS.find((t) => t.id === 'crm')!;
+  if (
+    q.includes('satisfaction') ||
+    q.includes('avis') ||
+    q.includes('étoile') ||
+    q.includes('etoile') ||
+    q.includes('évaluation') ||
+    q.includes('evaluation') ||
+    q.includes('review') ||
+    q.includes('rating') ||
+    q.includes('survey') ||
+    q.includes('zufriedenheit') ||
+    q.includes('bewertung') ||
+    q.includes('satisfação') ||
+    q.includes('satisfacción')
+  ) {
+    const topic = findTopic('satisfaction');
     return { topicId: topic.id, answer: topic.answer };
   }
 
-  if (q.includes('support') || q.includes('ticket') || q.includes('sav') || q.includes('incident') || q.includes('assistance')) {
-    const topic = AI_TOPICS.find((t) => t.id === 'support-clients')!;
+  if (
+    q.includes('crm') ||
+    q.includes('devis') ||
+    q.includes('commande') ||
+    q.includes('pennylane') ||
+    q.includes('relance') ||
+    q.includes('prospect') ||
+    q.includes('quote') ||
+    q.includes('angebot') ||
+    q.includes('orçamento') ||
+    q.includes('presupuesto')
+  ) {
+    const topic = findTopic('crm');
+    return { topicId: topic.id, answer: topic.answer };
+  }
+
+  if (
+    q.includes('support') ||
+    q.includes('ticket') ||
+    q.includes('sav') ||
+    q.includes('incident') ||
+    q.includes('assistance') ||
+    q.includes('qr') ||
+    q.includes('kundensupport') ||
+    q.includes('störung') ||
+    q.includes('suporte') ||
+    q.includes('soporte') ||
+    q.includes('sat')
+  ) {
+    const topic = findTopic('support-clients');
     return { topicId: topic.id, answer: topic.answer };
   }
 
@@ -398,9 +1820,16 @@ function buildSimulatedAiResponse(questionText: string): { answer: string; topic
     q.includes('péremption') ||
     q.includes('peremption') ||
     q.includes('conformité') ||
-    q.includes('conformite')
+    q.includes('conformite') ||
+    q.includes('traceability') ||
+    q.includes('compliance') ||
+    q.includes('expiry') ||
+    q.includes('rückverfolgbarkeit') ||
+    q.includes('konformität') ||
+    q.includes('rastreabilidade') ||
+    q.includes('trazabilidad')
   ) {
-    const topic = AI_TOPICS.find((t) => t.id === 'tracabilite')!;
+    const topic = findTopic('tracabilite');
     return { topicId: topic.id, answer: topic.answer };
   }
 
@@ -412,9 +1841,15 @@ function buildSimulatedAiResponse(questionText: string): { answer: string; topic
     q.includes('planification') ||
     q.includes('secteur') ||
     q.includes('postal') ||
-    q.includes('avisage')
+    q.includes('avisage') ||
+    q.includes('route') ||
+    q.includes('scheduling') ||
+    q.includes('einsatz') ||
+    q.includes('touren') ||
+    q.includes('rota') ||
+    q.includes('ruta')
   ) {
-    const topic = AI_TOPICS.find((t) => t.id === 'interventions-fsm')!;
+    const topic = findTopic('interventions-fsm');
     return { topicId: topic.id, answer: topic.answer };
   }
 
@@ -426,16 +1861,22 @@ function buildSimulatedAiResponse(questionText: string): { answer: string; topic
     q.includes('prêt') ||
     q.includes('pret') ||
     q.includes('signature') ||
-    q.includes('pin')
+    q.includes('pin') ||
+    q.includes('report') ||
+    q.includes('cmms') ||
+    q.includes('loaner') ||
+    q.includes('bericht') ||
+    q.includes('ekg') ||
+    q.includes('relatório') ||
+    q.includes('informe')
   ) {
-    const topic = AI_TOPICS.find((t) => t.id === 'rapports-gmao')!;
+    const topic = findTopic('rapports-gmao');
     return { topicId: topic.id, answer: topic.answer };
   }
 
   return {
     topicId: 'tracabilite',
-    answer:
-      'Defibeo réunit sur une interface unique l’ensemble de vos modules métiers : Rapports & GMAO, Interventions & FSM, Traçabilité & Géo’DAE, Support Clients, CRM, Satisfaction, Stocks, Temps, Variables, Messagerie interne, Situation Temps Réel, Webapp Technicien, Portail Clients, Ressources & GED ainsi que les extensions Eduxeo et Extincteo.',
+    answer: bundle.fallbackAiAnswer,
   };
 }
 
@@ -526,19 +1967,19 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
     #defibeo-vitrine-left {
       width: 100%;
       height: auto;
-      min-height: 100svh;
+      min-height: auto;
       padding: 22px 20px 20px !important;
       overflow: hidden;
       flex-shrink: 0;
     }
     #defibeo-vitrine-left .defibeo-left-hero-body {
-      margin: 28px 0 185px 0 !important;
+      margin: 48px 0 72px 0 !important;
       padding-bottom: 0 !important;
     }
     #defibeo-vitrine-left .defibeo-left-columns-svg {
-      height: 230px !important;
-      min-height: 210px !important;
-      max-height: 250px !important;
+      height: 245px !important;
+      min-height: 230px !important;
+      max-height: 265px !important;
     }
     #defibeo-vitrine-right {
       width: 100%;
@@ -572,8 +2013,7 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
     background: linear-gradient(180deg, #3b63ff 0%, #2046f5 100%);
     background-color: #2e54ff;
     color: #ffffff;
-    border-radius: 22px;
-    corner-shape: squircle;
+    border-radius: 14px;
     font-size: 18px;
     height: 45px;
     padding: 9px 18px;
@@ -612,8 +2052,7 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
     background: linear-gradient(180deg, #1e293b 0%, #0b1120 100%);
     background-color: #0f172a;
     color: #ffffff;
-    border-radius: 22px;
-    corner-shape: squircle;
+    border-radius: 14px;
     font-size: 18px;
     height: 45px;
     padding: 9px 18px;
@@ -668,8 +2107,7 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
     background: linear-gradient(180deg, #f8fafc 0%, #e6ecf3 100%);
     background-color: #eef2f6;
     color: #475569;
-    border-radius: 22px;
-    corner-shape: squircle;
+    border-radius: 14px;
     font-size: 18px;
     height: 45px;
     padding: 9px 18px;
@@ -1003,7 +2441,7 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 6px;
     text-decoration: none;
     transform-origin: left center;
     will-change: transform;
@@ -1016,8 +2454,7 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    border-radius: 16px;
-    corner-shape: squircle;
+    border-radius: 6px;
   }
 
   .defibeo-header-logo-pill {
@@ -1028,10 +2465,10 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
     justify-content: center;
     gap: 7px;
     height: 45px;
-    padding: 9px 18px;
+    padding: 9px 4px;
+    margin-left: 0px;
     box-sizing: border-box;
-    border-radius: 22px;
-    corner-shape: squircle;
+    border-radius: 14px;
     font-size: 18px;
     font-weight: 400;
     line-height: 1.2;
@@ -1041,12 +2478,36 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
     border: none;
     box-shadow: none;
     white-space: nowrap;
-    transition: background 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+    transition:
+      padding 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      margin-left 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      background 180ms ease,
+      background-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .defibeo-ai-input-field-wrap {
+    border-radius: 14px;
+  }
+
+  @supports (corner-shape: squircle) {
+    .defibeo-vitrine-btn-primary,
+    .defibeo-vitrine-btn-dark,
+    .defibeo-vitrine-btn-lang,
+    .defibeo-header-logo-pill,
+    .defibeo-ai-input-field-wrap,
+    #btn-vitrine-open-login,
+    #btn-vitrine-open-contact {
+      border-radius: 22px;
+      corner-shape: squircle;
+    }
   }
 
   .defibeo-header-logo-link:hover .defibeo-header-logo-pill,
   .defibeo-header-logo-link:active .defibeo-header-logo-pill,
   .defibeo-header-logo-link:focus-visible .defibeo-header-logo-pill {
+    padding: 9px 18px;
+    margin-left: 5px;
     background: linear-gradient(
       180deg,
       #eef2ff 0%,
@@ -1092,7 +2553,7 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
       gap: 12px !important;
     }
     .defibeo-header-logo-link {
-      gap: 8px !important;
+      gap: 6px !important;
       align-self: flex-start !important;
     }
     .defibeo-header-logo-img {
@@ -1101,10 +2562,15 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
     }
     .defibeo-header-logo-pill {
       height: 45px !important;
-      padding: 9px 13px !important;
+      padding: 9px 4px !important;
+      margin-left: 0px !important;
       font-size: 18px !important;
-      border-radius: 22px !important;
-      corner-shape: squircle;
+    }
+    .defibeo-header-logo-link:hover .defibeo-header-logo-pill,
+    .defibeo-header-logo-link:active .defibeo-header-logo-pill,
+    .defibeo-header-logo-link:focus-visible .defibeo-header-logo-pill {
+      padding: 9px 15px !important;
+      margin-left: 4px !important;
     }
     .defibeo-header-actions {
       display: grid !important;
@@ -1117,8 +2583,6 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
       height: 45px !important;
       padding: 9px 12px !important;
       font-size: 18px !important;
-      border-radius: 22px !important;
-      corner-shape: squircle;
       gap: 5px !important;
     }
     #defibeo-public-vitrine .defibeo-vitrine-btn-lang .material-symbols-outlined {
@@ -1129,13 +2593,20 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
       height: 45px !important;
       padding: 9px 13px !important;
       font-size: 18px !important;
-      border-radius: 22px !important;
-      corner-shape: squircle;
     }
     #defibeo-hero-title {
-      font-size: clamp(2.4rem, 8.2vw, 3.1rem) !important;
-      line-height: 1.1 !important;
-      margin-bottom: 22px !important;
+      font-size: clamp(2.75rem, 9.6vw, 3.55rem) !important;
+      line-height: 1.26 !important;
+      margin-bottom: 24px !important;
+      text-align: center !important;
+    }
+    #defibeo-vitrine-left .defibeo-left-hero-body {
+      margin: 52px 0 60px 0 !important;
+    }
+    #defibeo-vitrine-left .defibeo-left-columns-svg {
+      height: 235px !important;
+      min-height: 220px !important;
+      max-height: 250px !important;
     }
     .defibeo-ai-topic-pyramid {
       gap: 7px !important;
@@ -1152,12 +2623,12 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
       padding: 8px 15px;
       font-size: 17px;
     }
-    .defibeo-vitrine-btn-dark {
+    .defibeo-vitrine-btn-dark,
+    #btn-vitrine-open-contact {
+      width: 100% !important;
       height: 45px !important;
       padding: 9px 18px !important;
       font-size: 18px !important;
-      border-radius: 22px !important;
-      corner-shape: squircle;
     }
   }
 
@@ -1329,8 +2800,6 @@ function playSuccessConfirmationSound() {
   }
 }
 
-const HERO_TYPING_PHRASES = ['les interventions', 'l’infogérance', 'la traçabilité'] as const;
-
 export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) {
   const [selectedTopicId, setSelectedTopicId] = useState<string>('rapports-gmao');
   const [userQuestionInput, setUserQuestionInput] = useState<string>('');
@@ -1345,20 +2814,16 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
   const [heroTypedText, setHeroTypedText] = useState<string>('');
   const [isHeroDeleting, setIsHeroDeleting] = useState<boolean>(false);
 
-  const [billingPeriod] = useState<'mensuel' | 'annuel'>('annuel');
   const [isContactOpen, setIsContactOpen] = useState<boolean>(false);
-  const [selectedLanguage, setSelectedLanguage] = useState<string>('Français');
+  const [selectedLanguage, setSelectedLanguage] = useState<SupportedLanguage>('Français');
+
+  const t = TRANSLATIONS[selectedLanguage] || TRANSLATIONS.Français;
 
   // Contact form state
   const [contactName, setContactName] = useState<string>('');
   const [contactCompany, setContactCompany] = useState<string>('');
   const [contactEmail, setContactEmail] = useState<string>('');
   const [contactPhone, setContactPhone] = useState<string>('');
-  const [contactPlan, setContactPlan] = useState<string>('Tarif 2 — Volume intermédiaire (4 000 DAE)');
-  const [contactExtensions, setContactExtensions] = useState<{ eduxeo: boolean; extincteo: boolean }>({
-    eduxeo: false,
-    extincteo: false,
-  });
   const [contactMessage, setContactMessage] = useState<string>('');
   const [isSubmittingContact, setIsSubmittingContact] = useState<boolean>(false);
   const [contactSubmittedSuccess, setContactSubmittedSuccess] = useState<boolean>(false);
@@ -1382,8 +2847,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
   const [isTopicsDragging, setIsTopicsDragging] = useState<boolean>(false);
 
   const resolvedLoginHref =
-    loginUrl ||
-    (typeof window !== 'undefined' ? `${window.location.origin}/` : '/');
+    loginUrl || 'https://consoledefibeo.deroesch.com/y26m8v105DRSHdatacentersession123ABC';
 
   const clearAllAiTimers = useCallback(() => {
     if (thinkingTimerRef.current !== null) {
@@ -1406,9 +2870,31 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
     };
   }, [clearAllAiTimers]);
 
-  // Hero title looping typewriter effect: "les interventions" -> 3s pause -> "l’infogérance" -> 3s pause -> "la traçabilité" -> 3s pause
+  const handleLanguageChange = useCallback(
+    (nextLang: SupportedLanguage) => {
+      setSelectedLanguage(nextLang);
+      setIsHeroDeleting(false);
+      setHeroTypedText('');
+
+      const nextBundle = TRANSLATIONS[nextLang] || TRANSLATIONS.Français;
+      if (activePromptQuestion !== null) {
+        clearAllAiTimers();
+        const matchingTopic =
+          nextBundle.topics.find((topic) => topic.id === selectedTopicId) || nextBundle.topics[0];
+        setActivePromptQuestion(matchingTopic.defaultQuestion);
+        setFullTargetResponse(matchingTopic.answer);
+        setTypedResponse(matchingTopic.answer);
+        setIsTypingResponse(false);
+        setThinkingPhase('done');
+      }
+    },
+    [activePromptQuestion, clearAllAiTimers, selectedTopicId]
+  );
+
+  // Hero title looping typewriter effect localized to selectedLanguage
   useEffect(() => {
-    const currentFullPhrase = HERO_TYPING_PHRASES[heroPhraseIndex];
+    const phrases = t.heroTypingPhrases;
+    const currentFullPhrase = phrases[heroPhraseIndex % phrases.length];
 
     let timeoutId: number;
 
@@ -1427,14 +2913,14 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
     } else {
       timeoutId = window.setTimeout(() => {
         setIsHeroDeleting(false);
-        setHeroPhraseIndex((prev) => (prev + 1) % HERO_TYPING_PHRASES.length);
+        setHeroPhraseIndex((prev) => (prev + 1) % phrases.length);
       }, 160);
     }
 
     return () => {
       window.clearTimeout(timeoutId);
     };
-  }, [heroPhraseIndex, heroTypedText, isHeroDeleting]);
+  }, [heroPhraseIndex, heroTypedText, isHeroDeleting, t.heroTypingPhrases]);
 
   // Trigger an AI question -> "Réflexion…" -> Shrink "Réflexion…" -> Typewriter response
   const askAiQuestion = useCallback(
@@ -1446,7 +2932,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
 
       const resolved = explicitAnswer
         ? { answer: explicitAnswer, topicId: explicitTopicId || selectedTopicId }
-        : buildSimulatedAiResponse(trimmed);
+        : buildSimulatedAiResponse(trimmed, selectedLanguage);
 
       if (explicitTopicId) {
         setSelectedTopicId(explicitTopicId);
@@ -1487,7 +2973,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
         }, 290);
       }, 680);
     },
-    [clearAllAiTimers, selectedTopicId]
+    [clearAllAiTimers, selectedLanguage, selectedTopicId]
   );
 
   const handleSelectTopicTag = useCallback(
@@ -1576,16 +3062,15 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
   useEffect(() => {
     if (typeof document === 'undefined') return;
 
-    const prevTitle = document.title;
-    const seoTitle = 'Defibeo — Logiciel GMAO, FSM & Infogérance de Défibrillateurs (DAE)';
-    const seoDescription =
-      'Découvrez Defibeo, le logiciel tout-en-un pour l’infogérance de défibrillateurs (DAE), la planification de tournées FSM, la GMAO et l’application mobile technicien. Consultez nos fonctionnalités et tarifs.';
+    const seoTitle = t.seoTitle;
+    const seoDescription = t.seoDescription;
     const seoImage = 'https://civilprom.s3.eu-north-1.amazonaws.com/defibeo2027deroesch-seobanner.png';
     const canonicalHref =
       typeof window !== 'undefined'
         ? `${window.location.origin}${window.location.pathname}`
         : 'https://defibeo.com/publicwebsite';
 
+    document.documentElement.lang = t.htmlLang;
     document.title = seoTitle;
 
     const upsertMeta = (attrName: 'name' | 'property', attrValue: string, content: string) => {
@@ -1600,7 +3085,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
 
     upsertMeta('name', 'description', seoDescription);
     upsertMeta('name', 'robots', 'index, follow, max-image-preview:large');
-    upsertMeta('name', 'keywords', 'Defibeo, logiciel défibrillateur, GMAO DAE, FSM maintenance, infogérance DAE, GéoDAE, Atlasanté, Eduxeo, Extincteo, Civilprom');
+    upsertMeta('name', 'keywords', 'Defibeo, logiciel défibrillateur, GMAO, FSM maintenance, infogérance défibrillateurs, GéoDAE, Atlasanté, Eduxeo, Extincteo, Civilprom');
     upsertMeta('property', 'og:type', 'website');
     upsertMeta('property', 'og:site_name', 'Defibeo');
     upsertMeta('property', 'og:title', seoTitle);
@@ -1619,11 +3104,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
       document.head.appendChild(canonicalLink);
     }
     canonicalLink.setAttribute('href', canonicalHref);
-
-    return () => {
-      document.title = prevTitle;
-    };
-  }, []);
+  }, [t.htmlLang, t.seoDescription, t.seoTitle]);
 
   // Keyboard shortcut: Escape closes contact modal
   useEffect(() => {
@@ -1635,11 +3116,6 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isContactOpen]);
-
-  const currentTopic = AI_TOPICS.find((t) => t.id === selectedTopicId) || AI_TOPICS[0];
-  const activeSuggestionPills = activePromptQuestion
-    ? currentTopic.suggestions
-    : INITIAL_SUGGESTION_PILLS;
 
   const isContactFormValid =
     contactName.trim().length > 0 &&
@@ -1816,7 +3292,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
   return (
     <main
       id="defibeo-public-vitrine"
-      aria-label="Présentation officielle et tarifs du logiciel Defibeo"
+      aria-label={t.mainAriaLabel}
     >
       {/* Styles et @font-face intégrés pour extraction autonome dans un autre dépôt Git */}
       <link
@@ -1863,7 +3339,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
         >
           <a
             href="/"
-            aria-label="Logiciel Defibeo — Accueil"
+            aria-label={t.logoAriaLabel}
             className="defibeo-header-logo-link"
             style={{
               flexShrink: 0,
@@ -1872,7 +3348,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
             <span className="defibeo-header-logo-icon-wrap">
               <img
                 src="https://civilprom.s3.eu-north-1.amazonaws.com/defibeo2027deroesch-iconlogo.svg"
-                alt="Icône Defibeo"
+                alt={t.logoAlt}
                 referrerPolicy="no-referrer"
                 className="defibeo-header-logo-img"
                 style={{
@@ -1885,7 +3361,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                 }}
               />
             </span>
-            <span className="defibeo-header-logo-pill">Logiciel Defibeo</span>
+            <span className="defibeo-header-logo-pill">{t.logoPillText}</span>
           </a>
 
           <div
@@ -1903,9 +3379,9 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
               </span>
               <span>{selectedLanguage}</span>
               <select
-                aria-label="Choisir la langue"
+                aria-label={t.langSelectAriaLabel}
                 value={selectedLanguage}
-                onChange={(e) => setSelectedLanguage(e.target.value)}
+                onChange={(e) => handleLanguageChange(e.target.value as SupportedLanguage)}
                 style={{
                   position: 'absolute',
                   inset: 0,
@@ -1926,13 +3402,11 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
 
             <a
               href={resolvedLoginHref}
-              target="_blank"
-              rel="noopener noreferrer"
               id="btn-vitrine-open-login"
               className="defibeo-vitrine-btn-primary defibeo-vitrine-left-focusable"
-              aria-label="Connexion au logiciel Defibeo dans un nouvel onglet"
+              aria-label={t.loginButtonAriaLabel}
             >
-              <span>Connexion</span>
+              <span>{t.loginButtonText}</span>
             </a>
           </div>
         </header>
@@ -1951,19 +3425,20 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
           <h1
             id="defibeo-hero-title"
             style={{
-              fontSize: 'clamp(2.85rem, 4.75vw, 4.65rem)',
-              lineHeight: 1.08,
+              fontSize: 'clamp(3.05rem, 4.9vw, 4.85rem)',
+              lineHeight: 1.24,
               fontWeight: 700,
               color: '#000000',
               margin: '0 0 28px 0',
               letterSpacing: '-0.028em',
             }}
           >
-            Logiciel métier leader pour{' '}
+            {t.heroPrefix}{' '}
             <span>
               <span
                 style={{
-                  backgroundImage: 'linear-gradient(90deg, #2e54ff 0%, #06b6d4 52%, #10b981 100%)',
+                  backgroundImage:
+                    'linear-gradient(90deg, #0055ff 0%, #0284c7 26%, #2dd4bf 50%, #4ade80 74%, #fde047 100%)',
                   WebkitBackgroundClip: 'text',
                   backgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
@@ -1978,7 +3453,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                   display: 'inline-block',
                   width: '3px',
                   height: '0.92em',
-                  background: 'linear-gradient(180deg, #2e54ff 0%, #10b981 100%)',
+                  backgroundColor: '#000000',
                   marginLeft: '2px',
                   marginRight: '1px',
                   verticalAlign: '-0.08em',
@@ -1986,7 +3461,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                 }}
               />
             </span>{' '}
-            des défibrillateurs.
+            {t.heroSuffix}
           </h1>
 
           {/* Bouton d'action principal : Nous contacter */}
@@ -2007,7 +3482,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
               }}
               className="defibeo-vitrine-btn-dark defibeo-vitrine-left-focusable"
             >
-              <span>Nous contacter</span>
+              <span>{t.contactButtonText}</span>
             </button>
           </div>
         </div>
@@ -2304,7 +3779,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
               boxShadow: 'none',
             }}
           >
-            <span>© 2026 Defibeo. Une solution éditée par Deroesch. Tous droits réservés.</span>
+            <span>{t.footerCopyright}</span>
             <span>Glasgow, G2 7JS, United Kingdom</span>
           </div>
         </footer>
@@ -2315,7 +3790,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
       {/* ===================================================================== */}
       <section
         id="defibeo-vitrine-right"
-        aria-label="Assistant IA interactif Defibeo — Questions et fonctionnalités"
+        aria-label={t.rightSectionAriaLabel}
         style={{
           position: 'relative',
           backgroundColor: '#ffffff',
@@ -2575,7 +4050,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                     : 'phase-hidden'
                 }`}
               >
-                Réflexion…
+                {t.thinkingText}
               </span>
             </div>
 
@@ -2599,7 +4074,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                   textWrap: 'balance',
                 }}
               >
-                Votre question à Defibeo
+                {t.aiInitialTitle}
               </h2>
               <p
                 style={{
@@ -2609,7 +4084,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                   lineHeight: 1.45,
                 }}
               >
-                Sélectionnez un sujet ou posez directement votre question sur les fonctionnalités et capacités du logiciel Defibeo.
+                {t.aiInitialSubtitle}
               </p>
             </div>
           ) : (
@@ -2694,7 +4169,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                             'inset 0 3px 4px rgba(255, 255, 255, 0.36), inset 0 -3.5px 5px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 6px 14px -3px rgba(15, 23, 42, 0.28)',
                         }}
                       >
-                        Nouvelle question
+                        {t.newQuestionButtonText}
                       </button>
                     </div>
                   )}
@@ -2721,7 +4196,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
             ref={topicsScrollRef}
             className="defibeo-ai-suggestions-scroll"
             role="group"
-            aria-label="Sujets Defibeo"
+            aria-label={t.topicsGroupAriaLabel}
             onMouseDown={handleTopicsMouseDown}
             onClickCapture={handleTopicsClickCapture}
             style={{
@@ -2747,9 +4222,9 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                 marginRight: '2px',
               }}
             >
-              Sujets:
+              {t.topicsLabel}
             </span>
-            {AI_TOPICS.map((topic) => {
+            {t.topics.map((topic) => {
               const isSelected = Boolean(activePromptQuestion) && selectedTopicId === topic.id;
               return (
                 <button
@@ -2795,16 +4270,16 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                 width: '100%',
               }}
             >
-              {/* Conteneur pill blanc de saisie (sans icône étoile au début) */}
+              {/* Conteneur squircle blanc de saisie (sans icône étoile au début) */}
               <div
+                className="defibeo-ai-input-field-wrap"
                 style={{
                   flex: '1 1 auto',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '10px',
                   backgroundColor: '#ffffff',
-                  borderRadius: '9999px',
-                  padding: '13px 18px 13px 22px',
+                  padding: '13px 18px 13px 20px',
                   border: '1px solid #e2e8f0',
                   boxShadow: '0 10px 28px -8px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.03)',
                 }}
@@ -2814,8 +4289,8 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                   type="text"
                   value={userQuestionInput}
                   onChange={(e) => setUserQuestionInput(e.target.value)}
-                  placeholder="Posez votre question sur Defibeo..."
-                  aria-label="Posez votre question sur Defibeo"
+                  placeholder={t.inputPlaceholder}
+                  aria-label={t.inputAriaLabel}
                   style={{
                     flex: '1 1 auto',
                     border: 'none',
@@ -2832,7 +4307,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
               {userQuestionInput.length > 0 && (
                 <button
                   type="submit"
-                  aria-label="Envoyer la question"
+                  aria-label={t.sendButtonAriaLabel}
                   style={{
                     width: '50px',
                     height: '50px',
@@ -2873,7 +4348,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                 textAlign: 'center',
               }}
             >
-              Defibeo Intelligence est une IA et peut se tromper. Veuillez nous contacter pour plus d’informations.
+              {t.aiDisclaimer}
             </p>
           </div>
         </div>
@@ -2886,7 +4361,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Nous contacter"
+          aria-label={t.contactButtonText}
           style={{
             position: 'fixed',
             inset: 0,
@@ -2928,10 +4403,10 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                 }}
               >
                 <div style={{ fontSize: '20px', fontWeight: 700, color: '#0f172a' }}>
-                  Votre demande a bien été enregistrée.
+                  {t.contactSuccessTitle}
                 </div>
                 <p style={{ fontSize: '16px', color: '#334155', margin: 0, lineHeight: 1.45 }}>
-                  Un spécialiste Defibeo reviendra vers vous très rapidement pour vous accompagner. Vous pouvez également nous joindre directement sur <strong>contact@defibeo.com</strong>.
+                  {t.contactSuccessMessagePrefix}<strong>contact@defibeo.com</strong>.
                 </p>
                 <div style={{ paddingTop: '8px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   <button
@@ -2952,7 +4427,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                         'inset 0 3px 4px rgba(255, 255, 255, 0.52), inset 0 -3.5px 5px rgba(135, 14, 108, 0.45), inset 0 0 0 1px rgba(255, 180, 240, 0.35), 0 6px 14px -3px rgba(250, 83, 213, 0.35)',
                     }}
                   >
-                    Fermer
+                    {t.closeButtonText}
                   </button>
                 </div>
               </div>
@@ -2970,7 +4445,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                       htmlFor="contact-name"
                       style={{ display: 'block', fontSize: '16px', fontWeight: 700, color: '#000', marginBottom: '5px' }}
                     >
-                      Nom et prénom *
+                      {t.fieldNameLabel}
                     </label>
                     <input
                       id="contact-name"
@@ -2978,7 +4453,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                       required
                       value={contactName}
                       onChange={(e) => setContactName(e.target.value)}
-                      placeholder="Ex : Jean Dupont"
+                      placeholder={t.fieldNamePlaceholder}
                       className="defibeo-contact-input"
                     />
                   </div>
@@ -2988,14 +4463,14 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                       htmlFor="contact-company"
                       style={{ display: 'block', fontSize: '16px', fontWeight: 700, color: '#000', marginBottom: '5px' }}
                     >
-                      Entreprise
+                      {t.fieldCompanyLabel}
                     </label>
                     <input
                       id="contact-company"
                       type="text"
                       value={contactCompany}
                       onChange={(e) => setContactCompany(e.target.value)}
-                      placeholder="Ex : Medical360"
+                      placeholder={t.fieldCompanyPlaceholder}
                       className="defibeo-contact-input"
                     />
                   </div>
@@ -3013,7 +4488,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                       htmlFor="contact-email"
                       style={{ display: 'block', fontSize: '16px', fontWeight: 700, color: '#000', marginBottom: '5px' }}
                     >
-                      Email professionnel *
+                      {t.fieldEmailLabel}
                     </label>
                     <input
                       id="contact-email"
@@ -3021,7 +4496,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                       required
                       value={contactEmail}
                       onChange={(e) => setContactEmail(e.target.value)}
-                      placeholder="Ex : contact@entreprise.fr"
+                      placeholder={t.fieldEmailPlaceholder}
                       className="defibeo-contact-input"
                     />
                   </div>
@@ -3031,14 +4506,14 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                       htmlFor="contact-phone"
                       style={{ display: 'block', fontSize: '16px', fontWeight: 700, color: '#000', marginBottom: '5px' }}
                     >
-                      Téléphone
+                      {t.fieldPhoneLabel}
                     </label>
                     <input
                       id="contact-phone"
                       type="tel"
                       value={contactPhone}
                       onChange={(e) => setContactPhone(e.target.value)}
-                      placeholder="Ex : 06 12 34 56 78"
+                      placeholder={t.fieldPhonePlaceholder}
                       className="defibeo-contact-input"
                     />
                   </div>
@@ -3049,7 +4524,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                     htmlFor="contact-message"
                     style={{ display: 'block', fontSize: '16px', fontWeight: 700, color: '#000', marginBottom: '5px' }}
                   >
-                    Message *
+                    {t.fieldMessageLabel}
                   </label>
                   <textarea
                     id="contact-message"
@@ -3061,7 +4536,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                       e.currentTarget.style.height = 'auto';
                       e.currentTarget.style.height = `${e.currentTarget.scrollHeight}px`;
                     }}
-                    placeholder="Précisez la taille de votre parc ou vos questions..."
+                    placeholder={t.fieldMessagePlaceholder}
                     className="defibeo-contact-input"
                     style={{
                       resize: 'none',
@@ -3090,7 +4565,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                       'inset 0 3px 4px rgba(255, 255, 255, 0.52), inset 0 -3.5px 5px rgba(7, 20, 105, 0.48), inset 0 0 0 1px rgba(120, 165, 255, 0.32), 0 6px 14px -3px rgba(46, 84, 255, 0.35)',
                   }}
                 >
-                  {isSubmittingContact ? 'Envoi en cours...' : 'Envoyer'}
+                  {isSubmittingContact ? t.submittingButtonText : t.submitButtonText}
                 </button>
 
                 {/* Autres options : Email & WhatsApp sur la même ligne 50% / 50% */}
@@ -3109,7 +4584,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                       color: '#64748b',
                     }}
                   >
-                    Autres options:
+                    {t.otherOptionsLabel}
                   </span>
 
                   <div
@@ -3187,10 +4662,10 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                     fontSize: '18px',
                     cursor: 'pointer',
                     boxShadow:
-                      'inset 0 3px 4px rgba(255, 255, 255, 0.52), inset 0 -3.5px 5px rgba(135, 14, 108, 0.45), inset 0 0 0 1px rgba(255, 180, 240, 0.35), 0 6px 14px -3px rgba(250, 83, 213, 0.35)',
+                      'inset 0 3px 4px rgba(255, 255, 255, 0.52), inset 0 -3.5px 5px rgba(135, 14, 108, 0.45), inset 0 0 0 1px rgba(255, 180, 240, 0.35), 0 6px 14px -3px rgba(46, 84, 255, 0.35)',
                   }}
                 >
-                  Fermer
+                  {t.closeButtonText}
                 </button>
               </form>
             )}
