@@ -1086,8 +1086,14 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
   }
 
   @media (max-width: 640px) {
+    .defibeo-left-header {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 12px !important;
+    }
     .defibeo-header-logo-link {
       gap: 8px !important;
+      align-self: flex-start !important;
     }
     .defibeo-header-logo-img {
       width: 30px !important;
@@ -1101,9 +1107,13 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
       corner-shape: squircle;
     }
     .defibeo-header-actions {
-      gap: 6px !important;
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      width: 100% !important;
+      gap: 10px !important;
     }
     .defibeo-vitrine-btn-lang {
+      width: 100% !important;
       height: 45px !important;
       padding: 9px 12px !important;
       font-size: 18px !important;
@@ -1115,6 +1125,7 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
       font-size: 18px !important;
     }
     #btn-vitrine-open-login {
+      width: 100% !important;
       height: 45px !important;
       padding: 9px 13px !important;
       font-size: 18px !important;
@@ -1838,6 +1849,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
       >
         {/* Logo en haut à gauche + Sélecteur de langue & Bouton Connexion en haut à droite */}
         <header
+          className="defibeo-left-header"
           style={{
             position: 'relative',
             zIndex: 10,
@@ -1850,7 +1862,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
           }}
         >
           <a
-            href="/publicwebsite"
+            href="/"
             aria-label="Logiciel Defibeo — Accueil"
             className="defibeo-header-logo-link"
             style={{
