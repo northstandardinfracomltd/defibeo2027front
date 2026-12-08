@@ -1,0 +1,6 @@
+{
+  "name": "Defibeo — Logiciel GMAO, FSM & Infogérance de Défibrillateurs (DAE)",
+  "description": "Découvrez Defibeo, le logiciel tout-en-un pour l’infogérance de défibrillateurs (DAE), la planification de tournées FSM, la GMAO et l’application mobile technicien. Consultez nos fonctionnalités et tarifs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
