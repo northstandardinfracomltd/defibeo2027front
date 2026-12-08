@@ -1956,59 +1956,41 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
     }
   }
 
-  /* Mobile & Vertical layout (< 1100px): 2 full-webview slides (Slide 1 = Left pane, Slide 2 = Right pane), each occupying 100% of the mobile webview */
+  /* Mobile & Tablet layout (< 1100px): left pane stacked on top of right pane without clipping or overlap */
   @media (max-width: 1099px) {
     #defibeo-public-vitrine {
       flex-direction: column;
-      height: 100vh;
-      height: 100dvh;
-      max-height: 100vh;
-      max-height: 100dvh;
-      overflow-y: auto;
+      height: auto;
+      overflow-y: visible;
       overflow-x: hidden;
-      scroll-snap-type: y mandatory;
-      scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch;
     }
     #defibeo-vitrine-left {
       width: 100%;
-      height: 100vh;
-      height: 100dvh;
-      min-height: 100vh;
-      min-height: 100dvh;
-      max-height: 100vh;
-      max-height: 100dvh;
-      padding: 22px 20px 18px !important;
+      height: auto;
+      min-height: auto;
+      padding: 22px 20px 20px !important;
       overflow: hidden;
       flex-shrink: 0;
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
     }
     #defibeo-vitrine-left .defibeo-left-hero-body {
-      margin: auto 0 !important;
-      padding-bottom: 64px !important;
+      margin: 48px 0 72px 0 !important;
+      padding-bottom: 0 !important;
     }
     #defibeo-vitrine-left .defibeo-left-columns-svg {
-      height: 38% !important;
-      min-height: 190px !important;
-      max-height: 260px !important;
+      height: 245px !important;
+      min-height: 230px !important;
+      max-height: 265px !important;
     }
     #defibeo-vitrine-right {
       width: 100%;
-      height: 100vh;
-      height: 100dvh;
-      min-height: 100vh;
-      min-height: 100dvh;
-      max-height: 100vh;
-      max-height: 100dvh;
-      padding: 16px 0 18px 0 !important;
-      gap: 12px;
+      height: auto;
+      min-height: 100svh;
+      padding: 24px 0 22px 0 !important;
+      gap: 22px;
       overflow: hidden;
       flex-shrink: 0;
       border-left: none !important;
       border-top: 1px solid rgba(220, 225, 234, 0.65);
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
     }
   }
 
@@ -2613,19 +2595,18 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
       font-size: 18px !important;
     }
     #defibeo-hero-title {
-      font-size: clamp(2.25rem, 8.4vw, 3.25rem) !important;
-      line-height: 1.24 !important;
-      margin-bottom: 22px !important;
+      font-size: clamp(2.75rem, 9.6vw, 3.55rem) !important;
+      line-height: 1.26 !important;
+      margin-bottom: 24px !important;
       text-align: center !important;
     }
     #defibeo-vitrine-left .defibeo-left-hero-body {
-      margin: auto 0 !important;
-      padding-bottom: 56px !important;
+      margin: 52px 0 60px 0 !important;
     }
     #defibeo-vitrine-left .defibeo-left-columns-svg {
-      height: 36% !important;
-      min-height: 180px !important;
-      max-height: 240px !important;
+      height: 235px !important;
+      min-height: 220px !important;
+      max-height: 250px !important;
     }
     .defibeo-ai-topic-pyramid {
       gap: 7px !important;
