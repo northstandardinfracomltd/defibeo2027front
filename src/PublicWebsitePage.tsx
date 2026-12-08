@@ -132,7 +132,7 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
     fieldPhoneLabel: 'Téléphone',
     fieldPhonePlaceholder: 'Ex : 06 12 34 56 78',
     fieldMessageLabel: 'Message *',
-    fieldMessagePlaceholder: 'Précisez la taille de votre parc ou vos questions...',
+    fieldMessagePlaceholder: 'Entrez les informations sur votre demande',
     submitButtonText: 'Envoyer',
     submittingButtonText: 'Envoi en cours...',
     otherOptionsLabel: 'Autres options:',
@@ -142,15 +142,15 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
       {
         id: 'offres-tarifs',
         label: 'Offres & Tarifs',
-        defaultQuestion: 'Quels sont les offres et tarifs TTC du logiciel Defibeo ?',
+        defaultQuestion: 'Quels sont les offres et tarifs du logiciel Defibeo ?',
         suggestions: [
-          'Détail des 3 forfaits TTC ?',
-          'Tarif des extensions Eduxeo & Extincteo ?',
-          'Remise sur l’abonnement annuel ?',
+          'Comment sont calculés les tarifs ?',
+          'À partir de quel tarif débute Defibeo ?',
+          'Comment obtenir le tarif 2027 ?',
           'La Webapp Technicien est-elle incluse ?',
         ],
         answer:
-          'Defibeo est proposé en 3 formules TTC incluant toutes les fonctionnalités de la plateforme et la Webapp Technicien :\n• Tarif 1 (jusqu’à 500 défibrillateurs · 1 utilisateur) : Licence 1 500€ TTC puis 150€ TTC/mois (ou 1 500€ TTC/an).\n• Tarif 2 (jusqu’à 4 000 défibrillateurs · 6 admins + 6 techniciens) : Licence 3 000€ TTC puis 300€ TTC/mois (ou 3 000€ TTC/an).\n• Tarif 3 (défibrillateurs et utilisateurs illimités) : Licence 6 000€ TTC puis 600€ TTC/mois (ou 6 700€ TTC/an).\n\nOptions à coût unique (sans surcoût mensuel) : Extension Eduxeo (+700€ TTC) et Extension Extincteo (+1 000€ TTC).',
+          'Les tarifs du logiciel Defibeo sont personnalisés selon le volume de besoin. Les tarifs débutent à 1 500 € pour la licence et 150 € par mois (incluant l’ensemble des fonctionnalités de la plateforme ainsi que la Webapp Technicien).\n\nIl est préférable de nous contacter directement pour obtenir le tarif 2027 adapté à votre structure.',
       },
       {
         id: 'inscription-deploiement',
@@ -355,10 +355,10 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
           'Gestion des sessions et stagiaires ?',
           'Feuilles d’émargement numériques ?',
           'Génération automatique des certificats ?',
-          'Quel est le tarif de l’extension Eduxeo ?',
+          'Comment activer l’extension Eduxeo ?',
         ],
         answer:
-          'L’extension Eduxeo intègre directement dans Defibeo un module complet de gestion des formations (initiation à l’utilisation du défibrillateur, gestes de premiers secours, sensibilisation) : planification des sessions, gestion du fichier des stagiaires, signature tactile des feuilles d’émargement numériques et génération automatique des attestations et certificats de formation.\n\nEduxeo est activable sur tous les forfaits pour un paiement unique de 700€ TTC lors de l’acquisition de la licence (sans aucun surcoût mensuel).',
+          'L’extension Eduxeo intègre directement dans Defibeo un module complet de gestion des formations (initiation à l’utilisation du défibrillateur, gestes de premiers secours, sensibilisation) : planification des sessions, gestion du fichier des stagiaires, signature tactile des feuilles d’émargement numériques et génération automatique des attestations et certificats de formation.\n\nContactez-nous pour obtenir une offre personnalisée selon vos besoins et le tarif 2027.',
       },
       {
         id: 'extension-extincteo',
@@ -368,10 +368,10 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
           'Gestion du parc d’extincteurs ?',
           'Tournées FSM et rapports GMAO incendie ?',
           'Mutualisation avec le parc de défibrillateurs ?',
-          'Quel est le tarif de l’extension Extincteo ?',
+          'Comment activer l’extension Extincteo ?',
         ],
         answer:
-          'L’extension Extincteo étend la puissance du FSM et de la GMAO Defibeo à la gestion et la vérification périodique des parcs d’extincteurs et matériels de sécurité incendie. Vos techniciens gèrent sur une seule et même interface leurs tournées défibrillateurs et extincteurs, saisissent leurs rapports de vérification réglementaire et partagent un Portail Client unifié.\n\nExtincteo est disponible en option sur tous les forfaits pour un coût unique de 1 000€ TTC (sans abonnement mensuel supplémentaire).',
+          'L’extension Extincteo étend la puissance du FSM et de la GMAO Defibeo à la gestion et la vérification périodique des parcs d’extincteurs et matériels de sécurité incendie. Vos techniciens gèrent sur une seule et même interface leurs tournées défibrillateurs et extincteurs, saisissent leurs rapports de vérification réglementaire et partagent un Portail Client unifié.\n\nContactez-nous pour obtenir une offre personnalisée selon vos besoins et le tarif 2027.',
       },
     ],
   },
@@ -419,7 +419,7 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
     fieldPhoneLabel: 'Phone',
     fieldPhonePlaceholder: 'E.g. +44 7700 900000',
     fieldMessageLabel: 'Message *',
-    fieldMessagePlaceholder: 'Specify the size of your defibrillator fleet or your questions...',
+    fieldMessagePlaceholder: 'Enter the information about your request',
     submitButtonText: 'Send',
     submittingButtonText: 'Sending...',
     otherOptionsLabel: 'Other options:',
@@ -429,15 +429,15 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
       {
         id: 'offres-tarifs',
         label: 'Plans & Pricing',
-        defaultQuestion: 'What are the plans and prices (incl. tax) for the Defibeo software?',
+        defaultQuestion: 'What are the plans and pricing for the Defibeo software?',
         suggestions: [
-          'Details of the 3 plans?',
-          'Pricing for Eduxeo & Extincteo extensions?',
-          'Discount on annual subscription?',
+          'How is pricing calculated?',
+          'What is the starting price for Defibeo?',
+          'How can we get the 2027 pricing?',
           'Is the Technician Webapp included?',
         ],
         answer:
-          'Defibeo is available in 3 all-inclusive plans (incl. tax) featuring all platform modules and the Technician Webapp:\n• Tier 1 (up to 500 defibrillators · 1 user): €1,500 license then €150/month (or €1,500/year).\n• Tier 2 (up to 4,000 defibrillators · 6 admins + 6 technicians): €3,000 license then €300/month (or €3,000/year).\n• Tier 3 (unlimited defibrillators and users): €6,000 license then €600/month (or €6,700/year).\n\nOne-time optional add-ons (no recurring monthly fee): Eduxeo Extension (+€700) and Extincteo Extension (+€1,000).',
+          'Pricing for the Defibeo software is customized according to your volume of needs. Pricing starts at €1,500 for the license and €150 per month (including all platform features and the Technician Webapp).\n\nIt is best to contact us directly to obtain the 2027 pricing tailored to your organization.',
       },
       {
         id: 'inscription-deploiement',
@@ -642,10 +642,10 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
           'Session and trainee management?',
           'Digital attendance sign-in sheets?',
           'Automated certificate generation?',
-          'What is the price of the Eduxeo extension?',
+          'How to activate the Eduxeo extension?',
         ],
         answer:
-          'The Eduxeo extension embeds a complete training management module directly inside Defibeo (defibrillator awareness, first-aid training, instruction sessions): session scheduling, trainee roster management, digital touch-signature attendance sheets, and automatic generation of training certificates.\n\nEduxeo can be activated on any plan for a one-time payment of €700 incl. tax when purchasing the license (with no extra monthly fee).',
+          'The Eduxeo extension embeds a complete training management module directly inside Defibeo (defibrillator awareness, first-aid training, instruction sessions): session scheduling, trainee roster management, digital touch-signature attendance sheets, and automatic generation of training certificates.\n\nContact us to receive a customized offer based on your needs and the 2027 pricing.',
       },
       {
         id: 'extension-extincteo',
@@ -655,10 +655,10 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
           'Fire extinguisher fleet management?',
           'Combined FSM routes and fire CMMS reports?',
           'Unified with the defibrillator fleet?',
-          'What is the price of the Extincteo extension?',
+          'How to activate the Extincteo extension?',
         ],
         answer:
-          'The Extincteo extension expands Defibeo’s FSM and CMMS power to the management and periodic inspection of fire extinguishers and fire safety equipment. Your technicians manage both defibrillator and extinguisher visits in a single interface, complete regulatory inspection reports, and share a unified Client Portal.\n\nExtincteo is available on all plans for a one-time fee of €1,000 incl. tax (with no additional monthly subscription).',
+          'The Extincteo extension expands Defibeo’s FSM and CMMS power to the management and periodic inspection of fire extinguishers and fire safety equipment. Your technicians manage both defibrillator and extinguisher visits in a single interface, complete regulatory inspection reports, and share a unified Client Portal.\n\nContact us to receive a customized offer based on your needs and the 2027 pricing.',
       },
     ],
   },
@@ -706,7 +706,7 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
     fieldPhoneLabel: 'Telefon',
     fieldPhonePlaceholder: 'Z. B. +49 170 1234567',
     fieldMessageLabel: 'Nachricht *',
-    fieldMessagePlaceholder: 'Geben Sie die Größe Ihres Bestands oder Ihre Fragen an...',
+    fieldMessagePlaceholder: 'Geben Sie die Informationen zu Ihrer Anfrage ein',
     submitButtonText: 'Senden',
     submittingButtonText: 'Wird gesendet...',
     otherOptionsLabel: 'Weitere Optionen:',
@@ -716,15 +716,15 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
       {
         id: 'offres-tarifs',
         label: 'Angebote & Preise',
-        defaultQuestion: 'Welche Pakete und Bruttopreise gibt es für die Defibeo-Software?',
+        defaultQuestion: 'Welche Angebote und Preise gibt es für die Defibeo-Software?',
         suggestions: [
-          'Details zu den 3 Paketen?',
-          'Preise der Erweiterungen Eduxeo & Extincteo?',
-          'Vorteil beim Jahresabonnement?',
+          'Wie werden die Preise berechnet?',
+          'Ab welchem Preis startet Defibeo?',
+          'Wie erhalten wir den Tarif 2027?',
           'Ist die Techniker-Webapp enthalten?',
         ],
         answer:
-          'Defibeo wird in 3 Komplettpaketen (inkl. MwSt.) angeboten, die sämtliche Funktionen der Plattform sowie die Techniker-Webapp beinhalten:\n• Tarif 1 (bis zu 500 Defibrillatoren · 1 Nutzer): Lizenz 1.500 € inkl. MwSt., danach 150 € inkl. MwSt./Monat (oder 1.500 €/Jahr).\n• Tarif 2 (bis zu 4.000 Defibrillatoren · 6 Admins + 6 Techniker): Lizenz 3.000 € inkl. MwSt., danach 300 € inkl. MwSt./Monat (oder 3.000 €/Jahr).\n• Tarif 3 (unbegrenzte Defibrillatoren und Nutzer): Lizenz 6.000 € inkl. MwSt., danach 600 € inkl. MwSt./Monat (oder 6.700 €/Jahr).\n\nOptionen zum Einmalpreis (ohne monatliche Zusatzkosten): Erweiterung Eduxeo (+700 € inkl. MwSt.) und Erweiterung Extincteo (+1.000 € inkl. MwSt.).',
+          'Die Preise der Defibeo-Software werden individuell nach Ihrem Bedarfsvolumen gestaltet. Die Tarife beginnen bei 1.500 € für die Lizenz und 150 € pro Monat (inklusive sämtlicher Funktionen der Plattform sowie der Techniker-Webapp).\n\nKontaktieren Sie uns am besten direkt, um den Tarif 2027 für Ihre Struktur zu erhalten.',
       },
       {
         id: 'inscription-deploiement',
@@ -929,10 +929,10 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
           'Verwaltung von Kursen und Teilnehmern?',
           'Digitale Anwesenheitslisten?',
           'Automatische Zertifikatserstellung?',
-          'Was kostet die Erweiterung Eduxeo?',
+          'Wie wird die Erweiterung Eduxeo aktiviert?',
         ],
         answer:
-          'Die Erweiterung Eduxeo integriert ein komplettes Schulungsmodul direkt in Defibeo (Defibrillator-Einweisung, Erste-Hilfe-Kurse, Sensibilisierung): Planung von Schulungsterminen, Teilnehmerverwaltung, digitale Unterschrift auf Anwesenheitslisten und automatische Erstellung von Teilnahmebescheinigungen.\n\nEduxeo kann in jedem Tarif gegen eine einmalige Gebühr von 700 € inkl. MwSt. beim Lizenzerwerb aktiviert werden (ohne monatliche Zusatzkosten).',
+          'Die Erweiterung Eduxeo integriert ein komplettes Schulungsmodul direkt in Defibeo (Defibrillator-Einweisung, Erste-Hilfe-Kurse, Sensibilisierung): Planung von Schulungsterminen, Teilnehmerverwaltung, digitale Unterschrift auf Anwesenheitslisten und automatische Erstellung von Teilnahmebescheinigungen.\n\nKontaktieren Sie uns für ein individuelles Angebot und den Tarif 2027.',
       },
       {
         id: 'extension-extincteo',
@@ -942,10 +942,10 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
           'Verwaltung von Feuerlöscher-Beständen?',
           'Kombinierte FSM-Touren und Brandschutzberichte?',
           'Bündelung mit dem Defibrillator-Bestand?',
-          'Was kostet die Erweiterung Extincteo?',
+          'Wie wird die Erweiterung Extincteo aktiviert?',
         ],
         answer:
-          'Die Erweiterung Extincteo erweitert die FSM- und Instandhaltungsfunktionen von Defibeo auf die Verwaltung und regelmäßige Prüfung von Feuerlöschern und Brandschutzausrüstung. Ihre Techniker steuern Defibrillator- und Feuerlöscher-Termine über eine einzige Oberfläche, erfassen Prüfberichte und nutzen ein gemeinsames Kundenportal.\n\nExtincteo ist als Option in allen Tarifen zum Einmalpreis von 1.000 € inkl. MwSt. erhältlich (ohne zusätzliches Monatsabo).',
+          'Die Erweiterung Extincteo erweitert die FSM- und Instandhaltungsfunktionen von Defibeo auf die Verwaltung und regelmäßige Prüfung von Feuerlöschern und Brandschutzausrüstung. Ihre Techniker steuern Defibrillator- und Feuerlöscher-Termine über eine einzige Oberfläche, erfassen Prüfberichte und nutzen ein gemeinsames Kundenportal.\n\nKontaktieren Sie uns für ein individuelles Angebot und den Tarif 2027.',
       },
     ],
   },
@@ -993,7 +993,7 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
     fieldPhoneLabel: 'Telefone',
     fieldPhonePlaceholder: 'Ex.: +351 912 345 678',
     fieldMessageLabel: 'Mensagem *',
-    fieldMessagePlaceholder: 'Indique a dimensão do seu parque ou as suas questões...',
+    fieldMessagePlaceholder: 'Introduza as informações sobre o seu pedido',
     submitButtonText: 'Enviar',
     submittingButtonText: 'A enviar...',
     otherOptionsLabel: 'Outras opções:',
@@ -1003,15 +1003,15 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
       {
         id: 'offres-tarifs',
         label: 'Planos & Preços',
-        defaultQuestion: 'Quais são os planos e preços (com IVA) do software Defibeo?',
+        defaultQuestion: 'Quais são os planos e preços do software Defibeo?',
         suggestions: [
-          'Detalhe dos 3 planos com IVA?',
-          'Preço das extensões Eduxeo & Extincteo?',
-          'Desconto na subscrição anual?',
+          'Como são calculados os preços?',
+          'A partir de que valor começa o Defibeo?',
+          'Como obter o tarifário 2027?',
           'A Webapp Técnico está incluída?',
         ],
         answer:
-          'O Defibeo é disponibilizado em 3 planos com IVA incluído que abrangem todas as funcionalidades da plataforma e a Webapp Técnico:\n• Plano 1 (até 500 desfibrilhadores · 1 utilizador): Licença de 1 500€ c/ IVA e depois 150€ c/ IVA/mês (ou 1 500€ c/ IVA/ano).\n• Plano 2 (até 4 000 desfibrilhadores · 6 admins + 6 técnicos): Licença de 3 000€ c/ IVA e depois 300€ c/ IVA/mês (ou 3 000€ c/ IVA/ano).\n• Plano 3 (desfibrilhadores e utilizadores ilimitados): Licença de 6 000€ c/ IVA e depois 600€ c/ IVA/mês (ou 6 700€ c/ IVA/ano).\n\nOpções de pagamento único (sem custo mensal adicional): Extensão Eduxeo (+700€ c/ IVA) e Extensão Extincteo (+1 000€ c/ IVA).',
+          'Os preços do software Defibeo são personalizados de acordo com o volume de necessidade. Os preços começam em 1 500 € para a licença e 150 € por mês (incluindo todas as funcionalidades da plataforma e a Webapp Técnico).\n\nÉ preferível contactar-nos diretamente para obter o tarifário 2027 adaptado à sua estrutura.',
       },
       {
         id: 'inscription-deploiement',
@@ -1216,10 +1216,10 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
           'Gestão de sessões e formandos?',
           'Folhas de presença digitais?',
           'Geração automática de certificados?',
-          'Qual é o preço da extensão Eduxeo?',
+          'Como ativar a extensão Eduxeo?',
         ],
         answer:
-          'A extensão Eduxeo integra diretamente no Defibeo um módulo completo de gestão de formações (iniciação ao uso do desfibrilhador, primeiros socorros, sensibilização): agendamento de sessões, gestão da lista de formandos, assinatura tátil de folhas de presença digitais e geração automática de certificados de formação.\n\nO Eduxeo pode ser ativado em qualquer plano mediante um pagamento único de 700€ c/ IVA na aquisição da licença (sem qualquer custo mensal adicional).',
+          'A extensão Eduxeo integra diretamente no Defibeo um módulo completo de gestão de formações (iniciação ao uso do desfibrilhador, primeiros socorros, sensibilização): agendamento de sessões, gestão da lista de formandos, assinatura tátil de folhas de presença digitais e geração automática de certificados de formação.\n\nContacte-nos para obter uma proposta personalizada e o tarifário 2027.',
       },
       {
         id: 'extension-extincteo',
@@ -1229,10 +1229,10 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
           'Gestão do parque de extintores?',
           'Rotas FSM e relatórios de segurança contra incêndios?',
           'Unificação com o parque de desfibrilhadores?',
-          'Qual é o preço da extensão Extincteo?',
+          'Como ativar a extensão Extincteo?',
         ],
         answer:
-          'A extensão Extincteo alarga a potência do FSM e da manutenção Defibeo à gestão e verificação periódica de parques de extintores e equipamentos de segurança contra incêndios. Os seus técnicos gerem numa única interface as rotas de desfibrilhadores e extintores, preenchem relatórios de verificação regulamentar e partilham um Portal de Cliente unificado.\n\nO Extincteo está disponível como opção em todos os planos pelo custo único de 1 000€ c/ IVA (sem subscrição mensal suplementar).',
+          'A extensão Extincteo alarga a potência do FSM e da manutenção Defibeo à gestão e verificação periódica de parques de extintores e equipamentos de segurança contra incêndios. Os seus técnicos gerem numa única interface as rotas de desfibrilhadores e extintores, preenchem relatórios de verificação regulamentar e partilham um Portal de Cliente unificado.\n\nContacte-nos para obter uma proposta personalizada e o tarifário 2027.',
       },
     ],
   },
@@ -1280,7 +1280,7 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
     fieldPhoneLabel: 'Teléfono',
     fieldPhonePlaceholder: 'Ej.: +34 612 345 678',
     fieldMessageLabel: 'Mensaje *',
-    fieldMessagePlaceholder: 'Indique el tamaño de su parque de desfibriladores o sus preguntas...',
+    fieldMessagePlaceholder: 'Introduzca la información sobre su solicitud',
     submitButtonText: 'Enviar',
     submittingButtonText: 'Enviando...',
     otherOptionsLabel: 'Otras opciones:',
@@ -1290,15 +1290,15 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
       {
         id: 'offres-tarifs',
         label: 'Planes y Tarifas',
-        defaultQuestion: '¿Cuáles son los planes y tarifas (IVA incluido) del software Defibeo?',
+        defaultQuestion: '¿Cuáles son los planes y tarifas del software Defibeo?',
         suggestions: [
-          '¿Detalle de los 3 planes con IVA?',
-          '¿Precio de las extensiones Eduxeo y Extincteo?',
-          '¿Descuento en la suscripción anual?',
+          '¿Cómo se calculan las tarifas?',
+          '¿A partir de qué tarifa empieza Defibeo?',
+          '¿Cómo obtener la tarifa 2027?',
           '¿Está incluida la Webapp Técnico?',
         ],
         answer:
-          'Defibeo se ofrece en 3 planes con IVA incluido que incorporan todas las funcionalidades de la plataforma y la Webapp Técnico:\n• Plan 1 (hasta 500 desfibriladores · 1 usuario): Licencia de 1.500€ IVA incl. y luego 150€ IVA incl./mes (o 1.500€ IVA incl./año).\n• Plan 2 (hasta 4.000 desfibriladores · 6 admins + 6 técnicos): Licencia de 3.000€ IVA incl. y luego 300€ IVA incl./mes (o 3.000€ IVA incl./año).\n• Plan 3 (desfibriladores y usuarios ilimitados): Licencia de 6.000€ IVA incl. y luego 600€ IVA incl./mes (o 6.700€ IVA incl./año).\n\nOpciones de pago único (sin coste mensual adicional): Extensión Eduxeo (+700€ IVA incl.) y Extensión Extincteo (+1.000€ IVA incl.).',
+          'Las tarifas del software Defibeo son personalizadas según el volumen de necesidad. Las tarifas comienzan en 1.500 € para la licencia y 150 € al mes (incluyendo todas las funcionalidades de la plataforma y la Webapp Técnico).\n\nEs preferible ponerse en contacto con nosotros para obtener la tarifa 2027 adaptada a su estructura.',
       },
       {
         id: 'inscription-deploiement',
@@ -1503,10 +1503,10 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
           '¿Gestión de sesiones y alumnos?',
           '¿Hojas de asistencia digitales?',
           '¿Generación automática de certificados?',
-          '¿Cuál es el precio de la extensión Eduxeo?',
+          '¿Cómo activar la extensión Eduxeo?',
         ],
         answer:
-          'La extensión Eduxeo integra directamente en Defibeo un módulo completo de gestión de formaciones (iniciación al uso del desfibrilador, primeros auxilios, sensibilización): planificación de sesiones, gestión del listado de alumnos, firma táctil de hojas de asistencia digitales y generación automática de certificados de formación.\n\nEduxeo se puede activar en todos los planes mediante un pago único de 700€ IVA incl. al adquirir la licencia (sin ningún coste mensual adicional).',
+          'La extensión Eduxeo integra directamente en Defibeo un módulo completo de gestión de formaciones (iniciación al uso del desfibrilador, primeros auxilios, sensibilización): planificación de sesiones, gestión del listado de alumnos, firma táctil de hojas de asistencia digitales y generación automática de certificados de formación.\n\nContáctenos para obtener una oferta personalizada y la tarifa 2027.',
       },
       {
         id: 'extension-extincteo',
@@ -1516,10 +1516,10 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
           '¿Gestión del parque de extintores?',
           '¿Rutas FSM e informes GMAO contra incendios?',
           '¿Unificación con el parque de desfibriladores?',
-          '¿Cuál es el precio de la extensión Extincteo?',
+          '¿Cómo activar la extensión Extincteo?',
         ],
         answer:
-          'La extensión Extincteo amplía la potencia del FSM y de la GMAO de Defibeo a la gestión y revisión periódica de parques de extintores y equipos de seguridad contra incendios. Sus técnicos gestionan en una misma interfaz sus rutas de desfibriladores y extintores, completan sus informes de revisión reglamentaria y comparten un Portal de Cliente unificado.\n\nExtincteo está disponible como opción en todos los planes por un coste único de 1.000€ IVA incl. (sin suscripción mensual adicional).',
+          'La extensión Extincteo amplía la potencia del FSM y de la GMAO de Defibeo a la gestión y revisión periódica de parques de extintores y equipos de seguridad contra incendios. Sus técnicos gestionan en una misma interfaz sus rutas de desfibriladores y extintores, completan sus informes de revisión reglamentaria y comparten un Portal de Cliente unificado.\n\nContáctenos para obtener una oferta personalizada y la tarifa 2027.',
       },
     ],
   },
@@ -2670,7 +2670,7 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
 
   .defibeo-contact-input {
     width: 100%;
-    border: 1px solid #dce1ea;
+    border: none;
     border-radius: 13px;
     padding: 12px 15px;
     font-size: 17px;
@@ -2702,7 +2702,7 @@ const STRUCTURED_DATA_JSON_LD = {
       url: 'https://defibeo.com',
       image: 'https://civilprom.s3.eu-north-1.amazonaws.com/defibeo2027deroesch-seobanner.png',
       description:
-        'Logiciel métier dédié à l’infogérance des défibrillateurs (DAE) et équipements techniques : traçabilité parc, tournées FSM, rapports GMAO, application mobile technicien et portail client.',
+        'Logiciel métier dédié à l’infogérance des défibrillateurs et équipements techniques : traçabilité parc, tournées FSM, rapports GMAO, application mobile technicien et portail client.',
       brand: {
         '@type': 'Brand',
         name: 'Defibeo',
@@ -2715,26 +2715,10 @@ const STRUCTURED_DATA_JSON_LD = {
       offers: [
         {
           '@type': 'Offer',
-          name: 'Tarif 1 — Indépendant / TPE',
+          name: 'Offre personnalisée Defibeo',
           description:
-            'Licence à 1 500€ TTC puis abonnement à 150€ TTC/mois (ou 1 500€ TTC/an). Jusqu’à 500 défibrillateurs et 1 utilisateur (admin/technicien).',
+            'Les tarifs sont personnalisés selon le volume de besoin et débutent à 1 500 € pour la licence et 150 € par mois. Contactez-nous pour obtenir le tarif 2027.',
           price: '150',
-          priceCurrency: 'EUR',
-        },
-        {
-          '@type': 'Offer',
-          name: 'Tarif 2 — Volume intermédiaire',
-          description:
-            'Licence à 3 000€ TTC puis abonnement à 300€ TTC/mois (ou 3 000€ TTC/an). Jusqu’à 4 000 défibrillateurs, 6 utilisateurs admin et 6 utilisateurs techniciens.',
-          price: '300',
-          priceCurrency: 'EUR',
-        },
-        {
-          '@type': 'Offer',
-          name: 'Tarif 3 — Volume entreprise ou groupe',
-          description:
-            'Licence à 6 000€ TTC puis abonnement à 600€ TTC/mois (ou 6 700€ TTC/an). Volume illimité de défibrillateurs et d’utilisateurs.',
-          price: '600',
           priceCurrency: 'EUR',
         },
       ],
@@ -2744,26 +2728,18 @@ const STRUCTURED_DATA_JSON_LD = {
       mainEntity: [
         {
           '@type': 'Question',
-          name: 'Quelles fonctionnalités sont incluses dans les forfaits Defibeo ?',
+          name: 'Quels sont les tarifs du logiciel Defibeo ?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Tous les forfaits Defibeo incluent l’intégralité des fonctionnalités de la plateforme principale ainsi que l’accès à l’application mobile pour les techniciens.',
+            text: 'Les tarifs sont personnalisés selon le volume de besoin. Ils débutent à 1 500 € pour la licence et 150 € par mois. Contactez-nous pour obtenir le tarif 2027.',
           },
         },
         {
           '@type': 'Question',
-          name: 'Quelles sont les extensions disponibles avec Defibeo ?',
+          name: 'Quelles fonctionnalités sont incluses dans Defibeo ?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Deux extensions intégrées sont disponibles pour tous les forfaits : Eduxeo (Formations, Émargements, Stagiaires, Certificats) pour un coût unique de 700€ TTC, et Extincteo (FSM & GMAO pour les extincteurs) pour un coût unique de 1 000€ TTC.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Quel est l’engagement des abonnements Defibeo ?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Les abonnements réglés mensuellement sont soumis à un engagement contractuel minimum de 12 mois. Le paiement annuel permet de bénéficier d’une remise immédiate. Tous les tarifs s’entendent TTC.',
+            text: 'L’offre Defibeo inclut l’intégralité des fonctionnalités de la plateforme principale ainsi que l’accès à la Webapp Technicien.',
           },
         },
       ],
@@ -4366,7 +4342,9 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
             position: 'fixed',
             inset: 0,
             zIndex: 9999,
-            backgroundColor: 'rgba(15, 23, 42, 0.55)',
+            backgroundColor: 'rgba(15, 23, 42, 0.24)',
+            backdropFilter: 'blur(12px)',
+            WebkitBackdropFilter: 'blur(12px)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -4381,294 +4359,274 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
             style={{
               width: '100%',
               maxWidth: '640px',
-              backgroundColor: '#ffffff',
+              background:
+                'linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(243, 248, 255, 0.81) 52%, rgba(236, 244, 254, 0.86) 100%)',
+              backgroundColor: 'rgba(246, 250, 255, 0.84)',
+              backdropFilter: 'blur(38px) saturate(195%)',
+              WebkitBackdropFilter: 'blur(38px) saturate(195%)',
               color: '#0f172a',
-              borderRadius: '22px',
+              borderRadius: '24px',
               padding: '26px 28px',
-              border: '1px solid #dce1ea',
+              border: '1px solid rgba(255, 255, 255, 0.82)',
+              boxShadow:
+                'inset 0 1.5px 2.5px rgba(255, 255, 255, 0.98), inset 0 -1.5px 3px rgba(255, 255, 255, 0.65), 0 28px 64px -14px rgba(15, 23, 42, 0.22), 0 8px 24px -6px rgba(29, 130, 248, 0.12)',
               maxHeight: '92vh',
               overflowY: 'auto',
             }}
           >
-            {contactSubmittedSuccess ? (
+            <form onSubmit={handleContactSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div
                 style={{
-                  backgroundColor: '#f5f7fa',
-                  borderRadius: '16px',
-                  padding: '22px',
-                  textAlign: 'center',
-                  display: 'flex',
-                  flexDirection: 'column',
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
                   gap: '12px',
                 }}
               >
-                <div style={{ fontSize: '20px', fontWeight: 700, color: '#0f172a' }}>
-                  {t.contactSuccessTitle}
-                </div>
-                <p style={{ fontSize: '16px', color: '#334155', margin: 0, lineHeight: 1.45 }}>
-                  {t.contactSuccessMessagePrefix}<strong>contact@defibeo.com</strong>.
-                </p>
-                <div style={{ paddingTop: '8px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                  <button
-                    type="button"
-                    onClick={() => setIsContactOpen(false)}
-                    style={{
-                      width: '100%',
-                      background: 'linear-gradient(180deg, #ff6be0 0%, #ec3ec6 100%)',
-                      backgroundColor: '#fa53d5',
-                      color: '#ffffff',
-                      border: 'none',
-                      borderRadius: '14px',
-                      padding: '13px 20px',
-                      fontSize: '18px',
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                      boxShadow:
-                        'inset 0 3px 4px rgba(255, 255, 255, 0.52), inset 0 -3.5px 5px rgba(135, 14, 108, 0.45), inset 0 0 0 1px rgba(255, 180, 240, 0.35), 0 6px 14px -3px rgba(250, 83, 213, 0.35)',
-                    }}
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    style={{ display: 'block', fontSize: '16px', fontWeight: 700, color: '#000', marginBottom: '5px' }}
                   >
-                    {t.closeButtonText}
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleContactSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-                    gap: '12px',
-                  }}
-                >
-                  <div>
-                    <label
-                      htmlFor="contact-name"
-                      style={{ display: 'block', fontSize: '16px', fontWeight: 700, color: '#000', marginBottom: '5px' }}
-                    >
-                      {t.fieldNameLabel}
-                    </label>
-                    <input
-                      id="contact-name"
-                      type="text"
-                      required
-                      value={contactName}
-                      onChange={(e) => setContactName(e.target.value)}
-                      placeholder={t.fieldNamePlaceholder}
-                      className="defibeo-contact-input"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="contact-company"
-                      style={{ display: 'block', fontSize: '16px', fontWeight: 700, color: '#000', marginBottom: '5px' }}
-                    >
-                      {t.fieldCompanyLabel}
-                    </label>
-                    <input
-                      id="contact-company"
-                      type="text"
-                      value={contactCompany}
-                      onChange={(e) => setContactCompany(e.target.value)}
-                      placeholder={t.fieldCompanyPlaceholder}
-                      className="defibeo-contact-input"
-                    />
-                  </div>
-                </div>
-
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-                    gap: '12px',
-                  }}
-                >
-                  <div>
-                    <label
-                      htmlFor="contact-email"
-                      style={{ display: 'block', fontSize: '16px', fontWeight: 700, color: '#000', marginBottom: '5px' }}
-                    >
-                      {t.fieldEmailLabel}
-                    </label>
-                    <input
-                      id="contact-email"
-                      type="email"
-                      required
-                      value={contactEmail}
-                      onChange={(e) => setContactEmail(e.target.value)}
-                      placeholder={t.fieldEmailPlaceholder}
-                      className="defibeo-contact-input"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="contact-phone"
-                      style={{ display: 'block', fontSize: '16px', fontWeight: 700, color: '#000', marginBottom: '5px' }}
-                    >
-                      {t.fieldPhoneLabel}
-                    </label>
-                    <input
-                      id="contact-phone"
-                      type="tel"
-                      value={contactPhone}
-                      onChange={(e) => setContactPhone(e.target.value)}
-                      placeholder={t.fieldPhonePlaceholder}
-                      className="defibeo-contact-input"
-                    />
-                  </div>
+                    {t.fieldNameLabel}
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    required
+                    value={contactName}
+                    onChange={(e) => setContactName(e.target.value)}
+                    placeholder={t.fieldNamePlaceholder}
+                    className="defibeo-contact-input"
+                  />
                 </div>
 
                 <div>
                   <label
-                    htmlFor="contact-message"
+                    htmlFor="contact-company"
                     style={{ display: 'block', fontSize: '16px', fontWeight: 700, color: '#000', marginBottom: '5px' }}
                   >
-                    {t.fieldMessageLabel}
+                    {t.fieldCompanyLabel}
                   </label>
-                  <textarea
-                    id="contact-message"
-                    rows={1}
-                    required
-                    value={contactMessage}
-                    onChange={(e) => {
-                      setContactMessage(e.target.value);
-                      e.currentTarget.style.height = 'auto';
-                      e.currentTarget.style.height = `${e.currentTarget.scrollHeight}px`;
-                    }}
-                    placeholder={t.fieldMessagePlaceholder}
+                  <input
+                    id="contact-company"
+                    type="text"
+                    value={contactCompany}
+                    onChange={(e) => setContactCompany(e.target.value)}
+                    placeholder={t.fieldCompanyPlaceholder}
                     className="defibeo-contact-input"
-                    style={{
-                      resize: 'none',
-                      overflow: 'hidden',
-                      minHeight: '48px',
-                      height: 'auto',
-                    }}
+                  />
+                </div>
+              </div>
+
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                  gap: '12px',
+                }}
+              >
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    style={{ display: 'block', fontSize: '16px', fontWeight: 700, color: '#000', marginBottom: '5px' }}
+                  >
+                    {t.fieldEmailLabel}
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    required
+                    value={contactEmail}
+                    onChange={(e) => setContactEmail(e.target.value)}
+                    placeholder={t.fieldEmailPlaceholder}
+                    className="defibeo-contact-input"
                   />
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={!isContactFormValid || isSubmittingContact}
+                <div>
+                  <label
+                    htmlFor="contact-phone"
+                    style={{ display: 'block', fontSize: '16px', fontWeight: 700, color: '#000', marginBottom: '5px' }}
+                  >
+                    {t.fieldPhoneLabel}
+                  </label>
+                  <input
+                    id="contact-phone"
+                    type="tel"
+                    value={contactPhone}
+                    onChange={(e) => setContactPhone(e.target.value)}
+                    placeholder={t.fieldPhonePlaceholder}
+                    className="defibeo-contact-input"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-message"
+                  style={{ display: 'block', fontSize: '16px', fontWeight: 700, color: '#000', marginBottom: '5px' }}
+                >
+                  {t.fieldMessageLabel}
+                </label>
+                <textarea
+                  id="contact-message"
+                  rows={1}
+                  required
+                  value={contactMessage}
+                  onChange={(e) => {
+                    setContactMessage(e.target.value);
+                    e.currentTarget.style.height = 'auto';
+                    e.currentTarget.style.height = `${e.currentTarget.scrollHeight}px`;
+                  }}
+                  placeholder={t.fieldMessagePlaceholder}
+                  className="defibeo-contact-input"
                   style={{
-                    background: 'linear-gradient(180deg, #3b63ff 0%, #2046f5 100%)',
-                    backgroundColor: '#2e54ff',
-                    color: '#ffffff',
-                    borderRadius: '14px',
-                    fontSize: '18px',
-                    padding: '13px 20px',
-                    border: 'none',
-                    cursor: isContactFormValid && !isSubmittingContact ? 'pointer' : 'not-allowed',
-                    opacity: isContactFormValid && !isSubmittingContact ? 1 : 0.5,
-                    width: '100%',
-                    boxShadow:
-                      'inset 0 3px 4px rgba(255, 255, 255, 0.52), inset 0 -3.5px 5px rgba(7, 20, 105, 0.48), inset 0 0 0 1px rgba(120, 165, 255, 0.32), 0 6px 14px -3px rgba(46, 84, 255, 0.35)',
+                    resize: 'none',
+                    overflow: 'hidden',
+                    minHeight: '48px',
+                    height: 'auto',
+                  }}
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={!isContactFormValid || isSubmittingContact}
+                style={{
+                  background: 'linear-gradient(180deg, #3b63ff 0%, #2046f5 100%)',
+                  backgroundColor: '#2e54ff',
+                  color: '#ffffff',
+                  borderRadius: '14px',
+                  fontSize: '18px',
+                  padding: '13px 20px',
+                  border: 'none',
+                  cursor: isContactFormValid && !isSubmittingContact ? 'pointer' : 'not-allowed',
+                  opacity: isContactFormValid && !isSubmittingContact ? 1 : 0.5,
+                  width: '100%',
+                  boxShadow:
+                    'inset 0 3px 4px rgba(255, 255, 255, 0.52), inset 0 -3.5px 5px rgba(7, 20, 105, 0.48), inset 0 0 0 1px rgba(120, 165, 255, 0.32), 0 6px 14px -3px rgba(46, 84, 255, 0.35)',
+                }}
+              >
+                {isSubmittingContact ? t.submittingButtonText : t.submitButtonText}
+              </button>
+
+              {contactSubmittedSuccess && (
+                <p
+                  role="status"
+                  aria-live="polite"
+                  style={{
+                    margin: '-2px 0 0 0',
+                    fontSize: '15px',
+                    fontWeight: 600,
+                    color: '#0f172a',
+                    textAlign: 'center',
+                    lineHeight: 1.4,
                   }}
                 >
-                  {isSubmittingContact ? t.submittingButtonText : t.submitButtonText}
-                </button>
+                  {t.contactSuccessTitle}
+                </p>
+              )}
 
-                {/* Autres options : Email & WhatsApp sur la même ligne 50% / 50% */}
+              {/* Autres options : Email & WhatsApp sur la même ligne 50% / 50% */}
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '8px',
+                  width: '100%',
+                  paddingTop: '2px',
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: '13px',
+                    color: '#64748b',
+                  }}
+                >
+                  {t.otherOptionsLabel}
+                </span>
+
                 <div
                   style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '8px',
+                    display: 'grid',
+                    gridTemplateColumns: '1fr 1fr',
+                    gap: '10px',
                     width: '100%',
-                    paddingTop: '2px',
                   }}
                 >
-                  <span
+                  <a
+                    href="mailto:contact@defibeo.com"
                     style={{
-                      fontSize: '13px',
-                      color: '#64748b',
-                    }}
-                  >
-                    {t.otherOptionsLabel}
-                  </span>
-
-                  <div
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns: '1fr 1fr',
-                      gap: '10px',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
                       width: '100%',
+                      background: 'linear-gradient(180deg, #3b63ff 0%, #2046f5 100%)',
+                      backgroundColor: '#2e54ff',
+                      color: '#ffffff',
+                      borderRadius: '14px',
+                      fontSize: '18px',
+                      fontWeight: 600,
+                      padding: '12px 16px',
+                      textDecoration: 'none',
+                      border: 'none',
+                      cursor: 'pointer',
+                      boxShadow:
+                        'inset 0 3px 4px rgba(255, 255, 255, 0.52), inset 0 -3.5px 5px rgba(7, 20, 105, 0.48), inset 0 0 0 1px rgba(120, 165, 255, 0.32), 0 6px 14px -3px rgba(46, 84, 255, 0.35)',
                     }}
                   >
-                    <a
-                      href="mailto:contact@defibeo.com"
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        width: '100%',
-                        background: 'linear-gradient(180deg, #f8fafc 0%, #e6ecf3 100%)',
-                        backgroundColor: '#f1f5f9',
-                        color: '#0f172a',
-                        borderRadius: '14px',
-                        fontSize: '18px',
-                        fontWeight: 600,
-                        padding: '12px 16px',
-                        textDecoration: 'none',
-                        border: 'none',
-                        cursor: 'pointer',
-                        boxShadow:
-                          'inset 0 2.5px 3.5px rgba(255, 255, 255, 0.95), inset 0 -3px 4.5px rgba(148, 163, 184, 0.38), inset 0 0 0 1px rgba(255, 255, 255, 0.75), 0 4px 10px -2px rgba(15, 23, 42, 0.06)',
-                      }}
-                    >
-                      Email
-                    </a>
+                    Email
+                  </a>
 
-                    <a
-                      href="https://wa.me/447723501018"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        width: '100%',
-                        background: 'linear-gradient(180deg, #f8fafc 0%, #e6ecf3 100%)',
-                        backgroundColor: '#f1f5f9',
-                        color: '#0f172a',
-                        borderRadius: '14px',
-                        fontSize: '18px',
-                        fontWeight: 600,
-                        padding: '12px 16px',
-                        textDecoration: 'none',
-                        border: 'none',
-                        cursor: 'pointer',
-                        boxShadow:
-                          'inset 0 2.5px 3.5px rgba(255, 255, 255, 0.95), inset 0 -3px 4.5px rgba(148, 163, 184, 0.38), inset 0 0 0 1px rgba(255, 255, 255, 0.75), 0 4px 10px -2px rgba(15, 23, 42, 0.06)',
-                      }}
-                    >
-                      WhatsApp
-                    </a>
-                  </div>
+                  <a
+                    href="https://wa.me/447723501018"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      width: '100%',
+                      background: 'linear-gradient(180deg, #3b63ff 0%, #2046f5 100%)',
+                      backgroundColor: '#2e54ff',
+                      color: '#ffffff',
+                      borderRadius: '14px',
+                      fontSize: '18px',
+                      fontWeight: 600,
+                      padding: '12px 16px',
+                      textDecoration: 'none',
+                      border: 'none',
+                      cursor: 'pointer',
+                      boxShadow:
+                        'inset 0 3px 4px rgba(255, 255, 255, 0.52), inset 0 -3.5px 5px rgba(7, 20, 105, 0.48), inset 0 0 0 1px rgba(120, 165, 255, 0.32), 0 6px 14px -3px rgba(46, 84, 255, 0.35)',
+                    }}
+                  >
+                    WhatsApp
+                  </a>
                 </div>
+              </div>
 
-                {/* Bouton Fermer tout en bas en full-width */}
-                <button
-                  type="button"
-                  onClick={() => setIsContactOpen(false)}
-                  style={{
-                    width: '100%',
-                    background: 'linear-gradient(180deg, #ff6be0 0%, #ec3ec6 100%)',
-                    backgroundColor: '#fa53d5',
-                    color: '#ffffff',
-                    border: 'none',
-                    borderRadius: '14px',
-                    padding: '13px 20px',
-                    fontSize: '18px',
-                    cursor: 'pointer',
-                    boxShadow:
-                      'inset 0 3px 4px rgba(255, 255, 255, 0.52), inset 0 -3.5px 5px rgba(135, 14, 108, 0.45), inset 0 0 0 1px rgba(255, 180, 240, 0.35), 0 6px 14px -3px rgba(46, 84, 255, 0.35)',
-                  }}
-                >
-                  {t.closeButtonText}
-                </button>
-              </form>
-            )}
+              {/* Bouton Fermer tout en bas en full-width en noir */}
+              <button
+                type="button"
+                onClick={() => setIsContactOpen(false)}
+                style={{
+                  width: '100%',
+                  background: 'linear-gradient(180deg, #1e293b 0%, #000000 100%)',
+                  backgroundColor: '#000000',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: '14px',
+                  padding: '13px 20px',
+                  fontSize: '18px',
+                  cursor: 'pointer',
+                  boxShadow:
+                    'inset 0 3px 4px rgba(255, 255, 255, 0.36), inset 0 -3.5px 5px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 6px 14px -3px rgba(15, 23, 42, 0.28)',
+                }}
+              >
+                {t.closeButtonText}
+              </button>
+            </form>
           </div>
         </div>
       )}
