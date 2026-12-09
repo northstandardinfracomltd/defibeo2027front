@@ -3413,12 +3413,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
             <span>
               <span
                 style={{
-                  backgroundImage:
-                    'radial-gradient(circle, rgb(65 81 161) 0%, rgb(0 0 0) 100%)',
-                  WebkitBackgroundClip: 'text',
-                  backgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  color: 'transparent',
+                  color: '#000000',
                 }}
               >
                 {heroTypedText}
