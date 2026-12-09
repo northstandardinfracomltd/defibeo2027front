@@ -2596,7 +2596,7 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
     }
     #defibeo-hero-title {
       font-size: clamp(2.75rem, 9.6vw, 3.55rem) !important;
-      line-height: 1.26 !important;
+      line-height: 1.18 !important;
       margin-bottom: 24px !important;
       text-align: center !important;
     }
@@ -3402,7 +3402,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
             id="defibeo-hero-title"
             style={{
               fontSize: 'clamp(3.05rem, 4.9vw, 4.85rem)',
-              lineHeight: 1.24,
+              lineHeight: 1.16,
               fontWeight: 700,
               color: '#000000',
               margin: '0 0 28px 0',
