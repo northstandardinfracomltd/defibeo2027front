@@ -118,7 +118,7 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
     inputAriaLabel: 'Posez votre question sur Defibeo',
     sendButtonAriaLabel: 'Envoyer la question',
     aiDisclaimer:
-      'Defibeo Intelligence est une IA et peut se tromper. Veuillez nous contacter pour plus d’informations.',
+      'L’agent virtuel Defibeo peut se tromper. Veuillez nous contacter pour plus d’informations.',
     contactSuccessTitle: 'Votre demande a bien été enregistrée.',
     contactSuccessMessagePrefix:
       'Un spécialiste Defibeo reviendra vers vous très rapidement pour vous accompagner. Vous pouvez également nous joindre directement sur ',
@@ -405,7 +405,7 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
     inputAriaLabel: 'Ask your question about Defibeo',
     sendButtonAriaLabel: 'Send question',
     aiDisclaimer:
-      'Defibeo Intelligence is an AI and can make mistakes. Please contact us for more information.',
+      'The Defibeo virtual agent can make mistakes. Please contact us for more information.',
     contactSuccessTitle: 'Your request has been received.',
     contactSuccessMessagePrefix:
       'A Defibeo specialist will get back to you very shortly to assist you. You can also reach us directly at ',
@@ -692,7 +692,7 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
     inputAriaLabel: 'Stellen Sie Ihre Frage zu Defibeo',
     sendButtonAriaLabel: 'Frage senden',
     aiDisclaimer:
-      'Defibeo Intelligence ist eine KI und kann Fehler machen. Bitte kontaktieren Sie uns für weitere Informationen.',
+      'Der virtuelle Agent von Defibeo kann Fehler machen. Bitte kontaktieren Sie uns für weitere Informationen.',
     contactSuccessTitle: 'Ihre Anfrage wurde erfolgreich registriert.',
     contactSuccessMessagePrefix:
       'Ein Defibeo-Spezialist wird sich in Kürze bei Ihnen melden, um Sie zu begleiten. Sie erreichen uns auch direkt unter ',
@@ -979,7 +979,7 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
     inputAriaLabel: 'Coloque a sua questão sobre o Defibeo',
     sendButtonAriaLabel: 'Enviar questão',
     aiDisclaimer:
-      'A Defibeo Intelligence é uma IA e pode cometer erros. Contacte-nos para mais informações.',
+      'O agente virtual Defibeo pode cometer erros. Contacte-nos para mais informações.',
     contactSuccessTitle: 'O seu pedido foi registado com sucesso.',
     contactSuccessMessagePrefix:
       'Um especialista Defibeo entrará em contacto consigo muito brevemente para o acompanhar. Também nos pode contactar diretamente através de ',
@@ -1266,7 +1266,7 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
     inputAriaLabel: 'Haga su pregunta sobre Defibeo',
     sendButtonAriaLabel: 'Enviar pregunta',
     aiDisclaimer:
-      'Defibeo Intelligence es una IA y puede cometer errores. Póngase en contacto con nosotros para obtener más información.',
+      'El agente virtual Defibeo puede cometer errores. Póngase en contacto con nosotros para obtener más información.',
     contactSuccessTitle: 'Su solicitud ha sido registrada correctamente.',
     contactSuccessMessagePrefix:
       'Un especialista de Defibeo se pondrá en contacto con usted muy pronto para acompañarle. También puede escribirnos directamente a ',
@@ -3414,7 +3414,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
               <span
                 style={{
                   backgroundImage:
-                    'radial-gradient(circle, #526FFD 0%, #0D1D6D 100%)',
+                    'radial-gradient(circle, rgb(65 81 161) 0%, rgb(0 0 0) 100%)',
                   WebkitBackgroundClip: 'text',
                   backgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
@@ -4130,6 +4130,9 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                         onClick={handleResetAiConversation}
                         style={{
                           width: '100%',
+                          height: '45px',
+                          padding: '9px 18px',
+                          boxSizing: 'border-box',
                           background: 'linear-gradient(180deg, #1e293b 0%, #000000 100%)',
                           backgroundColor: '#000000',
                           color: '#ffffff',
@@ -4138,8 +4141,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                           fontSize: '18px',
                           fontWeight: 600,
                           cursor: 'pointer',
-                          padding: '13px 20px',
-                          display: 'flex',
+                          display: 'inline-flex',
                           alignItems: 'center',
                           justifyContent: 'center',
                           boxShadow:
@@ -4498,11 +4500,16 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                   color: '#ffffff',
                   borderRadius: '14px',
                   fontSize: '18px',
-                  padding: '13px 20px',
+                  height: '45px',
+                  padding: '9px 18px',
+                  boxSizing: 'border-box',
                   border: 'none',
                   cursor: isContactFormValid && !isSubmittingContact ? 'pointer' : 'not-allowed',
                   opacity: isContactFormValid && !isSubmittingContact ? 1 : 0.5,
                   width: '100%',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
                   boxShadow: 'none',
                 }}
               >
@@ -4560,12 +4567,14 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                       alignItems: 'center',
                       justifyContent: 'center',
                       width: '100%',
+                      height: '45px',
+                      padding: '9px 18px',
+                      boxSizing: 'border-box',
                       backgroundColor: '#2e54ff',
                       color: '#ffffff',
                       borderRadius: '14px',
                       fontSize: '18px',
                       fontWeight: 600,
-                      padding: '12px 16px',
                       textDecoration: 'none',
                       border: 'none',
                       cursor: 'pointer',
@@ -4584,12 +4593,14 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                       alignItems: 'center',
                       justifyContent: 'center',
                       width: '100%',
+                      height: '45px',
+                      padding: '9px 18px',
+                      boxSizing: 'border-box',
                       backgroundColor: '#2e54ff',
                       color: '#ffffff',
                       borderRadius: '14px',
                       fontSize: '18px',
                       fontWeight: 600,
-                      padding: '12px 16px',
                       textDecoration: 'none',
                       border: 'none',
                       cursor: 'pointer',
@@ -4607,13 +4618,18 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                 onClick={() => setIsContactOpen(false)}
                 style={{
                   width: '100%',
+                  height: '45px',
+                  padding: '9px 18px',
+                  boxSizing: 'border-box',
                   backgroundColor: '#000000',
                   color: '#ffffff',
                   border: 'none',
                   borderRadius: '14px',
-                  padding: '13px 20px',
                   fontSize: '18px',
                   cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
                   boxShadow: 'none',
                 }}
               >
