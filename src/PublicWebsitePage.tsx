@@ -140,6 +140,19 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
       'Defibeo réunit sur une interface unique l’ensemble de vos modules métiers : Rapports & GMAO, Interventions & FSM, Traçabilité & Géo’DAE, Support Clients, CRM, Satisfaction, Stocks, Temps, Variables, Messagerie interne, Situation Temps Réel, Webapp Technicien, Portail Clients, Ressources & GED ainsi que les extensions Eduxeo et Extincteo.',
     topics: [
       {
+        id: 'a-propos',
+        label: 'À propos',
+        defaultQuestion: 'Quels sont les chiffres clés, l’hébergement et les garanties réglementaires de Defibeo ?',
+        suggestions: [
+          'Où sont hébergées les données ?',
+          'Le logiciel est-il certifié HDS ?',
+          'Combien de défibrillateurs sont hébergés ?',
+          'Conformité nationale et européenne ?',
+        ],
+        answer:
+          'En 2026, Defibeo représente plus de 150 000 défibrillateurs hébergés à travers 4 pays d’utilisateurs, avec en moyenne 250 missions réalisées chaque jour par les utilisateurs sur la plateforme.\n\nDefibeo héberge les données directement dans le pays de l’entreprise utilisatrice et le logiciel est certifié HDS (Hébergeur Données de Santé). La solution intègre pleinement le contexte réglementaire propre à chaque pays, en parfaite conformité avec les règles européennes.',
+      },
+      {
         id: 'offres-tarifs',
         label: 'Offres & Tarifs',
         defaultQuestion: 'Quels sont les offres et tarifs du logiciel Defibeo ?',
@@ -426,6 +439,19 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
     fallbackAiAnswer:
       'Defibeo brings all your business modules together in a single interface: Reports & CMMS, Field Operations & FSM, Traceability & Regulatory Compliance, Customer Support, CRM, Satisfaction, Inventory, Time Tracking, Variables, Internal Messaging, Real-Time Operations, Technician Webapp, Client Portal, Resources & DMS, as well as the Eduxeo and Extincteo extensions.',
     topics: [
+      {
+        id: 'a-propos',
+        label: 'About',
+        defaultQuestion: 'What are Defibeo’s key figures, data hosting standards, and regulatory guarantees?',
+        suggestions: [
+          'Where is the data hosted?',
+          'Is the software HDS certified?',
+          'How many defibrillators are hosted?',
+          'National and European regulatory compliance?',
+        ],
+        answer:
+          'In 2026, Defibeo hosts more than 150,000 defibrillators across 4 user countries, with an average of 250 missions carried out every day by users on the platform.\n\nDefibeo hosts data directly in the user company’s country and the software is HDS certified (Health Data Hosting). The platform fully understands and adapts to each country’s local regulatory context, in full compliance with European rules.',
+      },
       {
         id: 'offres-tarifs',
         label: 'Plans & Pricing',
@@ -714,6 +740,19 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
       'Defibeo vereint alle Fachmodule auf einer einzigen Oberfläche: Berichte & Instandhaltung (GMAO), Einsätze & FSM, Rückverfolgbarkeit & Konformität, Kundensupport, CRM, Kundenzufriedenheit, Lager & Bestände, Zeiterfassung, Variablen, Interner Chat, Echtzeit-Lagebild, Techniker-Webapp, Kundenportal, Ressourcen & DMS sowie die Erweiterungen Eduxeo und Extincteo.',
     topics: [
       {
+        id: 'a-propos',
+        label: 'Über uns',
+        defaultQuestion: 'Was sind die Kennzahlen, das Datenhosting und die regulatorischen Garantien von Defibeo?',
+        suggestions: [
+          'Wo werden die Daten gehostet?',
+          'Ist die Software HDS-zertifiziert?',
+          'Wie viele Defibrillatoren werden verwaltet?',
+          'Nationale und europäische Konformität?',
+        ],
+        answer:
+          'Im Jahr 2026 umfasst Defibeo mehr als 150.000 gehostete Defibrillatoren in 4 Nutzerländern, wobei täglich durchschnittlich 250 Einsätze von den Nutzern über die Plattform durchgeführt werden.\n\nDefibeo hostet die Daten direkt im Land des jeweiligen Nutzerunternehmens und die Software ist HDS-zertifiziert (Hosting von Gesundheitsdaten). Die Lösung berücksichtigt umfassend den regulatorischen Rahmen des jeweiligen Landes im Einklang mit den europäischen Vorschriften.',
+      },
+      {
         id: 'offres-tarifs',
         label: 'Angebote & Preise',
         defaultQuestion: 'Welche Angebote und Preise gibt es für die Defibeo-Software?',
@@ -1000,6 +1039,19 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
     fallbackAiAnswer:
       'O Defibeo reúne numa interface única todos os seus módulos operacionais: Relatórios & Manutenção (GMAO), Intervenções & FSM, Rastreabilidade & Conformidade, Suporte ao Cliente, CRM, Satisfação, Stocks, Tempos de Trabalho, Variáveis, Mensagens Internas, Situação em Tempo Real, Webapp Técnico, Portal de Clientes, Recursos & GED, bem como as extensões Eduxeo e Extincteo.',
     topics: [
+      {
+        id: 'a-propos',
+        label: 'Sobre nós',
+        defaultQuestion: 'Quais são os números-chave, o alojamento de dados e as garantias regulamentares do Defibeo?',
+        suggestions: [
+          'Onde são alojados os dados?',
+          'O software é certificado HDS?',
+          'Quantos desfibrilhadores estão alojados?',
+          'Conformidade nacional e europeia?',
+        ],
+        answer:
+          'Em 2026, o Defibeo representa mais de 150 000 desfibrilhadores alojados em 4 países de utilizadores, com uma média de 250 missões realizadas todos os dias pelos utilizadores na plataforma.\n\nO Defibeo aloja os dados diretamente no país da empresa utilizadora e o software possui certificação HDS (Alojamento de Dados de Saúde). A solução compreende e integra o contexto regulamentar específico de cada país, em total articulação com as normas europeias.',
+      },
       {
         id: 'offres-tarifs',
         label: 'Planos & Preços',
@@ -1288,6 +1340,19 @@ const TRANSLATIONS: Record<SupportedLanguage, UiTranslationBundle> = {
       'Defibeo reúne en una única interfaz todos sus módulos de negocio: Informes y GMAO, Intervenciones y FSM, Trazabilidad y Conformidad, Soporte a Clientes, CRM, Satisfacción, Stocks, Control Horario, Variables, Mensajería Interna, Situación en Tiempo Real, Webapp Técnico, Portal de Clientes, Recursos y GED, así como las extensiones Eduxeo y Extincteo.',
     topics: [
       {
+        id: 'a-propos',
+        label: 'Acerca de',
+        defaultQuestion: '¿Cuáles son las cifras clave, el alojamiento de datos y las garantías normativas de Defibeo?',
+        suggestions: [
+          '¿Dónde se alojan los datos?',
+          '¿El software está certificado HDS?',
+          '¿Cuántos desfibriladores están alojados?',
+          '¿Cumplimiento normativo nacional y europeo?',
+        ],
+        answer:
+          'En 2026, Defibeo cuenta con más de 150.000 desfibriladores alojados en 4 países de usuarios, con una media de 250 misiones realizadas cada día por los usuarios en la plataforma.\n\nDefibeo aloja los datos directamente en el país de la empresa usuaria y el software cuenta con la certificación HDS (Alojamiento de Datos de Salud). La solución comprende e integra el contexto normativo específico de cada país, en plena consonancia con las normativas europeas.',
+      },
+      {
         id: 'offres-tarifs',
         label: 'Planes y Tarifas',
         defaultQuestion: '¿Cuáles son los planes y tarifas del software Defibeo?',
@@ -1532,6 +1597,28 @@ function buildSimulatedAiResponse(
   const q = questionText.toLowerCase();
   const bundle = TRANSLATIONS[language] || TRANSLATIONS.Français;
   const findTopic = (id: string) => bundle.topics.find((t) => t.id === id) || bundle.topics[0];
+
+  if (
+    q.includes('propos') ||
+    q.includes('hds') ||
+    q.includes('héberg') ||
+    q.includes('heberg') ||
+    q.includes('150000') ||
+    q.includes('150 000') ||
+    q.includes('150.000') ||
+    q.includes('150,000') ||
+    q.includes('250') ||
+    q.includes('europ') ||
+    q.includes('about') ||
+    q.includes('hosting') ||
+    q.includes('über uns') ||
+    q.includes('uber uns') ||
+    q.includes('sobre') ||
+    q.includes('acerca')
+  ) {
+    const topic = findTopic('a-propos');
+    return { topicId: topic.id, answer: topic.answer };
+  }
 
   if (
     q.includes('tarif') ||
@@ -1990,7 +2077,7 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
       overflow: hidden;
       flex-shrink: 0;
       border-left: none !important;
-      border-top: 1px solid rgba(220, 225, 234, 0.65);
+      border-top: none;
     }
   }
 
@@ -2145,22 +2232,22 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
     outline-offset: 2px;
   }
 
-  /* Iridescent AI Reflection Orb animations */
+  /* White Defibeo icon gentle continuous inflate/deflate breathing animation */
   @keyframes defibeoOrbFloat {
     0%, 100% {
-      transform: translateY(0px) scale(1);
+      transform: scale(1);
     }
     50% {
-      transform: translateY(-6px) scale(1.025);
+      transform: scale(1.075);
     }
   }
 
   @keyframes defibeoOrbThinkingPulse {
     0%, 100% {
-      transform: translateY(0px) scale(1) rotate(0deg);
+      transform: scale(0.95);
     }
     50% {
-      transform: translateY(-4px) scale(1.09) rotate(12deg);
+      transform: scale(1.11);
     }
   }
 
@@ -2183,20 +2270,13 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
   }
 
   .defibeo-ai-orb-wrapper {
-    animation: defibeoOrbFloat 4.2s ease-in-out infinite;
+    animation: defibeoOrbFloat 3.2s ease-in-out infinite;
     transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
   }
 
   .defibeo-ai-orb-wrapper.is-thinking {
-    animation: defibeoOrbThinkingPulse 1.15s ease-in-out infinite;
-  }
-
-  .defibeo-ai-orb-inner-swirl {
-    animation: defibeoOrbSpecularSpin 9s linear infinite;
-  }
-
-  .defibeo-ai-orb-wrapper.is-thinking .defibeo-ai-orb-inner-swirl {
-    animation-duration: 2.2s;
+    animation: defibeoOrbThinkingPulse 1.05s ease-in-out infinite;
   }
 
   /* Slow ambient top gradient on right column mixing blue/cyan, emerald/mint green, and soft yellow */
@@ -2341,15 +2421,15 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
       0 2px 6px rgba(15, 23, 42, 0.06);
   }
 
-  /* Bottom suggestion capsule styling (NO borders) */
+  /* Bottom suggestion capsule styling (#4D6DFF background, no borders) */
   .defibeo-ai-suggestion-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     padding: 8px 15px;
-    border-radius: 9999px;
-    background-color: #f2f5f9;
-    color: #000000;
+    border-radius: 14px;
+    background-color: #4D6DFF;
+    color: #ffffff;
     border: none;
     font-size: 17px;
     font-weight: 500;
@@ -2359,16 +2439,16 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
   }
 
   .defibeo-ai-suggestion-pill:hover {
-    background-color: #e6ebf2;
-    color: #000000;
+    background-color: #5c7aff;
+    color: #ffffff;
     transform: translateY(-1px);
   }
 
-  /* Raw text 'Réflexion…' under the orb with shrink effect */
+  /* Raw text 'Réflexion…' under the icon with shrink effect */
   .defibeo-thinking-raw {
     display: block;
     text-align: center;
-    color: #475569;
+    color: rgba(255, 255, 255, 0.88);
     font-weight: 500;
     overflow: hidden;
     white-space: nowrap;
@@ -2486,7 +2566,10 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
       box-shadow 180ms ease;
   }
 
-  .defibeo-ai-input-field-wrap {
+  .defibeo-ai-input-field-wrap,
+  .defibeo-ai-send-btn,
+  .defibeo-ai-new-question-btn,
+  .defibeo-contact-modal-btn {
     border-radius: 14px;
   }
 
@@ -2496,6 +2579,11 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
     .defibeo-vitrine-btn-lang,
     .defibeo-header-logo-pill,
     .defibeo-ai-input-field-wrap,
+    .defibeo-ai-send-btn,
+    .defibeo-ai-suggestion-pill,
+    .defibeo-ai-new-question-btn,
+    .defibeo-contact-input,
+    .defibeo-contact-modal-btn,
     #btn-vitrine-open-login,
     #btn-vitrine-open-contact {
       border-radius: 22px;
@@ -2556,7 +2644,8 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
       gap: 6px !important;
       align-self: flex-start !important;
     }
-    .defibeo-header-logo-img {
+    .defibeo-header-logo-img,
+    .defibeo-ai-orb-wrapper {
       width: 30px !important;
       height: 30px !important;
     }
@@ -2646,10 +2735,14 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
     display: inline-block;
     width: 2px;
     height: 1.05em;
-    background-color: #2e54ff;
+    background-color: #ffffff;
     margin-left: 3px;
     vertical-align: text-bottom;
     animation: defibeoCursorBlink 0.75s infinite;
+  }
+
+  .defibeo-ai-question-input::placeholder {
+    color: rgba(255, 255, 255, 0.62);
   }
 
   .defibeo-ai-suggestions-scroll::-webkit-scrollbar {
@@ -2664,14 +2757,14 @@ const STANDALONE_FONT_AND_LAYOUT_CSS = `
     background: transparent;
   }
   .defibeo-ai-chat-scroll::-webkit-scrollbar-thumb {
-    background: rgba(148, 163, 184, 0.35);
+    background: rgba(255, 255, 255, 0.28);
     border-radius: 9999px;
   }
 
   .defibeo-contact-input {
     width: 100%;
     border: none;
-    border-radius: 13px;
+    border-radius: 14px;
     padding: 12px 15px;
     font-size: 17px;
     color: #000000;
@@ -2898,7 +2991,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
     };
   }, [heroPhraseIndex, heroTypedText, isHeroDeleting, t.heroTypingPhrases]);
 
-  // Trigger an AI question -> "Réflexion…" -> Shrink "Réflexion…" -> Typewriter response
+  // Trigger an AI question -> immediate Typewriter response
   const askAiQuestion = useCallback(
     (questionText: string, explicitAnswer?: string, explicitTopicId?: string) => {
       const trimmed = questionText.trim();
@@ -2919,35 +3012,24 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
       setActivePromptQuestion(trimmed);
       setTypedResponse('');
       setFullTargetResponse(resolved.answer);
-      setIsTypingResponse(false);
-      setThinkingPhase('thinking');
+      setThinkingPhase('done');
+      setIsTypingResponse(true);
 
-      // Step 1: Think for 680ms, then trigger shrink animation on "Réflexion…"
-      thinkingTimerRef.current = window.setTimeout(() => {
-        setThinkingPhase('shrinking');
+      const target = resolved.answer;
+      let charIndex = 0;
 
-        // Step 2: After 290ms of shrinking "Réflexion…", hide it and start typing the response
-        shrinkTimerRef.current = window.setTimeout(() => {
-          setThinkingPhase('done');
-          setIsTypingResponse(true);
+      typingIntervalRef.current = window.setInterval(() => {
+        charIndex = Math.min(target.length, charIndex + 3);
+        setTypedResponse(target.slice(0, charIndex));
 
-          const target = resolved.answer;
-          let charIndex = 0;
-
-          typingIntervalRef.current = window.setInterval(() => {
-            charIndex = Math.min(target.length, charIndex + 3);
-            setTypedResponse(target.slice(0, charIndex));
-
-            if (charIndex >= target.length) {
-              if (typingIntervalRef.current !== null) {
-                window.clearInterval(typingIntervalRef.current);
-                typingIntervalRef.current = null;
-              }
-              setIsTypingResponse(false);
-            }
-          }, 16);
-        }, 290);
-      }, 680);
+        if (charIndex >= target.length) {
+          if (typingIntervalRef.current !== null) {
+            window.clearInterval(typingIntervalRef.current);
+            typingIntervalRef.current = null;
+          }
+          setIsTypingResponse(false);
+        }
+      }, 16);
     },
     [clearAllAiTimers, selectedLanguage, selectedTopicId]
   );
@@ -3764,111 +3846,17 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
         aria-label={t.rightSectionAriaLabel}
         style={{
           position: 'relative',
-          backgroundColor: '#ffffff',
+          backgroundColor: '#375BFF',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '0 0 18px 0',
-          color: '#0f172a',
-          borderLeft: '1px solid rgba(220, 225, 234, 0.65)',
+          color: '#ffffff',
+          borderLeft: 'none',
           overflow: 'hidden',
         }}
       >
-        {/* Gradient supérieur animé lentement, mixant bleu/cyan, vert émeraude/menthe et jaune doux en transparence */}
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            height: '56%',
-            pointerEvents: 'none',
-            zIndex: 1,
-            overflow: 'hidden',
-            WebkitMaskImage:
-              'linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.78) 42%, rgba(0, 0, 0, 0.25) 74%, rgba(0, 0, 0, 0) 100%)',
-            maskImage:
-              'linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.78) 42%, rgba(0, 0, 0, 0.25) 74%, rgba(0, 0, 0, 0) 100%)',
-          }}
-        >
-          {/* Base mesh fluide très transparente */}
-          <div
-            className="defibeo-right-top-ambient-mesh"
-            style={{
-              position: 'absolute',
-              inset: 0,
-            }}
-          />
-
-          {/* Nuage 1 : Bleu / Cyan / Turquoise (#1b8ef8, #06b6d4, #2dd4bf) */}
-          <div
-            className="defibeo-right-top-blob-blue"
-            style={{
-              position: 'absolute',
-              top: '-28%',
-              left: '-12%',
-              width: '72%',
-              height: '95%',
-              borderRadius: '9999px',
-              background:
-                'radial-gradient(circle at 50% 42%, rgba(27, 142, 248, 0.24) 0%, rgba(6, 182, 212, 0.17) 42%, rgba(45, 212, 191, 0.08) 68%, rgba(255, 255, 255, 0) 85%)',
-              filter: 'blur(26px)',
-            }}
-          />
-
-          {/* Nuage 2 : Vert émeraude & menthe de l'illustration (#4ade80, #34d399, #2dd4bf) */}
-          <div
-            className="defibeo-right-top-blob-green"
-            style={{
-              position: 'absolute',
-              top: '-24%',
-              right: '-10%',
-              width: '74%',
-              height: '92%',
-              borderRadius: '9999px',
-              background:
-                'radial-gradient(circle at 52% 40%, rgba(74, 222, 128, 0.23) 0%, rgba(52, 211, 153, 0.18) 44%, rgba(45, 212, 191, 0.10) 68%, rgba(255, 255, 255, 0) 86%)',
-              filter: 'blur(28px)',
-            }}
-          />
-
-          {/* Nuage 3 : Jaune lumineux & citron doux de l'illustration (#fde047, #fef08a, #d9f99d) */}
-          <div
-            className="defibeo-right-top-blob-yellow"
-            style={{
-              position: 'absolute',
-              top: '-30%',
-              left: '20%',
-              width: '66%',
-              height: '88%',
-              borderRadius: '9999px',
-              background:
-                'radial-gradient(circle at 50% 38%, rgba(253, 224, 71, 0.25) 0%, rgba(254, 240, 138, 0.19) 45%, rgba(134, 239, 172, 0.10) 70%, rgba(255, 255, 255, 0) 88%)',
-              filter: 'blur(26px)',
-            }}
-          />
-        </div>
-
-        {/* Halo lumineux doux derrière la sphère centrale */}
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            top: '32%',
-            left: '50%',
-            transform: 'translate(-50%, -50%)',
-            width: '480px',
-            height: '480px',
-            borderRadius: '9999px',
-            background:
-              'radial-gradient(circle, rgba(132, 204, 255, 0.18) 0%, rgba(110, 231, 183, 0.09) 46%, rgba(255, 255, 255, 0) 72%)',
-            pointerEvents: 'none',
-            zIndex: 1,
-          }}
-        />
-
-        {/* 1. ZONE CENTRALE : ROND DE RÉFLEXION IRIDESCENT + TEXTE BRUT "Réflexion…" + QUESTION / RÉPONSE */}
+        {/* 1. ZONE CENTRALE : ICÔNE BLANCHE DEFIBEO ANIMÉE + TEXTE BRUT "Réflexion…" + QUESTION / RÉPONSE */}
         <div
           className="defibeo-ai-chat-scroll"
           style={{
@@ -3894,138 +3882,6 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
               alignItems: 'center',
             }}
           >
-            {/* Le rond au milieu de réflexion (Orbe 3D SVG 100% circulaire sans artefact carré iOS Safari + texte brut Réflexion… dessous) */}
-            <div
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                marginBottom: activePromptQuestion ? '12px' : '20px',
-                transition: 'margin 280ms ease',
-                flexShrink: 0,
-              }}
-            >
-              <div
-                className={`defibeo-ai-orb-wrapper ${
-                  thinkingPhase === 'thinking' || thinkingPhase === 'shrinking' ? 'is-thinking' : ''
-                }`}
-                style={{
-                  position: 'relative',
-                  width: activePromptQuestion ? '76px' : '96px',
-                  height: activePromptQuestion ? '76px' : '96px',
-                  borderRadius: '9999px',
-                  transition: 'width 320ms cubic-bezier(0.22, 1, 0.36, 1), height 320ms cubic-bezier(0.22, 1, 0.36, 1)',
-                  flexShrink: 0,
-                }}
-              >
-                <svg
-                  viewBox="0 0 120 120"
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    display: 'block',
-                    overflow: 'visible',
-                  }}
-                  aria-hidden="true"
-                >
-                  <defs>
-                    <clipPath id="defibeo-orb-circle-clip">
-                      <circle cx="60" cy="60" r="56" />
-                    </clipPath>
-
-                    <radialGradient id="defibeo-orb-base-grad" cx="32%" cy="26%" r="74%">
-                      <stop offset="0%" stopColor="#ffffff" />
-                      <stop offset="22%" stopColor="#7dd3fc" />
-                      <stop offset="52%" stopColor="#2589ff" />
-                      <stop offset="76%" stopColor="#3b5bdb" />
-                      <stop offset="96%" stopColor="#ec4899" />
-                    </radialGradient>
-
-                    <radialGradient id="defibeo-orb-pink-glow" cx="72%" cy="78%" r="52%">
-                      <stop offset="0%" stopColor="#fbcfe8" stopOpacity="0.92" />
-                      <stop offset="55%" stopColor="#7dd3fc" stopOpacity="0.45" />
-                      <stop offset="100%" stopColor="#2589ff" stopOpacity="0" />
-                    </radialGradient>
-
-                    <radialGradient id="defibeo-orb-cyan-swirl" cx="28%" cy="68%" r="55%">
-                      <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.85" />
-                      <stop offset="50%" stopColor="#a855f7" stopOpacity="0.38" />
-                      <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-                    </radialGradient>
-
-                    <linearGradient id="defibeo-orb-spec-top" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
-                      <stop offset="100%" stopColor="#ffffff" stopOpacity="0.05" />
-                    </linearGradient>
-
-                    <radialGradient id="defibeo-orb-rim-light" cx="50%" cy="50%" r="50%">
-                      <stop offset="78%" stopColor="#ffffff" stopOpacity="0" />
-                      <stop offset="94%" stopColor="#bae6fd" stopOpacity="0.45" />
-                      <stop offset="100%" stopColor="#ffffff" stopOpacity="0.85" />
-                    </radialGradient>
-                  </defs>
-
-                  <g clipPath="url(#defibeo-orb-circle-clip)">
-                    {/* Base de la sphère 3D */}
-                    <circle cx="60" cy="60" r="56" fill="url(#defibeo-orb-base-grad)" />
-
-                    {/* Reflets iridescents internes en rotation (strictement découpés dans le cercle SVG) */}
-                    <g
-                      className="defibeo-ai-orb-inner-swirl"
-                      style={{ transformOrigin: '60px 60px' }}
-                    >
-                      <ellipse cx="60" cy="60" rx="56" ry="56" fill="url(#defibeo-orb-cyan-swirl)" />
-                      <ellipse cx="76" cy="82" rx="36" ry="24" fill="url(#defibeo-orb-pink-glow)" transform="rotate(-18 76 82)" />
-                    </g>
-
-                    {/* Rebond lumineux inférieur droit rose/cyan */}
-                    <ellipse cx="74" cy="84" rx="32" ry="21" fill="url(#defibeo-orb-pink-glow)" />
-
-                    {/* Bulle de verre spéculaire supérieure gauche */}
-                    <ellipse
-                      cx="44"
-                      cy="28"
-                      rx="22"
-                      ry="12"
-                      fill="url(#defibeo-orb-spec-top)"
-                      transform="rotate(-24 44 28)"
-                    />
-
-                    {/* Anneau lumineux interne de verre */}
-                    <circle cx="60" cy="60" r="56" fill="url(#defibeo-orb-rim-light)" />
-                  </g>
-                </svg>
-              </div>
-
-              {/* Reflet au sol sous la sphère (sans filter:blur pour éviter tout rectangle sur iOS WebKit) */}
-              <div
-                aria-hidden="true"
-                style={{
-                  width: activePromptQuestion ? '68px' : '86px',
-                  height: activePromptQuestion ? '18px' : '24px',
-                  marginTop: '3px',
-                  borderRadius: '9999px',
-                  background:
-                    'radial-gradient(ellipse at center, rgba(56, 189, 248, 0.34) 0%, rgba(147, 197, 253, 0.16) 46%, rgba(255, 255, 255, 0) 74%)',
-                  transition: 'width 320ms ease, height 320ms ease',
-                }}
-              />
-
-              {/* Texte brut "Réflexion…" directement sous le rond animé avec effet de shrink */}
-              <span
-                aria-live="polite"
-                className={`defibeo-thinking-raw ${
-                  thinkingPhase === 'thinking'
-                    ? 'phase-active'
-                    : thinkingPhase === 'shrinking'
-                    ? 'phase-shrinking'
-                    : 'phase-hidden'
-                }`}
-              >
-                {t.thinkingText}
-              </span>
-            </div>
-
           {/* État initial (aucune question posée) : Titre et sous-titre au centre */}
           {!activePromptQuestion ? (
             <div
@@ -4042,7 +3898,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                   letterSpacing: '-0.025em',
                   margin: '0 0 10px 0',
                   fontWeight: 700,
-                  color: '#0f172a',
+                  color: '#ffffff',
                   textWrap: 'balance',
                 }}
               >
@@ -4051,7 +3907,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
               <p
                 style={{
                   fontSize: '15px',
-                  color: '#64748b',
+                  color: 'rgba(255, 255, 255, 0.82)',
                   margin: 0,
                   lineHeight: 1.45,
                 }}
@@ -4060,21 +3916,22 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
               </p>
             </div>
           ) : (
-            /* État conversation active : Question posée + Réponse en Typing */
+            /* État conversation active : Question posée + Réponse en Typing alignées à gauche sans bulle */
             <div
               style={{
                 width: '100%',
                 display: 'flex',
                 flexDirection: 'column',
-                alignItems: 'center',
+                alignItems: 'flex-start',
+                textAlign: 'left',
               }}
             >
-              {/* Question posée par le visiteur */}
+              {/* Question posée par le visiteur alignée à gauche */}
               <div
                 style={{
-                  textAlign: 'center',
-                  marginBottom: '12px',
-                  maxWidth: '580px',
+                  width: '100%',
+                  textAlign: 'left',
+                  marginBottom: '14px',
                 }}
               >
                 <h2
@@ -4082,25 +3939,22 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                     fontSize: 'clamp(1.2rem, 1.8vw, 1.45rem)',
                     lineHeight: 1.28,
                     fontWeight: 700,
-                    color: '#0f172a',
+                    color: '#ffffff',
                     margin: 0,
                     letterSpacing: '-0.015em',
+                    textAlign: 'left',
                   }}
                 >
                   {activePromptQuestion}
                 </h2>
               </div>
 
-              {/* Carte de réponse avec apparition progressive en Typing */}
+              {/* Texte de réponse direct (hors bulle) avec apparition progressive en Typing */}
               {(thinkingPhase === 'done' || typedResponse.length > 0) && (
                 <div
                   style={{
                     width: '100%',
-                    backgroundColor: '#f8fafc',
-                    borderRadius: '22px',
-                    padding: '18px 20px',
-                    boxShadow: '0 12px 32px -12px rgba(15, 23, 42, 0.07)',
-                    color: '#0f172a',
+                    color: '#ffffff',
                     fontSize: '15.5px',
                     lineHeight: 1.55,
                     whiteSpace: 'pre-line',
@@ -4112,35 +3966,33 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                     {isTypingResponse && <span className="defibeo-typing-cursor" aria-hidden="true" />}
                   </div>
 
-                  {/* Bouton Nouvelle question en full-width avec background #000 */}
+                  {/* Bouton Nouvelle question en full-width avec background #1D0245 */}
                   {!isTypingResponse && typedResponse.length > 0 && typedResponse.length >= fullTargetResponse.length && (
                     <div
                       style={{
-                        marginTop: '16px',
+                        marginTop: '18px',
                         width: '100%',
                       }}
                     >
                       <button
                         type="button"
                         onClick={handleResetAiConversation}
+                        className="defibeo-ai-new-question-btn"
                         style={{
                           width: '100%',
                           height: '45px',
                           padding: '9px 18px',
                           boxSizing: 'border-box',
-                          background: 'linear-gradient(180deg, #1e293b 0%, #000000 100%)',
-                          backgroundColor: '#000000',
+                          backgroundColor: '#1D0245',
                           color: '#ffffff',
                           border: 'none',
-                          borderRadius: '14px',
                           fontSize: '18px',
                           fontWeight: 600,
                           cursor: 'pointer',
                           display: 'inline-flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          boxShadow:
-                            'inset 0 3px 4px rgba(255, 255, 255, 0.36), inset 0 -3.5px 5px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 6px 14px -3px rgba(15, 23, 42, 0.28)',
+                          boxShadow: 'none',
                         }}
                       >
                         {t.newQuestionButtonText}
@@ -4190,7 +4042,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
               style={{
                 fontSize: '14.5px',
                 fontWeight: 600,
-                color: '#64748b',
+                color: 'rgba(255, 255, 255, 0.85)',
                 whiteSpace: 'nowrap',
                 flexShrink: 0,
                 marginRight: '2px',
@@ -4210,7 +4062,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                   style={{
                     ...(isSelected
                       ? {
-                          backgroundColor: '#2e54ff',
+                          backgroundColor: '#1D0245',
                           color: '#ffffff',
                           fontWeight: 600,
                         }
@@ -4244,18 +4096,20 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                 width: '100%',
               }}
             >
-              {/* Conteneur squircle blanc de saisie (sans icône étoile au début) */}
+              {/* Conteneur squircle #4D6DFF de saisie */}
               <div
                 className="defibeo-ai-input-field-wrap"
                 style={{
                   flex: '1 1 auto',
+                  height: '48px',
+                  boxSizing: 'border-box',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '10px',
-                  backgroundColor: '#ffffff',
-                  padding: '13px 18px 13px 20px',
-                  border: '1px solid #e2e8f0',
-                  boxShadow: '0 10px 28px -8px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.03)',
+                  backgroundColor: '#4D6DFF',
+                  padding: '0 18px 0 20px',
+                  border: 'none',
+                  boxShadow: 'none',
                 }}
               >
                 <input
@@ -4265,49 +4119,45 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                   onChange={(e) => setUserQuestionInput(e.target.value)}
                   placeholder={t.inputPlaceholder}
                   aria-label={t.inputAriaLabel}
+                  className="defibeo-ai-question-input"
                   style={{
                     flex: '1 1 auto',
                     border: 'none',
                     outline: 'none',
                     backgroundColor: 'transparent',
                     fontSize: '15.5px',
-                    color: '#0f172a',
+                    color: '#ffffff',
                     minWidth: 0,
                   }}
                 />
               </div>
 
-              {/* Bouton rond bleu Send : affiché uniquement lorsqu'au moins 1 caractère est saisi, avec flèche vers le haut */}
+              {/* Bouton #1D0245 "Envoyer" de même height que le field : affiché lorsqu'au moins 1 caractère est saisi */}
               {userQuestionInput.length > 0 && (
                 <button
                   type="submit"
                   aria-label={t.sendButtonAriaLabel}
+                  className="defibeo-ai-send-btn"
                   style={{
-                    width: '50px',
-                    height: '50px',
-                    borderRadius: '9999px',
+                    height: '48px',
+                    padding: '0 20px',
+                    boxSizing: 'border-box',
                     border: 'none',
-                    background: 'linear-gradient(180deg, #4da6ff 0%, #2e54ff 100%)',
+                    backgroundColor: '#1D0245',
                     color: '#ffffff',
+                    fontSize: '18px',
+                    fontWeight: 600,
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     cursor: 'pointer',
                     flexShrink: 0,
-                    boxShadow:
-                      'inset 0 3px 4px rgba(255, 255, 255, 0.55), inset 0 -3.5px 5px rgba(7, 20, 105, 0.48), inset 0 0 0 1px rgba(120, 165, 255, 0.32), 0 10px 24px -4px rgba(29, 130, 248, 0.52), 0 0 0 3px rgba(186, 230, 253, 0.45)',
-                    transition: 'transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease',
+                    whiteSpace: 'nowrap',
+                    boxShadow: 'none',
+                    transition: 'transform 160ms cubic-bezier(0.16, 1, 0.3, 1)',
                   }}
                 >
-                  <svg
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d="M11 20V7.825l-5.6 5.6L4 12l8-8 8 8-1.4 1.425-5.6-5.6V20h-2Z" />
-                  </svg>
+                  {t.submitButtonText}
                 </button>
               )}
             </form>
@@ -4318,7 +4168,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                 margin: '2px 0 0 0',
                 fontSize: '12px',
                 lineHeight: 1.35,
-                color: '#64748b',
+                color: 'rgba(255, 255, 255, 0.52)',
                 textAlign: 'center',
               }}
             >
@@ -4490,10 +4340,10 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
               <button
                 type="submit"
                 disabled={!isContactFormValid || isSubmittingContact}
+                className="defibeo-contact-modal-btn"
                 style={{
                   backgroundColor: '#2e54ff',
                   color: '#ffffff',
-                  borderRadius: '14px',
                   fontSize: '18px',
                   height: '45px',
                   padding: '9px 18px',
@@ -4557,6 +4407,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                 >
                   <a
                     href="mailto:contact@defibeo.com"
+                    className="defibeo-contact-modal-btn"
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -4567,7 +4418,6 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                       boxSizing: 'border-box',
                       backgroundColor: '#2e54ff',
                       color: '#ffffff',
-                      borderRadius: '14px',
                       fontSize: '18px',
                       fontWeight: 600,
                       textDecoration: 'none',
@@ -4583,6 +4433,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                     href="https://wa.me/447723501018"
                     target="_blank"
                     rel="noopener noreferrer"
+                    className="defibeo-contact-modal-btn"
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -4593,7 +4444,6 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                       boxSizing: 'border-box',
                       backgroundColor: '#2e54ff',
                       color: '#ffffff',
-                      borderRadius: '14px',
                       fontSize: '18px',
                       fontWeight: 600,
                       textDecoration: 'none',
@@ -4611,6 +4461,7 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
               <button
                 type="button"
                 onClick={() => setIsContactOpen(false)}
+                className="defibeo-contact-modal-btn"
                 style={{
                   width: '100%',
                   height: '45px',
@@ -4619,7 +4470,6 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
                   backgroundColor: '#000000',
                   color: '#ffffff',
                   border: 'none',
-                  borderRadius: '14px',
                   fontSize: '18px',
                   cursor: 'pointer',
                   display: 'inline-flex',
