@@ -3477,7 +3477,6 @@ export default function PublicWebsitePage({ loginUrl }: PublicWebsitePageProps) 
             zIndex: 10,
             maxWidth: '720px',
             margin: 'auto 0',
-            paddingBottom: '120px',
           }}
         >
           <h1
